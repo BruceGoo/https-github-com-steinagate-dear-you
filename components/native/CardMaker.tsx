@@ -261,7 +261,7 @@ export default function CardMaker({ s, idPrefix }: { s: Record<string, string>; 
           </div>
           <label className="field-label" htmlFor={linkId}>
             <span>{s.playerLinkLabel}</span>
-            <textarea name="cardLink" id={linkId} data-tool-input="cardlink" rows={2} placeholder={s.playerLinkPlaceholder} value={linkText} onChange={(event) => setLinkText(event.target.value)} spellCheck={false} aria-invalid={playerState === "error"} />
+            <textarea className="field" name="cardLink" id={linkId} data-tool-input="cardlink" rows={2} placeholder={s.playerLinkPlaceholder} value={linkText} onChange={(event) => setLinkText(event.target.value)} spellCheck={false} aria-invalid={playerState === "error"} />
           </label>
           <button type="button" className="btn btn-secondary maker-open" data-jtbd-action onClick={openCard} aria-disabled={!linkText.trim()}>
             {linkText.trim() ? s.openCard : s.openCardNotReady}

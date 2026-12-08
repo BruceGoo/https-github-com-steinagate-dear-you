@@ -61,8 +61,8 @@ export function installShipsiteFunnel(track: (name: string, props: EventProps) =
   function decorate(a: Element | null) {
     if (!a || !(a instanceof HTMLAnchorElement) || !a.getAttribute("href")) return;
     try {
-      var url = new URL(a.getAttribute("href") || "", location.href);
-      if (url.origin !== location.origin) return;
+      var url = new URL(a.getAttribute("href") || "", window.location.href);
+      if (url.origin !== window.location.origin) return;
       var t = tagsOf(a);
       url.searchParams.set("sfr", ref);
       if (t.offer_id) url.searchParams.set("offer", t.offer_id);
@@ -116,5 +116,5 @@ export function installAnalytics(): void {
   if (typeof window === "undefined" || installed) return;
   installed = true;
   installShipsiteFunnel(track);
-  track("page_view", { path: location.pathname });
+  track("page_view", { path: window.location.pathname });
 }

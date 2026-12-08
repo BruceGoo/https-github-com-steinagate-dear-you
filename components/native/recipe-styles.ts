@@ -40,11 +40,11 @@ html{scroll-behavior:smooth}
 .footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(var(--groups,2),minmax(0,1fr));gap:32px}
 .footer-grid h2{font-size:var(--fs-h3);margin:0 0 10px}
 .footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.footer-grid a{display:inline-flex;align-items:center;min-height:32px;text-decoration:none;color:var(--text)}
+.footer-grid a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--text)}
 .footer-grid a:hover{color:var(--accent);text-decoration:underline}
 .footer-about p{margin:0 0 10px;max-width:30em;color:var(--text-quiet)}
 .footer-small{margin-top:36px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:var(--fs-small);color:var(--text-quiet)}
-.footer-small a{color:var(--text-quiet);display:inline-flex;align-items:center;min-height:24px}
+.footer-small a{color:var(--text-quiet);display:inline-flex;align-items:center;min-height:44px}
 .footer-small a:hover{color:var(--accent)}
 @media (max-width:760px){.footer-grid{grid-template-columns:1fr 1fr}.footer-about{grid-column:1/-1}}
 `;

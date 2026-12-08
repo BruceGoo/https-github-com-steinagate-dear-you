@@ -52,7 +52,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 <h2>{t.name}</h2>
                 <p className="plan-lead">{t.lead}</p>
                 <p className="price">
-                  {t.id === "pro" && <del className="price-was">¥19</del>}
                   <strong className="price-big">{t.big}</strong>
                   <span className="price-per">{t.per}</span>
                 </p>
@@ -111,7 +110,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           </section>
         )}
 
-        {sections.filter((x) => !x.table).map((sec) => (
+        {sections.filter((x) => !x.table && x.id !== "faq").map((sec) => (
           <section key={sec.id} id={sec.id} className="section container two-col">
             <div>
               <h2 className="section-head">{sec.title}</h2>
@@ -127,7 +126,10 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
 
         {(c.faq ?? []).length > 0 && (
           <section className="section container two-col" aria-label={s.faqTitle}>
-            <h2 className="section-head">{s.faqTitle}</h2>
+            <div>
+              <h2 className="section-head" id="faq">{s.faqTitle}</h2>
+              {(sections.find((x) => x.id === "faq")?.body ?? "").split(/\n{2,}/).filter(Boolean).map((p, i) => <p key={i} className="section-lead">{mdInline(p)}</p>)}
+            </div>
             <div className="faq">
               {c.faq!.map((f) => (
                 <details key={f.question}>
