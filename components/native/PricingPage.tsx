@@ -38,7 +38,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SkipLink />
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="main" className="page">
         <header className="page-head container">
           <h1>{c.h1}</h1>
@@ -140,7 +140,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         )}
         {faqExtra ? null : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

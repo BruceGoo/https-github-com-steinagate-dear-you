@@ -12,7 +12,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SkipLink />
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="main" className="page">
         <header className="page-head container">
           <h1>{c.h1}</h1>
@@ -35,7 +35,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

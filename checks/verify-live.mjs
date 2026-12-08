@@ -137,10 +137,10 @@ const phone = async (browser) => {
   watch(page);
   await runFlow(page, "phone", false);
   // phone menu
-  await page.click("[data-menu-toggle]");
+  await page.click("button.menu-toggle");
   await page.waitForTimeout(300);
-  add("phone menu opens", await page.isVisible("[data-phone-menu]"), "menu visible");
-  await page.click("[data-phone-menu] a");
+  add("phone menu opens", await page.isVisible("#phone-nav"), "menu visible");
+  await page.click("#phone-nav a");
   await page.waitForLoadState("networkidle");
   add("phone menu link navigates", page.url().includes("/pricing"), page.url());
   await measureOverflow(page, "phone pricing");

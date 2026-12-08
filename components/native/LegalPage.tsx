@@ -9,7 +9,7 @@ export default function LegalPage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SkipLink />
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="main" className="page">
         <header className="page-head container">
           <h1>{c.h1}</h1>
@@ -36,7 +36,7 @@ export default function LegalPage({ content, config }: NativeRouteProps) {
           </div>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

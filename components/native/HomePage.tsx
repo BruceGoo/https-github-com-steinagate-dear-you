@@ -29,15 +29,15 @@ const pictures: Record<string, { src: string; alt: string; caption: string }> = 
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor(config.language || "zh");
-  return <HomeView content={content as HomeContent} strings={strings} />;
+  return <HomeView content={content as HomeContent} strings={strings} config={config} />;
 }
 
-function HomeView({ content, strings }: { content: HomeContent; strings: ReturnType<typeof uiStringsFor> }) {
+function HomeView({ content, strings, config }: { content: HomeContent; strings: ReturnType<typeof uiStringsFor>; config: NativeRouteProps["config"] }) {
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={config} />
       <SkipLink />
       <main id="main">
         <section className="hero" aria-labelledby="hero-title" id="card-maker">
@@ -100,7 +100,7 @@ function HomeView({ content, strings }: { content: HomeContent; strings: ReturnT
           </section>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

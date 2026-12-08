@@ -13,35 +13,35 @@
       "label": "首月 ¥9.9 开通 AI 贺卡会员",
       "href": "/pricing/",
       "primary": true,
-      "action": "checkout",
+      "action": "soon",
       "product": "pro"
     },
     {
       "label": "按年订阅 AI 贺卡会员",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "soon",
       "product": "pro-annual"
     },
     {
       "label": "订阅创意视频会员",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "soon",
       "product": "studio"
     },
     {
       "label": "按年订阅创意视频会员",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "soon",
       "product": "studio-annual"
     },
     {
       "label": "购买 10 张 AI 贺卡包",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "soon",
       "product": "pack-10"
     }
   ],

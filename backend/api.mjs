@@ -119,7 +119,7 @@ export async function handleApi(request, env) {
     const body = await readJson(request);
     const plan = text(body?.plan);
     const period = text(body?.period) === "yearly" ? "yearly" : "monthly";
-    const priceId = env[`STRIPE_PRICE_${plan.toUpperCase()}_${period.toUpperCase()}`];
+    const priceId = env[`STRIPE_PRICE_${plan.replace(/-/g, "_").toUpperCase()}_${period.toUpperCase()}`];
     if (!PLAN_LIMITS[plan] || plan === "free" || !priceId) return fail("unknown_plan", 400);
     if (limited(memory.ai, `checkout:${row.account_id}`, 6)) return fail("rate_limited", 429);
     const origin = url.origin;

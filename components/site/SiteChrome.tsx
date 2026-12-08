@@ -1,16 +1,39 @@
+"use client";
+
+// The shared header and footer. A client file: the header marks the current
+// page's link with usePathname. The config comes in as a prop.
+
 import { Analytics } from "@/components/site/Analytics";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
-import config from "@/lib/site-config.json";
+import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { NavLinks, type NavItem } from "./NavLinks";
-import { PhoneMenu } from "./PhoneMenu";
 
-const language = config.language || "zh";
-const s = uiStringsFor(language);
-const nav: NavItem[] = (config.nav || []).map((item) => ({ label: item.label, href: item.href }));
+type LinkItem = { label: string; href: string };
 
-function Brand({ className }: { className?: string }) {
+function isCurrent(pathname: string, href: string): boolean {
+  const path = pathname.replace(/\/+$/, "") || "/";
+  const target = href.replace(/\/+$/, "") || "/";
+  return path === target || (target !== "/" && path.startsWith(`${target}/`));
+}
+
+function Links({ items, className }: { items: LinkItem[]; className?: string }) {
+  const pathname = usePathname() || "/";
+  return (
+    <ul className={className}>
+      {items.map((item) => (
+        <li key={item.href}>
+          <Link href={item.href} aria-current={isCurrent(pathname, item.href) ? "page" : undefined}>
+            {item.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Brand({ config, className }: { config: SiteConfig; className?: string }) {
   return (
     <Link href="/" className={`brand${className ? ` ${className}` : ""}`}>
       {config.brandLogo ? <img src={config.brandLogo} alt="" width={34} height={34} /> : null}
@@ -19,21 +42,24 @@ function Brand({ className }: { className?: string }) {
   );
 }
 
-/** One row on a desktop: brand at the left, the nav grouped close at the right; the same links as one short row on a phone. */
-export function SiteHeader(_props: Record<string, never> = {}) {
+/** One row on a desktop: brand at the left, the nav grouped close beside it; one short row of links on a phone. */
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname() || currentPath || "/";
+  const s = uiStringsFor(config.language || "zh");
+  const nav: { label: string; href: string }[] = (config.nav || []).map((item) => ({ label: item.label, href: item.href }));
+  void pathname;
   return (
     <header className="site-header" data-chrome="header">
       <Analytics />
       <div className="container">
         <div className="bar">
-          <Brand />
+          <Brand config={config} />
           <nav className="nav" aria-label={s.menuLabel}>
-            <NavLinks items={nav} />
+            <Links items={nav} />
           </nav>
-          <PhoneMenu label={s.menuLabel} closeLabel={s.menuCloseLabel} />
         </div>
         <nav id="phone-nav" className="phone-nav" aria-label={s.menuLabel}>
-          <NavLinks items={nav} />
+          <Links items={nav} />
         </nav>
       </div>
     </header>
@@ -41,7 +67,8 @@ export function SiteHeader(_props: Record<string, never> = {}) {
 }
 
 /** The footer's groups and its smallprint: every top-level page is reachable from here. */
-export function SiteFooter(_props: Record<string, never> = {}) {
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const s = uiStringsFor(config.language || "zh");
   const groups = (config.footerGroups || []).map((group) => ({
     title: group.title,
     items: (group.links || []).map((item) => ({ label: item.label, href: item.href })),
@@ -52,13 +79,13 @@ export function SiteFooter(_props: Record<string, never> = {}) {
       <div className="container">
         <div className="footer-grid" style={{ "--groups": groups.length || 1 } as CSSProperties}>
           <div className="footer-about">
-            <Brand />
+            <Brand config={config} />
             {config.footerNote ? <p>{config.footerNote}</p> : null}
           </div>
           {groups.map((group) => (
             <div key={group.title} className="footer-group">
               <h2>{group.title}</h2>
-              <NavLinks items={group.items} />
+              <Links items={group.items} />
             </div>
           ))}
         </div>
