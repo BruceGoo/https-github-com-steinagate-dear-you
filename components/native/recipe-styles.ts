@@ -114,7 +114,12 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .drop.over{border-style:solid;border-color:var(--accent)}
 .drop input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 .drop .pick{position:relative;display:inline-flex}
-.drop .pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.btn-quiet{display:inline-flex;align-items:center;justify-self:start;min-height:44px;background:none;border:0;padding:0;font:inherit;font-size:var(--fs-small);color:var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.btn-quiet:hover{color:var(--accent)}
+.stage-tree{position:absolute;right:-3%;bottom:-3%;width:22%;max-width:130px;min-width:56px;pointer-events:none;z-index:3}
+.maker > section[data-capability="paper-card-maker"]{display:contents}
+.drop .pick input{position:static;opacity:1;cursor:pointer;width:auto;height:auto;margin:0;padding:0;font:inherit;font-size:0;color:inherit;background:var(--background);border:1.5px solid var(--edge);border-radius:10px;overflow:hidden}
+.drop .pick input::file-selector-button{font-size:15px;line-height:1;height:44px;margin:0;padding:0 16px;border:0;border-right:1.5px solid var(--edge);background:transparent;color:inherit;cursor:pointer}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin:0;padding:0;list-style:none}
 .thumbs button{position:relative;width:64px;height:64px;padding:0;border:2px solid var(--edge);border-radius:var(--radius-sm);overflow:hidden;background:var(--surface-2);cursor:pointer}
 .thumbs button:hover{border-color:var(--accent)}

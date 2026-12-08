@@ -34,13 +34,18 @@ export async function events(request, env, json) {
   try {
     if (env.DB) {
       await env.DB.prepare("INSERT INTO shipsite_events (id, name, props, ip, created_at) VALUES (?, ?, ?, ?, ?)").bind(id, name, propsJson, ip, createdAt).run();
-    } else {
+    } else if (env.EVENT_STORE) {
       await env.EVENT_STORE.put(`events/${createdAt.slice(0, 7)}/${createdAt}/${id}.json`, JSON.stringify({ id, name, props: clean, ip, created_at: createdAt }));
+    } else {
+      // No store bound yet (free-first launch): the event is accepted and dropped, never an error to the page.
+      return json({ ok: true, stored: false });
     }
   } catch {
-    return json({ ok: false, error: "store_failed" }, 503);
+    // The store refused (bucket not created yet, or a transient fault): the event is
+    // dropped, never an error to the page, whose own job does not depend on it.
+    return json({ ok: true, stored: false });
   }
-  return json({ ok: true });
+  return json({ ok: true, stored: true });
 }
 
 function hex(bytes) {
