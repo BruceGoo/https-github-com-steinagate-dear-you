@@ -110,9 +110,14 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+import { handleApi, apiPath } from "./backend/api.mjs";
+import { events, isEventsPath } from "./backend/events.mjs";
+
 export default {
   async fetch(request, env) {
-    const secureUrl = httpsRedirectFor(request.url);
+    if (isEventsPath(new URL(request.url).pathname)) return events(request, env, (b, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "content-type": "application/json; charset=utf-8" } }));
+    if (apiPath(new URL(request.url).pathname)) return handleApi(request, env);
+      const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

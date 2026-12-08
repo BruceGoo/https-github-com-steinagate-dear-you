@@ -31,3 +31,15 @@ export type NativeRouteProps = {
 };
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {};
+
+import HomePage from "./HomePage";
+nativeRoutes["/"] = HomePage;
+
+import PricingPage from "./PricingPage";
+import ContactPage from "./ContactPage";
+import LegalPage from "./LegalPage";
+nativeRoutes["/pricing"] = PricingPage;
+nativeRoutes["/contact"] = ContactPage;
+nativeRoutes["/privacy"] = LegalPage;
+nativeRoutes["/terms"] = LegalPage;
+nativeRoutes["/refund"] = LegalPage;
