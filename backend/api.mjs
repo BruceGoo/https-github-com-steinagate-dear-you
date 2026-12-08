@@ -58,6 +58,17 @@ async function session(request, env) {
   return env.DB.prepare("SELECT * FROM sessions WHERE token_hash = ? AND expires_at > ?").bind(await sha256(token), Date.now()).first().catch(() => null);
 }
 
+/** An annual tier has its monthly tier's limits; a pack adds 10 AI cards on top of free. */
+function basePlan(plan) {
+  return String(plan || "").replace(/-annual$/, "");
+}
+function limitsOf(plan) {
+  const base = basePlan(plan);
+  const limits = { ...(PLAN_LIMITS[base] || PLAN_LIMITS.free) };
+  if (base === "pack-10") limits.ai_cards += 10;
+  return limits;
+}
+
 async function planOf(env, row) {
   const sub = await env.DB.prepare("SELECT plan, renews_at FROM subscriptions WHERE account_id = ?").bind(row.account_id).first().catch(() => null);
   return sub && Date.parse(sub.renews_at) > Date.now() ? sub.plan : "free";
@@ -107,7 +118,7 @@ export async function handleApi(request, env) {
     const plans = PLANS.map(({ id, tier_id, name, period, price_usd, entitlements }) => ({ id, tier_id, name, period, price_usd, entitlements }));
     if (!row) return json({ plan: "free", ai_card_allowance: 0, ai_card_used: 0, greeting_allowance: 0, greeting_used: 0, plans });
     const plan = await planOf(env, row);
-    const limits = PLAN_LIMITS[plan] || PLAN_LIMITS.free;
+    const limits = limitsOf(plan);
     const used = await usageOf(env, row.account_id);
     return json({ plan, ai_card_allowance: limits.ai_cards, ai_card_used: used.ai_cards, greeting_allowance: limits.greetings, greeting_used: used.greetings, plans });
   }
@@ -118,9 +129,10 @@ export async function handleApi(request, env) {
     if (!stripeKey) return fail("pay_not_connected", 503);
     const body = await readJson(request);
     const plan = text(body?.plan);
-    const period = text(body?.period) === "yearly" ? "yearly" : "monthly";
+    const isPack = plan === "pack-10";
+    const period = isPack ? "once" : text(body?.period) === "yearly" ? "yearly" : "monthly";
     const priceId = env[`STRIPE_PRICE_${plan.replace(/-/g, "_").toUpperCase()}_${period.toUpperCase()}`];
-    if (!PLAN_LIMITS[plan] || plan === "free" || !priceId) return fail("unknown_plan", 400);
+    if (!PLANS.some((p) => p.id === plan) || !priceId) return fail("unknown_plan", 400);
     if (limited(memory.ai, `checkout:${row.account_id}`, 6)) return fail("rate_limited", 429);
     const origin = url.origin;
     const params = new URLSearchParams({
@@ -168,7 +180,7 @@ export async function handleApi(request, env) {
     const row = await session(request, env);
     if (!row) return fail("sign_in_required", 401);
     const plan = await planOf(env, row);
-    const limits = PLAN_LIMITS[plan] || PLAN_LIMITS.free;
+    const limits = limitsOf(plan);
     if (plan === "free") return fail("upgrade_required", 402, { plan });
     if (limited(memory.ai, `${path}:${row.account_id}`, 10)) return fail("rate_limited", 429);
     const body = await readJson(request);

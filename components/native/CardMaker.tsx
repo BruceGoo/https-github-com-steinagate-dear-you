@@ -240,11 +240,18 @@ export default function CardMaker({ s, idPrefix }: { s: Record<string, string>; 
             {makerState === "working" ? s.stepDraw : ready ? s.start : s.startNotReady}
           </button>
           <p className="hint">{s.hintLine}</p>
+          {makerState === "success" && made ? (
+            <div className="maker-answer" data-tool-output data-state={makerState} aria-live="polite" data-result>
+              <p className="result-title">{s.done}</p>
+              <p className="greeting" data-live-greeting>{made.card.greeting}</p>
+              <p className="result-line" data-photo-count>{made.card.photos.length ? countText(made.card.photos.length) : s.photosEmpty}</p>
+            </div>
+          ) : null}
         </section>
 
         <section className="maker-stage" data-capability="card-link-player" data-operation="tool-spec" aria-label={s.openCard}>
           <CardStage card={shown?.card ?? draft} images={images} brand={{ maker: s.brandName }} envelope={envelope.state} onSeal={() => envelope.play()} sealLabel={s.sealLabel} treeLabel={s.treeLabel} />
-          <div data-tool-output data-state={playerState} className="maker-output player-output">
+          <div data-tool-result data-state={playerState} className="maker-output player-output">
             {playerState === "success" && opened ? (
               <p className="greeting" data-live-greeting>{opened.card.greeting}</p>
             ) : playerState === "error" ? (
@@ -263,7 +270,7 @@ export default function CardMaker({ s, idPrefix }: { s: Record<string, string>; 
 
         <section className="maker-share" data-capability="card-share" data-operation="tool-spec" aria-label={s.linkLabel}>
           {shown ? (
-            <div data-tool-output data-state={shareState} className="maker-output share-output">
+            <div data-tool-result data-state={shareState} className="maker-output share-output">
               <p className="result-title">{s.resultTitle}</p>
               <p className="result-line">{s.resultMeta.replace("{theme}", shown.card.theme.label).replace("{count}", String(shown.card.photos.length))}</p>
               <p className="link-readout" data-card-link>{shown.link}</p>
@@ -278,15 +285,6 @@ export default function CardMaker({ s, idPrefix }: { s: Record<string, string>; 
         </section>
       </div>
 
-      <div className="maker-answer" data-tool-output data-state={makerState} aria-live="polite">
-        {makerState === "success" && made ? (
-          <>
-            <p className="result-title">{s.done}</p>
-            <p className="greeting" data-live-greeting>{made.card.greeting}</p>
-            <p className="result-line" data-photo-count>{made.card.photos.length ? countText(made.card.photos.length) : s.photosEmpty}</p>
-          </>
-        ) : null}
-      </div>
     </div>
   );
 }

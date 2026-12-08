@@ -56,3 +56,8 @@
   font-size: 15px;
   color: var(--ink, #2b2a28);
 }
+
+html{scroll-padding-top:96px}
+.maker a,.maker button,.maker input,.maker [tabindex],section[id],h2[id]{scroll-margin-top:96px}
+.maker-stage>.card-stage{position:relative}
+.maker-stage>.maker-output,.maker-stage>label,.maker-stage>.maker-open{position:relative;z-index:2}

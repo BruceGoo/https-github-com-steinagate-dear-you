@@ -67,7 +67,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .prose p+p{margin-top:.8em}
 .prose ul{padding-left:1.2em}
 .prose a{text-decoration:underline}
-.section{padding:var(--section) 0 0}
+.section{padding-block:var(--section) 0 0}
 .section-head{display:grid;gap:12px;margin-bottom:28px}
 .section-head h2{font-size:var(--fs-h2)}
 .section-head .lede{color:var(--text-quiet);max-width:var(--measure)}
@@ -203,7 +203,7 @@ const pages = `
 .closing{background:var(--surface-2);border-radius:var(--radius);padding:36px;display:grid;gap:16px;justify-items:start}
 .closing h2{font-size:var(--fs-h2)}
 .closing p{color:var(--text-quiet);max-width:var(--measure)}
-.page-head{padding:40px 0 0;display:grid;gap:12px}
+.page-head{padding-block:40px 0;display:grid;gap:12px}
 .page-head .lede{color:var(--text-quiet);max-width:var(--measure)}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--gap);margin-top:8px}
 .plan{background:var(--surface);border-radius:var(--radius);padding:var(--pad);display:grid;gap:12px;align-content:start}

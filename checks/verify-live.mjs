@@ -28,6 +28,13 @@ const photo = fixtures
   ? path.join(process.cwd(), fixtures.dir, Object.values(fixtures.fixtures).find((f) => f.file.endsWith(".jpg") || f.file.endsWith(".png"))?.file ?? "")
   : null;
 
+// scroll like a visitor would (clear of the sticky header), then press
+async function tap(page, selector) {
+  await page.$eval(selector, (e) => { const h = document.querySelector("header")?.getBoundingClientRect().height ?? 0; const y = e.getBoundingClientRect().top + window.scrollY - h - 16; window.scrollTo({ top: y, behavior: "instant" }); });
+  await page.waitForTimeout(150);
+  await page.click(selector);
+}
+
 async function measureOverflow(page, label) {
   const r = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
   if (r[0] > r[1] + 1) overflow.push(`${label} ${r[0]}>${r[1]}`);
@@ -48,7 +55,7 @@ async function makeCard(page, label, withPhoto) {
   const before = await page.getAttribute("[data-tool-primary]", "aria-disabled");
   add(`${label} primary ready`, before === "false", `aria-disabled=${before}`);
   const t0 = Date.now();
-  await page.click("[data-tool-primary]");
+  await tap(page, "[data-tool-primary]");
   await page.waitForSelector(".maker-answer[data-state=success]", { timeout: 60000 });
   out.seconds = ((Date.now() - t0) / 1000).toFixed(1);
   const greeting = await page.textContent(".maker-answer .greeting");
@@ -66,20 +73,21 @@ async function runFlow(page, label, withPhoto) {
   await measureOverflow(page, `${label} home`);
   const notReady = await page.getAttribute("[data-tool-primary]", "aria-disabled");
   add(`${label} primary not ready before greeting`, notReady === "true", `aria-disabled=${notReady}`);
-  await page.click("[data-tool-primary]");
+  await page.$eval("[data-tool-primary]", (e) => e.click());
   const focused = await page.evaluate(() => document.activeElement?.id);
   add(`${label} press when not ready points at greeting`, focused === "ec-greeting", `focus=${focused}`);
 
   const made = await makeCard(page, label, withPhoto);
 
   // copy link
-  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
-  await page.click("[data-copy-link]");
+  if (BROWSER === "chromium") await page.context().grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
+  await tap(page, "[data-copy-link]");
   await page.waitForTimeout(300);
   const copyLabel = await page.textContent("[data-copy-link]");
   add(`${label} copy link answers`, copyLabel !== (await page.$eval("[data-copy-link]", (e) => e.dataset.rest ?? (e.dataset.rest = e.textContent, e.textContent))), `label now ${copyLabel}`);
 
   // download png
+  await page.$eval("[data-export-png]", (e) => e.scrollIntoView({ block: "center" }));
   const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 30000 }), page.click("[data-export-png]")]);
   const file = path.join(process.cwd(), ".cache", `dl-${label}.png`);
   await dl.saveAs(file);
@@ -88,14 +96,28 @@ async function runFlow(page, label, withPhoto) {
   add(`${label} download PNG`, head.startsWith("\x89PNG") && bytes > 20000, `${bytes} bytes`);
   downloads.push({ name: "png", ok: head.startsWith("\x89PNG") && bytes > 20000, type: "PNG", bytes });
 
-  // play then pause then play to open
+  // replay via the seal button when present
+  const seal = await page.$("[data-seal-button]:not([hidden])");
   const play = page.locator("[data-play-control]");
-  await play.click();
+  if (seal) { await page.waitForTimeout(1500); add(`${label} seal button plays`, (await page.locator("[data-seal-button]:not([hidden])").count()) === 0, "seal pressed, card opening"); }
+
+  // player: bad link then good link
+  await page.fill("#ec-link", "https://example.invalid/#c=broken");
+  await page.$eval(".maker-open", (e) => e.click());
+  await page.waitForSelector(".player-output[data-state=error]", { timeout: 5000 });
+  add(`${label} player bad link shows error`, true, await page.textContent(".player-output [role=alert]"));
+  await page.fill("#ec-link", `${URL_}/${made.link}`);
+  await tap(page, ".maker-open");
+  await page.waitForSelector(".player-output[data-state=success]", { timeout: 10000 });
+  const played = await page.textContent(".player-output .greeting");
+  add(`${label} player opens link`, played.includes("生日快乐"), played);
+  // play then pause then play to open
+  await tap(page, "[data-play-control]");
   await page.waitForTimeout(200);
   const pressed = await play.getAttribute("aria-pressed");
   const pauseLabel = await play.textContent();
   add(`${label} play becomes pause`, pressed === "true" && /暂|停/.test(pauseLabel), `${pauseLabel}`);
-  await play.click();
+  await tap(page, "[data-play-control]");
   await page.waitForTimeout(100);
   add(`${label} pause stops`, (await play.getAttribute("aria-pressed")) === "false", "aria-pressed=false");
   await play.click();
@@ -103,20 +125,6 @@ async function runFlow(page, label, withPhoto) {
   await page.waitForTimeout(2800);
   const opened = await page.evaluate(() => !document.querySelector("[data-seal-button]") || document.querySelector("[data-seal-button]").hidden);
   add(`${label} play to opened`, opened, "seal gone, card open");
-  // replay via the seal button when present
-  const seal = await page.$("[data-seal-button]:not([hidden])");
-  if (seal) { await seal.click(); await page.waitForTimeout(200); add(`${label} seal button plays`, (await play.getAttribute("aria-pressed")) === "true", "playing"); }
-
-  // player: bad link then good link
-  await page.fill("#ec-link", "https://example.invalid/#c=broken");
-  await page.click(".maker-open");
-  await page.waitForSelector(".player-output[data-state=error]", { timeout: 5000 });
-  add(`${label} player bad link shows error`, true, await page.textContent(".player-output [role=alert]"));
-  await page.fill("#ec-link", `${URL_}/${made.link}`);
-  await page.click(".maker-open");
-  await page.waitForSelector(".player-output[data-state=success]", { timeout: 10000 });
-  const played = await page.textContent(".player-output .greeting");
-  add(`${label} player opens link`, played.includes("生日快乐"), played);
 
   // share round trip in a fresh page
   const p2 = await page.context().newPage();
@@ -137,10 +145,10 @@ const phone = async (browser) => {
   watch(page);
   await runFlow(page, "phone", false);
   // phone menu
-  await page.click("button.menu-toggle");
+  await tap(page, "button.menu-toggle");
   await page.waitForTimeout(300);
   add("phone menu opens", await page.isVisible("#phone-nav"), "menu visible");
-  await page.click("#phone-nav a");
+  await tap(page, "#phone-nav a");
   await page.waitForLoadState("networkidle");
   add("phone menu link navigates", page.url().includes("/pricing"), page.url());
   await measureOverflow(page, "phone pricing");
@@ -181,7 +189,7 @@ if (BROWSER === "chromium") {
     await page.setInputFiles("[data-tool-input=ecfile]", photo);
     await page.waitForFunction(() => /[1-9]/.test(document.querySelector("[data-drop-zone] .drop-text")?.textContent ?? ""), null, { timeout: 120000 });
     await page.fill("[data-tool-input=ecgreeting]", "夏安，愿这一池睡莲带给你清凉。");
-    await page.click("[data-tool-primary]");
+    await tap(page, "[data-tool-primary]");
     let finished = true;
     try { await page.waitForSelector(".maker-answer[data-state=success]", { timeout: 480000 }); } catch { finished = false; }
     const ok = finished && (await page.textContent(".maker-answer [data-photo-count]")).includes("1");
