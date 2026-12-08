@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-07T23:49:24.136Z",
+  "assets": {
+    "/images/contact-writing-letter.png": {
+      "path": "/images/contact-writing-letter.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#787d78",
+        "#686a65",
+        "#76736a",
+        "#7b8583",
+        "#b9c3c8"
+      ],
+      "contentDescription": "Overhead view of a whitewashed wooden desk with calligraphy tools, ink, envelopes, and cards; a person's hands write on a kraft paper tag with a dip pen.",
+      "subjectTags": [
+        "calligraphy",
+        "writing",
+        "hands",
+        "desk",
+        "stationery",
+        "pen"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T23:49:24.136Z",
+      "sourceEtag": "b16493acf03688785a1d7916d37e388e"
+    },
+    "/images/home-envelope-wax-seal.png": {
+      "path": "/images/home-envelope-wax-seal.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#35353b",
+        "#2c2d33",
+        "#16161a",
+        "#26252c",
+        "#545256"
+      ],
+      "contentDescription": "Multiple black envelopes arranged in overlapping rows, each sealed with a gold wax stamp, with shallow depth of field.",
+      "subjectTags": [
+        "envelope",
+        "wax seal",
+        "stationery",
+        "gold",
+        "black"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T23:49:24.136Z",
+      "sourceEtag": "9aeddef0a885a6cba39e864580c447f1"
+    },
+    "/images/home-phone-recipient.png": {
+      "path": "/images/home-phone-recipient.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#a40123",
+        "#c70235",
+        "#476a47",
+        "#d19a84",
+        "#c3002e"
+      ],
+      "contentDescription": "A hand holds a white smartphone with a dark blank screen in front of pine branches and red ornaments on a red background.",
+      "subjectTags": [
+        "hand",
+        "smartphone",
+        "pine",
+        "ornaments",
+        "red"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T23:49:24.136Z",
+      "sourceEtag": "4dd87d7b7800869fa803b540a59d5876"
+    },
+    "/images/home-printed-photos.png": {
+      "path": "/images/home-printed-photos.png",
+      "width": 868,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#955c45",
+        "#a69895",
+        "#7a4837",
+        "#c4bdbc",
+        "#b88367"
+      ],
+      "contentDescription": "A person in a tan shirt holds a small stack of printed photographs over a table with more prints spread out.",
+      "subjectTags": [
+        "person",
+        "hand",
+        "photos",
+        "prints",
+        "table"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 75,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T23:49:24.136Z",
+      "sourceEtag": "610f357270d46fe45f7af561bdf2e67c"
+    },
+    "/images/home-writing-greeting.png": {
+      "path": "/images/home-writing-greeting.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#c9c6c3",
+        "#b79b87",
+        "#595653",
+        "#bfb9b5",
+        "#c7bdb7"
+      ],
+      "contentDescription": "A hand writes '2021' in gold ink on a black card with a dip pen; nearby cards read 'Happy New Year' beside ink bottles.",
+      "subjectTags": [
+        "hand",
+        "calligraphy",
+        "card",
+        "pen",
+        "new year"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T23:49:24.136Z",
+      "sourceEtag": "78e857be5679f519ea959681d1da3c9a"
+    },
+    "/images/pricing-festive-paper.png": {
+      "path": "/images/pricing-festive-paper.png",
+      "width": 1880,
+      "height": 1144,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#e56974",
+        "#b56365",
+        "#a9393b",
+        "#9c3538",
+        "#984749"
+      ],
+      "contentDescription": "Close-up of red wrapping paper with white 'HO HO HO' lettering, one area sharp in the foreground and a folded portion blurred in the background.",
+      "subjectTags": [
+        "wrapping paper",
+        "christmas",
+        "red",
+        "typography",
+        "festive"
+      ],
+      "composition": "texture",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "atmospheric-background",
+        "decorative-texture",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T23:49:24.136Z",
+      "sourceEtag": "13f30a7dfc7165089f0035101d0665be"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-07T23:49:24.136Z"
+  }
+}

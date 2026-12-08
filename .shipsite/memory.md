@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-07 · 首页 h1 必须带主关键词「电子贺卡制作」（站名即关键词）；首屏照片带限 120px 高以免把工具挤出首屏；改 asset_plan 时要在 changes 里整组发（数组是替换，不是合并）。 — why: 渲染门禁曾退回无关键词的 h1；一次部分发送误删了其余图片条目。 (from run_d22e7f73-0ef-design)

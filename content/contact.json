@@ -1,0 +1,61 @@
+{
+  "title": "联系我们 - 电子贺卡制作",
+  "description": "对电子贺卡制作有疑问、发现结果不对、想要新的贺卡模板，或对会员与退款有疑问，请通过本页表单联系我们，并说明该附上的信息。",
+  "h1": "联系电子贺卡制作",
+  "heroText": "想告诉我们一张贺卡哪里不对、想要哪套节日封面，或对会员付款有疑问，请在下方表单写信给我们。这里是联系电子贺卡制作的唯一方式，每一封信都会有人读。",
+  "ctas": [
+    {
+      "label": "先去做一张贺卡",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "写信时请附上什么",
+      "body": "说明得越具体，我们越容易复现并解决。按你的情况选一种写法。",
+      "items": [
+        {
+          "title": "想要新模板或功能",
+          "body": "说出你想要的场景，比如生日贺卡、动画贺卡的新效果，或某个节日封面。"
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "这些我们帮不上",
+      "body": "有些问题不在本站范围内，写信来我们也无法处理。",
+      "items": [
+        {
+          "title": "微信本身的问题",
+          "body": "微信账号、登录、朋友圈发布限制，以及微信如何预览链接，请找微信客服。本站只负责贺卡页面本身。"
+        },
+        {
+          "title": "在其他平台做的贺卡",
+          "body": "在别的贺卡生成器或设计网站做的作品、下的订单，请联系对应平台。"
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "电子贺卡制作",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "url": "https://site.example/",
+        "name": "电子贺卡制作",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      }
+    ]
+  }
+}
