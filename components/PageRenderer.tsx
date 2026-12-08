@@ -12,7 +12,7 @@ import { shareCard } from "../lib/share-card";
 import { nativeRoutes } from "./native/registry";
 
 // One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+window.location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}window.location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:__ROUTE__";function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}history.go(0)}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -246,6 +246,7 @@ function pageConfig(config: SiteConfig): SiteConfig {
 
 export function PageRenderer({ route, content, config, locale }: { route: Route; content: PageContent; config: SiteConfig; locale?: SiteLocale }) {
   const canonicalPath = config.routes.find((r) => r.path === route.path)?.canonical ?? route.path;
+  const chunkReloadScript = CHUNK_RELOAD_SCRIPT.replace("__ROUTE__", JSON.stringify(normalizeRoutePath(route.path)).slice(1, -1));
   const canonical = absoluteSiteUrl(canonicalPath);
   // hreflang cluster for this page: empty on single-language sites and on
   // pages no locale translated, so those emit no alternate markup at all.
@@ -378,7 +379,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   return (
     <html lang={pageLanguage}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: CHUNK_RELOAD_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: chunkReloadScript }} />
         {/* charset, viewport, title and description come from Next metadata
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}

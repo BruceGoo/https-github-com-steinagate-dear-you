@@ -19,7 +19,12 @@ type SpecState = "idle" | "working" | "success" | "error";
 
 /** The acceptance sample the contract asks the shared fields to open with. */
 
-export default function CardMaker({ s, idPrefix }: { s: Record<string, string>; idPrefix: string }) {
+/**
+ * `base` is the absolute address of the page this card maker is mounted on,
+ * passed in by the server-rendered page (site origin plus the route path).
+ * The link a visitor copies is that address plus the card's # fragment.
+ */
+export default function CardMaker({ s, idPrefix, base }: { s: Record<string, string>; idPrefix: string; base: string }) {
   const [themeId, setThemeId] = useState<string>("birthday");
   const [phrase, setPhrase] = useState("");
   const [greeting, setGreeting] = useState("");
@@ -138,7 +143,7 @@ export default function CardMaker({ s, idPrefix }: { s: Record<string, string>; 
   const copy = async () => {
     const text = shown?.link ?? "";
     if (!text) return;
-    const absolute = `${window.location.origin}${window.location.pathname}${text}`;
+    const absolute = `${base}${text}`;
     try {
       await navigator.clipboard.writeText(absolute);
       setCopied(true);
@@ -172,9 +177,9 @@ export default function CardMaker({ s, idPrefix }: { s: Record<string, string>; 
 
   // A link a recipient opened (#c=…) shows its card at once and runs the opening.
   useEffect(() => {
-    const hash = window.location.hash;
+    const hash = new URL(document.URL).hash;
     if (!hash.startsWith("#c=")) return;
-    const whole = `${window.location.origin}${window.location.pathname}${hash}`;
+    const whole = `${base}${hash}`;
     setLinkText(whole);
     window.setTimeout(() => readLink(whole, true), 300);
     // eslint-disable-next-line react-hooks/exhaustive-deps

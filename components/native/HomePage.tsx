@@ -3,6 +3,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import CardMaker from "./CardMaker";
 import { mdInline } from "./md";
+import { absoluteSiteUrl } from "@/lib/site-config";
 
 type Section = {
   id: string;
@@ -44,7 +45,7 @@ function HomeView({ content, strings, config }: { content: HomeContent; strings:
           <div className="container">
             <h1 id="hero-title">{content.h1}</h1>
             <p className="lede">{mdInline(content.heroText)}</p>
-            <CardMaker s={strings} idPrefix="ec" />
+            <CardMaker s={strings} idPrefix="ec" base={absoluteSiteUrl("/")} />
           </div>
         </section>
         {sections.map((section) => (

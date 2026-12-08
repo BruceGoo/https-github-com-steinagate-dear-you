@@ -116,5 +116,5 @@ export function installAnalytics(): void {
   if (typeof window === "undefined" || installed) return;
   installed = true;
   installShipsiteFunnel(track);
-  track("page_view", { path: window.location.pathname });
+  track("page_view", { path: new URL(document.URL).pathname });
 }
