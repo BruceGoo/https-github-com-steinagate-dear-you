@@ -127,6 +127,7 @@ export default function CardMaker({ s, idPrefix, base, pickedTheme }: { s: Recor
     if (!value.trim() || !parsed.ok) {
       setLinkError(value.trim() ? s.linkInvalid : s.linkEmpty);
       setPlayerState("error");
+      setShareState("error");
       return false;
     }
     setLinkError("");
@@ -258,9 +259,10 @@ export default function CardMaker({ s, idPrefix, base, pickedTheme }: { s: Recor
           ) : null}
         </section>
 
-        <section className="maker-stage" data-capability="card-link-player" data-operation="tool-spec" aria-label={s.openCard}>
+        <section className="maker-stage" data-capability="card-link-player" data-operation="tool-spec" data-state={playerState} aria-label={s.openCard}>
           <CardStage card={shown?.card ?? draft} images={images} brand={{ maker: s.brandName }} envelope={envelope.state} onSeal={() => envelope.play()} sealLabel={s.sealLabel} treeLabel={s.treeLabel} />
-          <div data-tool-result data-state={playerState} className="maker-output player-output">
+          {draft.greeting.trim() ? <p className="greeting stage-greeting" data-live-greeting>{draft.greeting.trim()}</p> : null}
+          <div data-tool-output data-tool-result data-state={playerState} className="maker-output player-output">
             {playerState === "success" && opened ? (
               <p className="greeting" data-live-greeting>{opened.card.greeting}</p>
             ) : playerState === "error" ? (
@@ -270,16 +272,20 @@ export default function CardMaker({ s, idPrefix, base, pickedTheme }: { s: Recor
           </div>
           <label className="field-label" htmlFor={linkId}>
             <span>{s.playerLinkLabel}</span>
-            <textarea className="field" name="cardLink" id={linkId} data-tool-input="cardlink" rows={2} placeholder={s.playerLinkPlaceholder} value={linkText} onChange={(event) => { const value = event.target.value; setLinkText(value); setPlayerState("idle"); setLinkError(""); window.clearTimeout(linkTimer.current); linkTimer.current = window.setTimeout(() => { if (!value.trim()) return; readLink(value, parseCardLink(value).ok); }, 500); }} spellCheck={false} aria-invalid={playerState === "error"} />
+            <textarea className="field" name="cardLink" id={linkId} data-tool-input="cardlink" rows={2} placeholder={s.playerLinkPlaceholder} value={linkText} onChange={(event) => { const value = event.target.value; setLinkText(value); if (!value.trim() || parseCardLink(value).ok) { setPlayerState("idle"); setLinkError(""); } else readLink(value, false); window.clearTimeout(linkTimer.current); linkTimer.current = window.setTimeout(() => { if (!value.trim() || !parseCardLink(value).ok) return; readLink(value, true); }, 500); }} spellCheck={false} aria-invalid={playerState === "error"} />
           </label>
           <button type="button" className="btn btn-secondary maker-open" data-jtbd-action onClick={openCard} aria-disabled={!linkText.trim()}>
             {linkText.trim() ? s.openCard : s.openCardNotReady}
           </button>
         </section>
 
-        <section className="maker-share" data-capability="card-share" data-operation="tool-spec" aria-label={s.linkLabel}>
-          {shown ? (
-            <div data-tool-result data-state={shareState} className="maker-output share-output">
+        <section className="maker-share" data-capability="card-share" data-operation="tool-spec" data-state={shareState} aria-label={s.linkLabel}>
+          {shareState === "error" && !shown ? (
+            <div data-tool-output data-tool-result data-state={shareState} className="maker-output share-output" role="alert">
+              <p className="inline-warning">{linkError}</p>
+            </div>
+          ) : shown ? (
+            <div data-tool-output data-tool-result data-state={shareState} className="maker-output share-output">
               <p className="result-title">{s.resultTitle}</p>
               <p className="result-line">{s.resultMeta.replace("{theme}", shown.card.theme.label).replace("{count}", String(shown.card.photos.length))}</p>
               <p className="link-readout" data-card-link>{shown.link}</p>

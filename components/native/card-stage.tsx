@@ -186,6 +186,9 @@ export function CardStage({ card, images, brand, envelope, onSeal, sealLabel, tr
           <CardCanvas card={card} images={images} brand={brand} className="card-canvas" />
         </div>
       ) : null}
+      {envelope === "playing" || envelope === "opened" ? (
+        <PaperTree lit={envelope === "opened"} label={treeLabel} className="paper-tree" />
+      ) : null}
       <Envelope state={envelope} onSeal={onSeal} sealLabel={sealLabel} />
     </div>
   );
