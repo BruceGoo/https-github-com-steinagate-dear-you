@@ -24,8 +24,10 @@ type SpecState = "idle" | "working" | "success" | "error";
  * passed in by the server-rendered page (site origin plus the route path).
  * The link a visitor copies is that address plus the card's # fragment.
  */
-export default function CardMaker({ s, idPrefix, base }: { s: Record<string, string>; idPrefix: string; base: string }) {
-  const [themeId, setThemeId] = useState<string>("birthday");
+export default function CardMaker({ s, idPrefix, base, pickedTheme }: { s: Record<string, string>; idPrefix: string; base: string; pickedTheme?: string }) {
+  const [themeId, setThemeId] = useState<string>(pickedTheme ?? "birthday");
+  // A template picked on /templates/ opens the same editor with that cover.
+  useEffect(() => { if (pickedTheme) setThemeId(pickedTheme); }, [pickedTheme]);
   const [phrase, setPhrase] = useState("");
   const [greeting, setGreeting] = useState("");
   const [photos, setPhotos] = useState<Photo[]>([]);
