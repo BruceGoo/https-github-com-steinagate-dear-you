@@ -20,11 +20,10 @@ const tiers: Tier[] = [
     perks: ["每月 60 次视频导出", "每月 200 张 AI 贺卡", "AI 优先生成", "保存最近 500 张贺卡", "含 AI 贺卡会员的全部功能"] },
 ];
 const yearly = [
-  { id: "pro-annual", name: "AI 贺卡会员 · 年付", big: "¥15.8", per: "/月", raw: "190", note: "按年 ¥190 计费，比按月省 2 个月", terms: "每年支付 ¥190，可随时取消，不再续费", perks: ["与月付相同：每月 60 张 AI 贺卡、500 套主题"] },
-  { id: "studio-annual", name: "创意视频会员 · 年付", big: "¥32.5", per: "/月", raw: "390", note: "按年 ¥390 计费，比按月省 2 个月", terms: "每年支付 ¥390，可随时取消，不再续费", perks: ["与月付相同：每月 60 次视频导出、200 张 AI 贺卡"] },
+  { id: "pro-annual", name: "AI 贺卡会员 · 年付", big: "¥15.8", per: "/月", raw: "190", note: "按年 ¥190 计费", terms: "每年支付 ¥190，可随时取消，不再续费", perks: ["与月付相同：每月 60 张 AI 贺卡、500 套主题"] },
+  { id: "studio-annual", name: "创意视频会员 · 年付", big: "¥32.5", per: "/月", raw: "390", note: "按年 ¥390 计费", terms: "每年支付 ¥390，可随时取消，不再续费", perks: ["与月付相同：每月 60 次视频导出、200 张 AI 贺卡"] },
   { id: "pack-10", name: "10 张 AI 贺卡包", big: "¥12.9", per: " 一次", raw: "12.9", note: "不自动续费，额度用完为止", terms: "一次性付 ¥12.9，含 10 张 AI 贺卡和 10 条祝福语，不含视频导出和保存记录", perks: ["只为这一次祝福", "10 张 AI 贺卡", "10 条 AI 祝福语"] },
 ];
-const faqExtra = false;
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const s = uiStringsFor(config.language || "zh");
@@ -34,7 +33,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const columns = (table?.columns ?? []) as string[];
   const rows = (table?.rows ?? []) as unknown as ({ cells?: (string | { text: string; ok?: boolean })[] } | (string | { text: string; ok?: boolean })[])[];
   const free = <Link href="#card">{s.pricingStartFree}</Link>;
-  const action = (id: string) => (id === "free" ? free : <PlanActions tierId={id} label={s.pricingBuy} s={s} />);
+  // Free first: the paid plans' one line (payments not open yet) stands once below the grid.
+  const action = (id: string) => (id === "free" ? free : null);
   return (
     <>
       <SkipLink />
@@ -63,10 +63,13 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               </article>
             ))}
           </div>
+          {/* Said once for every paid plan on this page, where the visitor picks one. */}
+          <PlanActions tierId="*" label={s.pricingBuy} s={s} />
         </section>
 
         <section className="section container" aria-label={s.pricingOnce}>
           <h2 className="section-head">{s.pricingOnce}</h2>
+          <p className="section-lead">{s.pricingAnnualLead}</p>
           <div className="plans plans-secondary">
             {yearly.map((t) => (
               <article key={t.id} className="plan" data-plan={t.id}>
@@ -79,21 +82,21 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 <ul className="plan-perks">
                   {t.perks.map((p) => <li key={p}>{p}</li>)}
                 </ul>
-                <PlanActions tierId={t.id} label={s.pricingBuy} s={s} />
               </article>
             ))}
           </div>
         </section>
 
         {rows.length > 0 && columns.length > 1 && (
-          <section className="section container" aria-label={s.pricingCompare}>
+          <section id="comparison" className="section container" aria-label={s.pricingCompare}>
             <h2 className="section-head">{s.pricingCompare}</h2>
             <div className="table-wrap">
               <table>
                 <thead><tr>{columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
                 <tbody>
                   {rows.map((row, i) => {
-                    const r = Array.isArray(row) ? row : ["", ...(row.cells ?? [])];
+                    // A row's first cell is its own label (the header's "项目" column).
+                    const r = (Array.isArray(row) ? row : row.cells ?? []) as (string | { text: string })[];
                     return (
                     <tr key={i}>
                       <th scope="row">{String(r[0])}</th>
@@ -140,7 +143,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             </div>
           </section>
         )}
-        {faqExtra ? null : null}
       </main>
       <SiteFooter config={config} />
     </>

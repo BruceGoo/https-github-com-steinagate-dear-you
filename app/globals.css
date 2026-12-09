@@ -57,6 +57,10 @@
   color: var(--ink, #2b2a28);
 }
 
+/* Comparison table: a plan's name never breaks into a word a line; on a phone
+   the table scrolls sideways inside .table-wrap instead of squeezing. */
+.table-wrap th[scope="col"]{white-space:nowrap;min-width:6em}
+.table-wrap th[scope="row"]{min-width:7em}
 html{scroll-padding-top:96px}
 .maker a,.maker button,.maker input,.maker [tabindex],section[id],h2[id]{scroll-margin-top:96px}
 .maker-stage>.card-stage{position:relative}

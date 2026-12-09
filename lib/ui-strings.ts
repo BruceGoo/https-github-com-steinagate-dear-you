@@ -7,6 +7,7 @@ const primary = {
   pricingPlans: "方案", pricingOnce: "年付与一次性贺卡包", pricingCompare: "各方案对比",
   pricingBuy: "购买", pricingStartFree: "免费做贺卡",
   payUnavailable: "付款暂未开通",
+  pricingAnnualLead: "两个年付方案都是一次付清一年，比按月付省 2 个月。",
   contactFormTitle: "写给我们", contactSubject: "主题",
   contactMessage: "内容", contactEmail: "回复邮箱", contactSend: "发送", contactSending: "正在发送…",
   contactSent: "已收到你的留言，我们会尽快回复。", contactFailed: "没有发出去，请稍后再试。",

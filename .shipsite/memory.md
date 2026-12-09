@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-09 · Robots meta must be environment-aware: preview builds render robots "noindex, nofollow", production "index, follow" (app/page.tsx and app/[...path]/page.tsx via isPreviewDeployment()). The X-Robots-Tag header alone does  — why: QA failed the preview with "meta-robots:preview route must carry noindex" on every route while the Worker already sent the header; the owner wants the legal pages indexable on production. (from run_1b41ed6c-577)
 - 2026-12-07 · 首页 h1 必须带主关键词「电子贺卡制作」（站名即关键词）；首屏照片带限 120px 高以免把工具挤出首屏；改 asset_plan 时要在 changes 里整组发（数组是替换，不是合并）。 — why: 渲染门禁曾退回无关键词的 h1；一次部分发送误删了其余图片条目。 (from run_d22e7f73-0ef-design)
