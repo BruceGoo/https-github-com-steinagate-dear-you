@@ -114,13 +114,13 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         )}
 
         {sections.filter((x) => !x.table && x.id !== "faq").map((sec) => (
-          <section key={sec.id} id={sec.id} className="section container two-col">
+          <section key={sec.id} id={sec.id} className="section container">
             <div>
               <h2 className="section-head">{sec.title}</h2>
               <div className="prose">{(sec.body ?? "").split(/\n{2,}/).filter(Boolean).map((p, i) => <p key={i}>{mdInline(p)}</p>)}</div>
             </div>
             {sec.items && sec.items.length > 0 && (
-              <ul className="cards">
+              <ul className="cards plan-cards">
                 {sec.items.map((it) => <li key={it.title} className="card"><h3>{it.title}</h3><p>{mdInline(it.body)}</p></li>)}
               </ul>
             )}

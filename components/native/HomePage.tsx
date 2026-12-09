@@ -36,6 +36,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 function HomeView({ content, strings, config }: { content: HomeContent; strings: ReturnType<typeof uiStringsFor>; config: NativeRouteProps["config"] }) {
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
+  const closing = sections.find((section) => section.id === "closing");
   return (
     <>
       <SiteHeader config={config} />
@@ -48,33 +49,36 @@ function HomeView({ content, strings, config }: { content: HomeContent; strings:
             <CardMaker s={strings} idPrefix="ec" base={absoluteSiteUrl("/")} />
           </div>
         </section>
-        {sections.map((section) => (
+        {/* The copy's closing section is the page's one closing block (below the questions). */}
+        {sections.filter((section) => section.id !== "closing").map((section) => (
           <div className="container" key={section.id}>
-            <section className="section" id={section.id} aria-labelledby={`${section.id}-title`}>
-              <h2 id={`${section.id}-title`}>{section.title}</h2>
-              <p className="lede">{mdInline(section.body)}</p>
-              {section.steps ? (
-                <ol className="steps">
-                  {section.steps.map((step) => (
-                    <li key={step.title}>
-                      <h3>{step.title}</h3>
-                      <p>{mdInline(step.body)}</p>
-                    </li>
-                  ))}
-                </ol>
-              ) : null}
-              {section.items ? (
-                <ul className="cards">
-                  {section.items.map((item) => (
-                    <li key={item.title} className="card">
-                      <h3>{item.title}</h3>
-                      <p>{mdInline(item.body)}</p>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
+            <section className="section home-section" id={section.id} aria-labelledby={`${section.id}-title`}>
+              <div className="home-text">
+                <h2 id={`${section.id}-title`}>{section.title}</h2>
+                <p className="lede">{mdInline(section.body)}</p>
+                {section.steps ? (
+                  <ol className="steps">
+                    {section.steps.map((step) => (
+                      <li key={step.title}>
+                        <h3>{step.title}</h3>
+                        <p>{mdInline(step.body)}</p>
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+                {section.items ? (
+                  <ul className="cards">
+                    {section.items.map((item) => (
+                      <li key={item.title} className="card">
+                        <h3>{item.title}</h3>
+                        <p>{mdInline(item.body)}</p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
               {pictures[section.id] ? (
-                <figure className="figure">
+                <figure className="figure home-figure">
                   <img src={pictures[section.id].src} alt={pictures[section.id].alt} loading="lazy" />
                   <figcaption>{pictures[section.id].caption}</figcaption>
                 </figure>
@@ -94,11 +98,13 @@ function HomeView({ content, strings, config }: { content: HomeContent; strings:
               ))}
             </div>
           </section>
-          <section className="section closing" aria-labelledby="closing-title">
-            <h2 id="closing-title">现在做一张贺卡</h2>
-            <p>选好主题、写好祝福语，三十秒后你就能把链接发进微信。</p>
-            <a href="#card-maker" className="btn btn-primary">{strings.start}</a>
-          </section>
+          {closing ? (
+            <section className="section closing" aria-labelledby="closing-title">
+              <h2 id="closing-title">{closing.title}</h2>
+              <p>{mdInline(closing.body)}</p>
+              <a href="#card-maker" className="btn btn-primary">{strings.start}</a>
+            </section>
+          ) : null}
         </div>
       </main>
       <SiteFooter config={config} />
