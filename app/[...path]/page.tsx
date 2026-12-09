@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { siteConfig, resolveRoute, normalizeRoutePath, localePublicPath } from "@/lib/site-config";
+import { siteConfig, resolveRoute, normalizeRoutePath, localePublicPath, isPreviewDeployment } from "@/lib/site-config";
 import { loadPageContent } from "@/lib/content-loader";
 import { PageRenderer } from "@/components/PageRenderer";
 
@@ -27,10 +27,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: content?.title || route?.title || content?.h1 || siteConfig.title,
     description: (content?.description || route?.description || content?.heroText || content?.h1 || siteConfig.description || "").slice(0, 300),
     // Next injects this as the first <meta name="robots">. PageRenderer also
-    // emits one. They must agree: a route with index: true (the legal pages)
-    // leads with index,follow on every build; the preview Worker keeps itself
-    // out of search with its X-Robots-Tag header.
-    robots: { index: route?.index ?? true, follow: true },
+    // emits one. They must agree: a preview build says noindex on every page,
+    // production leads with index,follow on a route with index: true.
+    robots: { index: (route?.index ?? true) && !isPreviewDeployment(), follow: true },
   };
 }
 
