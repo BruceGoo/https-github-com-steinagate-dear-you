@@ -115,13 +115,14 @@ import { events, isEventsPath } from "./backend/events.mjs";
 
 export default {
   async fetch(request, env) {
-    if (isEventsPath(new URL(request.url).pathname)) return events(request, env, (b, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "content-type": "application/json; charset=utf-8" } }));
-    if (apiPath(new URL(request.url).pathname)) return handleApi(request, env);
-      const secureUrl = httpsRedirectFor(request.url);
+    const pathname = new URL(request.url).pathname;
+    if (isEventsPath(pathname)) return events(request, env, (b, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "content-type": "application/json; charset=utf-8" } }));
+    if (apiPath(pathname)) return handleApi(request, env);
+    const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    const cacheControl = cacheControlFor(pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
@@ -135,6 +136,9 @@ export default {
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
+    // A preview is kept out of search by this header: its legal pages may carry
+    // an "index, follow" meta, which a crawler never reaches on this host.
+    if (preview && !pathname.startsWith("/api/")) headers.set("X-Robots-Tag", "noindex, nofollow");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
