@@ -1129,7 +1129,7 @@
           "actions": [
             {
               "do": "upload",
-              "target": "ecFile",
+              "target": "ecfile",
               "fixture": "image-png",
               "count": 2
             },

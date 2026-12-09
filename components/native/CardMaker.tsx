@@ -81,7 +81,6 @@ export default function CardMaker({ s, idPrefix, base, pickedTheme }: { s: Recor
 
   const onFiles = (event: ChangeEvent<HTMLInputElement>) => {
     if (event.target.files?.length) void addFiles(event.target.files);
-    event.target.value = "";
   };
   const onDrop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
@@ -226,7 +225,7 @@ export default function CardMaker({ s, idPrefix, base, pickedTheme }: { s: Recor
             onDragLeave={() => setDragover(false)}
             onDrop={onDrop}
           >
-            <input ref={fileInput} type="file" name="ecFile" id={`${idPrefix}-file`} data-tool-input="ecFile" accept="image/*" multiple className="file-input" onChange={onFiles} />
+            <input ref={fileInput} type="file" name="ecFile" id={`${idPrefix}-file`} data-tool-input="ecfile" accept="image/*" multiple className="file-input" onChange={onFiles} />
             <button type="button" className="btn btn-secondary" onClick={() => fileInput.current?.click()}>{s.choosePhotos}</button>
             <span className="drop-text">{photos.length ? countText(photos.length) : s.photosHint}</span>
             <span hidden data-photo-count>{countText(photoCount)}</span>
