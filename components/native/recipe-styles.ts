@@ -196,6 +196,13 @@ const pages = `
 .steps li::before{counter-increment:step;content:counter(step);width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:18px}
 .steps h3{font-size:var(--fs-h3)}
 .steps p{color:var(--text-quiet)}
+/* /templates/: each cover is a button that opens the editor with it. */
+.templates{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.template-pick{justify-self:start}
+.template-pick[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.template-pick:focus-visible{outline:2px solid var(--accent,#b8262a);outline-offset:2px}
+.template-pick p{margin:0}
+.template-swatch{display:block;width:44px;height:30px;border-radius:4px;border:1px solid rgba(0,0,0,.2)}
 .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
 @media (max-width:900px){.two-col{grid-template-columns:1fr}}
 .faq{display:grid;gap:12px;max-width:56em}

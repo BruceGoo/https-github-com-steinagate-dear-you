@@ -113,7 +113,7 @@ export function useEnvelope(initial: EnvelopeState = "none") {
   const play = useCallback(() => {
     clear();
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const at = (ms: number, next: EnvelopeState) => timers.current.push(window.setTimeout(() => setState(next), reduced ? 0 : ms));
+    const at = (ms: number, next: EnvelopeState) => timers.current.push(window.setTimeout(() => setState(next), ms));
     setState("sealed");
     timers.current.push(window.requestAnimationFrame(() => setState("playing")));
     at(2300, "opened");

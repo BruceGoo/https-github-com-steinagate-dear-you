@@ -183,12 +183,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/templates/",
+      "contentKey": "templates",
+      "role": "tool_variant",
+      "title": "免费电子贺卡模板：12 套节日主题在线制作 - 电子贺卡制作",
+      "description": "12 套免费电子贺卡模板，春节、生日、圣诞、新年、中秋等主题，不用注册，写祝福语放照片，在线制作成动画贺卡，微信发送。",
+      "index": true,
+      "navLabel": "贺卡模板",
+      "lastModified": "2026-12-09",
+      "canonical": "/templates/"
     }
   ],
   "nav": [
     {
       "label": "做贺卡",
       "href": "/"
+    },
+    {
+      "label": "贺卡模板",
+      "href": "/templates/"
     },
     {
       "label": "价格",
@@ -1497,6 +1512,10 @@
           "href": "/"
         },
         {
+          "label": "贺卡模板",
+          "href": "/templates/"
+        },
+        {
           "label": "价格",
           "href": "/pricing/"
         },
@@ -1529,8 +1548,7 @@
     "reason": "no_domain",
     "deferred": [
       "own_domain",
-      "google_sign_in",
-      "payment_platform"
+      "google_sign_in"
     ]
   }
 }
