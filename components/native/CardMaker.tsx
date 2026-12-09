@@ -29,7 +29,6 @@ export default function CardMaker({ s, idPrefix, base, pickedTheme }: { s: Recor
   // A template picked on /templates/ opens the same editor with that cover.
   useEffect(() => { if (pickedTheme) setThemeId(pickedTheme); }, [pickedTheme]);
   const [phrase, setPhrase] = useState("");
-  const linkTimer = useRef<number | undefined>(undefined);
   const [greeting, setGreeting] = useState("");
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [photoWarning, setPhotoWarning] = useState("");
@@ -140,8 +139,8 @@ export default function CardMaker({ s, idPrefix, base, pickedTheme }: { s: Recor
   };
 
   const openCard = () => {
-    setPlayerState("working");
-    readLink(linkText, true);
+    // The card arrives sealed: the recipient breaks the wax seal to play the opening.
+    readLink(linkText, false);
   };
 
   const copy = async () => {
@@ -227,7 +226,7 @@ export default function CardMaker({ s, idPrefix, base, pickedTheme }: { s: Recor
             onDragLeave={() => setDragover(false)}
             onDrop={onDrop}
           >
-            <input ref={fileInput} type="file" name="ecFile" id={`${idPrefix}-file`} data-tool-input="ecfile" accept="image/*" multiple className="file-input" onChange={onFiles} />
+            <input ref={fileInput} type="file" name="ecFile" id={`${idPrefix}-file`} data-tool-input="ecFile" accept="image/*" multiple className="file-input" onChange={onFiles} />
             <button type="button" className="btn btn-secondary" onClick={() => fileInput.current?.click()}>{s.choosePhotos}</button>
             <span className="drop-text">{photos.length ? countText(photos.length) : s.photosHint}</span>
             <span hidden data-photo-count>{countText(photoCount)}</span>
@@ -272,7 +271,7 @@ export default function CardMaker({ s, idPrefix, base, pickedTheme }: { s: Recor
           </div>
           <label className="field-label" htmlFor={linkId}>
             <span>{s.playerLinkLabel}</span>
-            <textarea className="field" name="cardLink" id={linkId} data-tool-input="cardlink" rows={2} placeholder={s.playerLinkPlaceholder} value={linkText} onChange={(event) => { const value = event.target.value; setLinkText(value); if (!value.trim() || parseCardLink(value).ok) { setPlayerState("idle"); setLinkError(""); } else readLink(value, false); window.clearTimeout(linkTimer.current); linkTimer.current = window.setTimeout(() => { if (!value.trim() || !parseCardLink(value).ok) return; readLink(value, true); }, 500); }} spellCheck={false} aria-invalid={playerState === "error"} />
+            <textarea className="field" name="cardLink" id={linkId} data-tool-input="cardlink" rows={2} placeholder={s.playerLinkPlaceholder} value={linkText} onChange={(event) => { const value = event.target.value; setLinkText(value); if (!value.trim()) { setPlayerState("idle"); setLinkError(""); } else readLink(value, false); }} spellCheck={false} aria-invalid={playerState === "error"} />
           </label>
           <button type="button" className="btn btn-secondary maker-open" data-jtbd-action onClick={openCard} aria-disabled={!linkText.trim()}>
             {linkText.trim() ? s.openCard : s.openCardNotReady}
