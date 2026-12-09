@@ -29,6 +29,7 @@ export default function CardMaker({ s, idPrefix, base, pickedTheme }: { s: Recor
   // A template picked on /templates/ opens the same editor with that cover.
   useEffect(() => { if (pickedTheme) setThemeId(pickedTheme); }, [pickedTheme]);
   const [phrase, setPhrase] = useState("");
+  const linkTimer = useRef<number | undefined>(undefined);
   const [greeting, setGreeting] = useState("");
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [photoWarning, setPhotoWarning] = useState("");
@@ -204,10 +205,11 @@ export default function CardMaker({ s, idPrefix, base, pickedTheme }: { s: Recor
             <label className="field-label" htmlFor={`${idPrefix}-phrase`}>
               <span>{s.phraseLabel}</span>
               <span className="phrase-row">
-                <select name="ecPhrase" id={`${idPrefix}-phrase`} data-tool-input="ecphrase" value={phrase} onChange={(event) => { const value = event.target.value; setPhrase(value); const chosen = PHRASES.find((item) => item.value === value); if (chosen) setGreeting(chosen.label); }}>
+                <select name="ecPhrase" id={`${idPrefix}-phrase`} data-tool-input="ecphrase" value={phrase} onChange={(event) => setPhrase(event.target.value)}>
                   <option value="">{s.phrasePlaceholder}</option>
                   {PHRASES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
                 </select>
+                <button type="button" className="btn btn-secondary phrase-add" onClick={() => { const chosen = PHRASES.find((item) => item.value === phrase); if (!chosen) return; setGreeting(chosen.label); document.getElementById(greetId)?.focus(); }}>{"加入祝福语"}</button>
               </span>
             </label>
           </div>
@@ -268,7 +270,7 @@ export default function CardMaker({ s, idPrefix, base, pickedTheme }: { s: Recor
           </div>
           <label className="field-label" htmlFor={linkId}>
             <span>{s.playerLinkLabel}</span>
-            <textarea className="field" name="cardLink" id={linkId} data-tool-input="cardlink" rows={2} placeholder={s.playerLinkPlaceholder} value={linkText} onChange={(event) => setLinkText(event.target.value)} spellCheck={false} aria-invalid={playerState === "error"} />
+            <textarea className="field" name="cardLink" id={linkId} data-tool-input="cardlink" rows={2} placeholder={s.playerLinkPlaceholder} value={linkText} onChange={(event) => { const value = event.target.value; setLinkText(value); setPlayerState("idle"); setLinkError(""); window.clearTimeout(linkTimer.current); linkTimer.current = window.setTimeout(() => { if (!value.trim()) return; readLink(value, parseCardLink(value).ok); }, 500); }} spellCheck={false} aria-invalid={playerState === "error"} />
           </label>
           <button type="button" className="btn btn-secondary maker-open" data-jtbd-action onClick={openCard} aria-disabled={!linkText.trim()}>
             {linkText.trim() ? s.openCard : s.openCardNotReady}
