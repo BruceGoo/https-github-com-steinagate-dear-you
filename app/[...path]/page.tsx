@@ -29,7 +29,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     // Next injects this as the first <meta name="robots">. PageRenderer also
     // emits one. They must agree: a preview build says noindex on every page,
     // production leads with index,follow on a route with index: true.
-    robots: { index: (route?.index ?? true) && !isPreviewDeployment(), follow: true },
+    robots: isPreviewDeployment()
+      ? { index: false, follow: false }
+      : { index: route?.index ?? true, follow: true },
   };
 }
 

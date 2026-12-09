@@ -11,7 +11,9 @@ export async function generateMetadata(): Promise<Metadata> {
     // The same chain PageRenderer uses for pageTitle/pageDescription.
     title: content.title || homeRoute.title || content.h1,
     description: (content.description || homeRoute.description || content.heroText || content.h1).slice(0, 300),
-    robots: { index: homeRoute.index && !isPreviewDeployment(), follow: true },
+    robots: isPreviewDeployment()
+      ? { index: false, follow: false }
+      : { index: homeRoute.index, follow: true },
   };
 }
 
