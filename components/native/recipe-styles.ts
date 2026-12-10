@@ -243,6 +243,32 @@ const pages = `
 .legal-body section+section{margin-top:8px}
 @media (max-width:900px){.legal{grid-template-columns:1fr}.legal nav{position:static}}
 @media (max-width:900px){:root{--fs-display:34px;--fs-h2:24px;--section:48px;--container:100%}.container{padding:0 18px}.maker-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.maker{padding:14px}.maker-controls{gap:8px}.maker-controls textarea{min-height:64px}.hero .lede{margin-top:6px}.hero{padding-top:14px}}
+
+/* Home: each section's text beside its picture (the picture stays in view), its
+   steps and cards in two columns, so the page reads in about five screens. */
+.home-section{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap,24px);align-items:start}
+.home-text{min-width:0}
+.home-text>.lede{max-width:none}
+.home-text .steps,.home-text .cards{max-width:none}
+.home-section .steps,.home-section .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-figure{margin:0;position:sticky;top:96px;overflow:hidden;border-radius:var(--radius,12px)}
+.home-figure img{display:block;width:100%;height:auto;max-height:78vh;object-fit:cover}
+.home-figure figcaption{padding:10px 14px;font-size:var(--fs-small,14px);color:var(--text-muted,#666)}
+
+/* Pricing: reading text 45-75 characters a line; who each plan is for is one
+   row per plan (name, then its sentence across the page's width). */
+.page .prose p,.page .section-lead{max-width:52em}
+main.page{--measure:52em}
+.section ul.cards.plan-cards{grid-template-columns:minmax(0,1fr);max-width:none}
+.cards.plan-cards .card{display:grid;grid-template-columns:15em minmax(0,1fr);gap:6px var(--gap,24px);align-items:baseline}
+.cards.plan-cards .card h3{margin:0}
+.cards.plan-cards .card p{margin:0}
+@media (max-width:900px){
+.home-section{grid-template-columns:minmax(0,1fr)}
+.home-figure{position:static}
+.home-figure img{max-height:42vh}
+.cards.cards.plan-cards .card{grid-template-columns:minmax(0,1fr)}
+}
 `;
 
 export const recipeStyles: string = base + type + chrome + controls + stage + pages;
