@@ -6,23 +6,24 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { mdInline, type PageCopy } from "./md";
 
-// Figures from the pricing contract (monetization/1.3): the yuan a buyer pays today.
+// Figures from the pricing contract (monetization/1.3): the yuan a buyer pays today,
+// each with its USD equivalent (7.1 CNY per USD) said once beside it.
 type Tier = {
   id: string; name: string; lead: string; big: string; per: string; note: ReactNode; terms: string;
   perks: string[]; checkout: boolean; lead2?: boolean;
 };
 const tiers: Tier[] = [
-  { id: "free", name: "免费", lead: "现在就做一张，不用注册", big: "¥0", per: "", terms: "不用注册，贺卡不带水印", checkout: false, note: "不花钱，不用登录",
+  { id: "free", name: "免费", lead: "现在就做一张，不用注册", big: "¥0", per: "", terms: "不用注册，贺卡不带水印，$0", checkout: false, note: "不花钱，不用登录",
     perks: ["12 套节日主题", "自己写祝福语", "最多 6 张照片", "拆火漆、展开、点树的动画贺卡", "导出 1080px PNG 贺卡", "贺卡链接发微信"] },
-  { id: "pro", name: "AI 贺卡会员", lead: "一句话，AI 帮你画出这张卡", big: "¥9.9", per: "首月", lead2: true, terms: "新客户首月 ¥9.9，之后 ¥19/月，可随时取消", checkout: true, note: "随时取消",
+  { id: "pro", name: "AI 贺卡会员", lead: "一句话，AI 帮你画出这张卡", big: "¥9.9", per: "首月", lead2: true, terms: "新客户首月 ¥9.9（$1.40），之后 ¥19（$2.70）/月，可随时取消", checkout: true, note: "随时取消",
     perks: ["每月 60 张 AI 贺卡", "每月 60 条 AI 祝福语", "500 套主题", "保存最近 100 张贺卡", "含免费版的全部功能"] },
-  { id: "studio", name: "创意视频会员", lead: "会动的视频贺卡，直接发微信", big: "¥39", per: "/月", terms: "按月付费，可随时取消", checkout: true, note: "随时取消",
+  { id: "studio", name: "创意视频会员", lead: "会动的视频贺卡，直接发微信", big: "¥39", per: "/月（$5.50）", terms: "按月付费，可随时取消", checkout: true, note: "随时取消",
     perks: ["每月 60 次视频导出", "每月 200 张 AI 贺卡", "AI 优先生成", "保存最近 500 张贺卡", "含 AI 贺卡会员的全部功能"] },
 ];
 const yearly = [
-  { id: "pro-annual", name: "AI 贺卡会员 · 年付", big: "¥15.8", per: "/月", raw: "190", note: "按年 ¥190 计费", terms: "每年支付 ¥190，可随时取消，不再续费", perks: ["与月付相同：每月 60 张 AI 贺卡、500 套主题"] },
-  { id: "studio-annual", name: "创意视频会员 · 年付", big: "¥32.5", per: "/月", raw: "390", note: "按年 ¥390 计费", terms: "每年支付 ¥390，可随时取消，不再续费", perks: ["与月付相同：每月 60 次视频导出、200 张 AI 贺卡"] },
-  { id: "pack-10", name: "10 张 AI 贺卡包", big: "¥12.9", per: " 一次", raw: "12.9", note: "不自动续费，额度用完为止", terms: "一次性付 ¥12.9，含 10 张 AI 贺卡和 10 条祝福语，不含视频导出和保存记录", perks: ["只为这一次祝福", "10 张 AI 贺卡", "10 条 AI 祝福语"] },
+  { id: "pro-annual", name: "AI 贺卡会员 · 年付", big: "¥15.8", per: "/月", raw: "190", note: "按年 ¥190（$26.80/年）计费", terms: "每年支付 ¥190，可随时取消，不再续费", perks: ["与月付相同：每月 60 张 AI 贺卡、500 套主题"] },
+  { id: "studio-annual", name: "创意视频会员 · 年付", big: "¥32.5", per: "/月", raw: "390", note: "按年 ¥390（$54.90/年）计费", terms: "每年支付 ¥390，可随时取消，不再续费", perks: ["与月付相同：每月 60 次视频导出、200 张 AI 贺卡"] },
+  { id: "pack-10", name: "10 张 AI 贺卡包", big: "¥12.9", per: " 一次", raw: "12.9", note: "不自动续费，额度用完为止", terms: "一次性付 ¥12.9（$1.80），含 10 张 AI 贺卡和 10 条祝福语，不含视频导出和保存记录", perks: ["只为这一次祝福", "10 张 AI 贺卡", "10 条 AI 祝福语"] },
 ];
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
