@@ -62,6 +62,9 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
   const [resultInfo, setResultInfo] = useState<{ size: number; lines: number; cut: boolean } | null>(null);
   const [downloadUrl, setDownloadUrl] = useState("");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  // the shown canvas is mounted only with a result; the first draw lands on this one
+  const spareCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const photosRef = useRef<Photo[]>([]);
   const greetRef = useRef<HTMLTextAreaElement | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
   const resultRef = useRef<HTMLDivElement | null>(null);
@@ -74,12 +77,27 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
     });
   }, []);
 
-  useEffect(() => () => photos.forEach((p) => URL.revokeObjectURL(p.url)), [photos]);
+  useEffect(() => {
+    photosRef.current = photos;
+  }, [photos]);
+  useEffect(() => () => photosRef.current.forEach((p) => URL.revokeObjectURL(p.url)), []);
+
+  // when the result's own canvas mounts, it receives the card drawn on the spare one
+  useEffect(() => {
+    const shown = canvasRef.current;
+    const spare = spareCanvasRef.current;
+    if (phase !== "success" || !shown || !spare) return;
+    shown.width = spare.width;
+    shown.height = spare.height;
+    shown.getContext("2d")?.drawImage(spare, 0, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
+
+  const anyCanvas = () => canvasRef.current ?? (spareCanvasRef.current ??= document.createElement("canvas"));
 
   const render = useCallback(
     async (list: Photo[], text: string, themeId: ThemeId, progress?: (line: string) => void) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return null;
+      const canvas = anyCanvas();
       if (canvas.width !== CARD_W) {
         canvas.width = CARD_W;
         canvas.height = CARD_H;
@@ -104,7 +122,7 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
   );
 
   const makeDownloadUrl = useCallback(() => {
-    const canvas = canvasRef.current;
+    const canvas = anyCanvas();
     if (!canvas) return;
     if (downloadUrl) URL.revokeObjectURL(downloadUrl);
     canvas.toBlob((blob) => {
