@@ -122,12 +122,8 @@ a { color: var(--accent); }
 .tpl-card { display: grid; gap: 10px; padding: var(--space-m); background: var(--surface); border-radius: var(--radius); }
 .tpl-cover { block-size: 150px; border-radius: var(--radius-control); position: relative; overflow: hidden; }
 .tpl-cover::after { content: ""; position: absolute; inset: auto 0 0 0; block-size: 38%; background: rgb(255 255 255 / 0.18); clip-path: polygon(0 60%, 12% 30%, 25% 55%, 40% 20%, 55% 60%, 70% 35%, 85% 55%, 100% 25%, 100% 100%, 0 100%); }
-.tpl-cover[data-theme="spring"] { background: #c8102e; }
-.tpl-cover[data-theme="midautumn"] { background: #1b2a4a; }
-.tpl-cover[data-theme="christmas"] { background: #1f5a3a; }
-.tpl-cover[data-theme="birthday"] { background: #f2a9bf; }
-.tpl-cover[data-theme="newyear"] { background: #7a1f2b; }
-.tpl-cover[data-theme="teacher"], .tpl-cover[data-theme="parents"], .tpl-cover[data-theme="graduate"] { background: #3b5a8f; }
+/* The cover takes its two tones from the generator's own theme colours (--tpl-top, --tpl-bottom, set per card). */
+.tpl-cover { background: linear-gradient(180deg, var(--tpl-top, #c9302f), var(--tpl-bottom, #a61b22)); }
 .tpl-card h3 { margin: 0; font-size: 1.15rem; }
 .tpl-card p { margin: 0; color: var(--text-muted); }
 .tpl-card a { font-weight: 600; text-decoration: none; }
