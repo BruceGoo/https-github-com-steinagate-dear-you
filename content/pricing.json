@@ -1,288 +1,163 @@
 {
-  "title": "电子贺卡制作价格：付费版会员与 AI 贺卡包",
-  "description": "电子贺卡制作付费版价格：AI 贺卡会员、创意视频会员与一次性贺卡包，所有价格含税。随时取消，额度每个计费周期重置。",
-  "h1": "电子贺卡制作价格：免费、付费版会员与 AI 贺卡包",
-  "heroText": "这些方案给想把贺卡卡面换成 AI 插画、想发视频贺卡，或想把做过的贺卡留着的个人。制作和发送基础贺卡始终免费；下面是付费版能多做的事，所有价格含税。",
+  "title": "电子贺卡制作付费版 - 价格与方案",
+  "description": "电子贺卡制作的付费版价格：专业版按月或按年订阅，每月 610 次云端生成，另有不过期的点数包。免费版仍在你的设备上免费使用。",
+  "h1": "电子贺卡制作付费版：价格与方案",
+  "heroText": "这些方案给经常做贺卡、想让照片和祝福语由更强的云端模型处理的人。免费版照旧在浏览器里免费做纸雕贺卡，做好后生成分享链接就能微信发送；付费只买云端生成。想先看看效果，可以从[贺卡模板](/templates/)里挑一套主题。",
   "ctas": [
     {
-      "label": "先免费做一张贺卡",
-      "href": "/",
-      "primary": false
-    },
-    {
-      "label": "首月 ¥9.9 开通 AI 贺卡会员",
+      "label": "订阅专业版（按月）",
       "href": "/pricing/",
       "primary": true,
-      "action": "soon",
-      "product": "pro"
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
     },
     {
-      "label": "按年订阅 AI 贺卡会员",
+      "label": "订阅专业版（按年）",
       "href": "/pricing/",
       "primary": false,
-      "action": "soon",
-      "product": "pro-annual"
+      "action": "checkout",
+      "product": "pro-yearly",
+      "provider": "stripe"
     },
     {
-      "label": "订阅创意视频会员",
+      "label": "购买点数包",
       "href": "/pricing/",
       "primary": false,
-      "action": "soon",
-      "product": "studio"
-    },
-    {
-      "label": "按年订阅创意视频会员",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "soon",
-      "product": "studio-annual"
-    },
-    {
-      "label": "购买 10 张 AI 贺卡包",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "soon",
-      "product": "pack-10"
+      "action": "checkout",
+      "product": "credit-pack",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "方案",
-      "body": "每个方案适合谁：先按下面几句对号入座，再回到上面的方案卡看价格和额度。",
+      "body": "三个付费选项，一个免费版本。按你做贺卡的频率选。",
       "items": [
         {
-          "title": "免费版",
-          "body": "适合一年只发几张、愿意自己写祝福语的人。卡面用固定的节日主题，祝福语和照片编在链接里，本站不保存。"
+          "title": "免费版 · $0",
+          "body": "在你的设备上渲染纸雕贺卡，选节日主题、写祝福语、放最多六张照片，无需登录，没有次数限制。"
         },
         {
-          "title": "AI 贺卡会员（推荐）",
-          "body": "适合大多数人：想让卡面是 AI 画的插画，又不需要视频。祝福语可以自己写，也可以让 AI 代写。"
+          "title": "专业版（按月）",
+          "body": "$8 /月。每月 610 次云端生成，随时取消。"
         },
         {
-          "title": "AI 贺卡会员 · 年付",
-          "body": "适合每年固定几个节日都要发贺卡、不想每月付款的人。一年付一次，之后每个节日直接做。"
+          "title": "专业版（按年）",
+          "body": "$6.67 /月，省 17%，按年计费 $80。每月 610 次云端生成，随时取消。"
         },
         {
-          "title": "创意视频会员",
-          "body": "适合想直接发视频、不想让对方点开链接的人。生成时排在队首，做完直接导出 MP4。"
-        },
-        {
-          "title": "创意视频会员 · 年付",
-          "body": "适合每年都要给家人群或客户发视频贺卡的人，一年只付一次，不用每月记得续费。"
-        },
-        {
-          "title": "10 张 AI 贺卡包",
-          "body": "适合只在某个节日前做几张的人：不用订阅，额度用完为止，之后不想要了也不用取消。"
+          "title": "点数包",
+          "body": "$3.99 一次性。150 次云端生成，永不过期，不续费。"
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "方案对比",
-      "body": "各行是各版本真正不同的地方。",
+      "title": "免费与付费的区别",
+      "body": "只有一件事不同：生成在哪里完成。",
       "table": {
-        "caption": "免费版与付费版的区别",
+        "caption": "四个选项对照",
         "columns": [
-          "项目",
           "免费版",
-          "AI 贺卡会员",
-          "创意视频会员",
-          "10 张 AI 贺卡包"
+          "专业版",
+          "点数包"
         ],
         "rows": [
           {
             "cells": [
-              "AI 撰写祝福语",
-              "无",
-              "有",
-              "有",
-              "无"
+              "价格",
+              "$0",
+              "$8 /月 或 $80 /年"
             ]
           },
           {
             "cells": [
-              "卡面生成顺序",
+              "云端生成",
+              "无",
+              "每月 610 次"
+            ]
+          },
+          {
+            "cells": [
+              "未用完的生成",
               "—",
-              "标准",
-              "优先生成",
-              "标准"
+              "每月清零"
             ]
           },
           {
             "cells": [
-              "节日封面主题",
-              "12 套",
-              "全部 500 套",
-              "全部 500 套",
-              "12 套"
+              "续费",
+              "不适用",
+              "到期自动续费，可随时取消"
             ]
           },
           {
             "cells": [
-              "保存做过的贺卡",
-              "无",
-              "最近 50 张",
-              "最近 50 张",
-              "无"
-            ]
-          },
-          {
-            "cells": [
-              "视频贺卡导出",
-              "无",
-              "无",
-              "1080 像素 MP4",
-              "无"
-            ]
-          },
-          {
-            "cells": [
-              "额度规则",
-              "无额度限制",
-              "每月重置",
-              "每月重置",
-              "10 张，永不过期"
-            ]
-          },
-          {
-            "cells": [
-              "取消",
-              "不需要",
-              "随时",
-              "随时",
-              "无订阅"
+              "设备上制作",
+              "可以",
+              "可以"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-08"
+        ]
       }
     },
     {
       "id": "faq",
       "title": "常见问题",
-      "body": "关于扣费、取消和退款。"
-    },
-    {
-      "id": "assurance",
-      "title": "放心购买",
-      "body": "结账由支付服务商加密处理，随时可取消。结果有问题或想问账单，写给[联系我们](/contact/)。"
+      "body": "关于扣款、取消和退款的几个问题。"
     }
   ],
   "faq": [
     {
-      "question": "订阅的额度什么时候重置？",
-      "answer": "每个计费周期开始时重置：按月订阅每月重置一次，年付订阅同样每月重置一次。月付每月 60 或 200 张，以你选的方案为准。"
-    },
-    {
-      "question": "贺卡包的额度会过期吗？",
-      "answer": "不会。10 张 AI 贺卡包是一次性购买，里面的额度永不过期，用完为止，也没有订阅需要取消。"
-    },
-    {
-      "question": "额度用完了怎么办？",
-      "answer": "当期额度用完后，可以等下一周期重置，换额度更大的方案，或者继续用免费版做贺卡，免费版在你自己的设备上运行。"
+      "question": "什么时候扣款？",
+      "answer": "订阅在购买当天扣第一笔，之后每月或每年在同一天自动续费。点数包只在购买时扣一次。"
     },
     {
       "question": "怎么取消订阅？",
-      "answer": "登录后在账户里随时取消，不收手续费。取消后会员权益和当期额度保留到已付周期结束，之后不再扣费。"
+      "answer": "登录后在账户的订阅页面点取消，不再扣下一期的钱。取消后，本期剩下的云端生成次数仍可用到付费期结束。"
+    },
+    {
+      "question": "这个月的生成次数用完了怎么办？",
+      "answer": "当月的 610 次用完后，要等下个计费周期恢复，或者买一个点数包补足。免费版不受影响，仍可在设备上做贺卡。"
+    },
+    {
+      "question": "点数包的次数会过期吗？",
+      "answer": "不会。150 次生成记在你的账户里，用完为止，和订阅是否有效无关。"
     },
     {
       "question": "可以退款吗？",
-      "answer": "会员额度和贺卡包属于虚拟商品，结账时会请你确认。退款条件见[退款说明](/refund/)；未使用的首月优惠价取消后不再恢复。"
+      "answer": "可以，条件和办理步骤见[退款说明](/refund/)。退款原路退回到你付款时用的方式。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "Product",
+    "name": "电子贺卡制作 专业版",
+    "brand": {
+      "@type": "Brand",
+      "name": "电子贺卡制作"
+    },
+    "description": "每月 610 次云端贺卡生成",
+    "offers": [
       {
-        "@type": "Product",
-        "@id": "https://site.example/pricing/#pro",
-        "name": "AI 贺卡会员",
-        "description": "每月 60 张 AI 卡面，AI 撰写祝福语，保存最近 50 张贺卡。",
-        "offers": {
-          "@type": "Offer",
-          "price": "2.70",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
-        }
+        "@type": "Offer",
+        "name": "专业版（按月）",
+        "price": "8",
+        "priceCurrency": "USD"
       },
       {
-        "@type": "Product",
-        "@id": "https://site.example/pricing/#pro-annual",
-        "name": "AI 贺卡会员（年付）",
-        "description": "每月 60 张 AI 卡面，按年付费。",
-        "offers": {
-          "@type": "Offer",
-          "price": "26.80",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
-        }
+        "@type": "Offer",
+        "name": "专业版（按年）",
+        "price": "80",
+        "priceCurrency": "USD"
       },
       {
-        "@type": "Product",
-        "@id": "https://site.example/pricing/#studio",
-        "name": "创意视频会员",
-        "description": "每月 200 张 AI 卡面，1080 像素视频导出，保存最近 50 张贺卡。",
-        "offers": {
-          "@type": "Offer",
-          "price": "5.50",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
-        }
-      },
-      {
-        "@type": "Product",
-        "@id": "https://site.example/pricing/#studio-annual",
-        "name": "创意视频会员（年付）",
-        "description": "每月 200 张 AI 卡面，按年付费。",
-        "offers": {
-          "@type": "Offer",
-          "price": "54.90",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
-        }
-      },
-      {
-        "@type": "Product",
-        "@id": "https://site.example/pricing/#pack-10",
-        "name": "10 张 AI 贺卡包",
-        "description": "一次性 10 张 AI 卡面，永不过期。",
-        "offers": {
-          "@type": "Offer",
-          "price": "1.80",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://site.example/pricing/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "订阅的额度什么时候重置？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "每个计费周期开始时重置。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "贺卡包的额度会过期吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "不会。10 张 AI 贺卡包是一次性购买，额度永不过期。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "怎么取消订阅？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "登录后在账户里随时取消。取消后权益保留到已付周期结束。"
-            }
-          }
-        ]
+        "@type": "Offer",
+        "name": "点数包",
+        "price": "3.99",
+        "priceCurrency": "USD"
       }
     ]
   }

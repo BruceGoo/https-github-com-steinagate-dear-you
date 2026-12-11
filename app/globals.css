@@ -1,11 +1,17 @@
 @import "tailwindcss";
+@import "./frame-theme.css";
 
 /* This site's stylesheet. It is the site's own file: its engineer writes the
-   design system here (the :root values, the base styles, anything else).
-   The platform ships no values and no base styles. The block below only
-   names Tailwind utilities after CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …) so the site's own markup has
-   class names to use; a variable the site does not define paints nothing. Rename, extend or delete it as the design needs. */
+   look here (the :root colour, font, radius and motion values, the base
+   styles, anything else). The geometry is the platform's: app/frame.css
+   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
+   page's lines, the spacing and type scale and the control sizes, and the
+   line above swaps Tailwind's own scales for its names (p-group, gap-related,
+   text-2, max-w-content; app/frame-theme.css lists them), so p-4, max-w-5xl
+   and md: do not exist here. The block below names Tailwind colour and
+   radius utilities after the site's CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …); a variable the site does not
+   define paints nothing. Rename, extend or delete it as the design needs. */
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
@@ -35,33 +41,6 @@
   --color-warn-line: var(--warn-line);
   --color-bad-line: var(--bad-line);
 
-  --spacing-related: var(--space-related);
-  --spacing-group: var(--space-group);
-  --spacing-section: var(--space-section);
-
-  --text-display: var(--type-display);
-  --text-title: var(--type-title);
-  --text-heading: var(--type-heading);
-  --text-lead: var(--type-lead);
-
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
-
-.plan-soon {
-  margin: 0;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  font-size: 15px;
-  color: var(--ink, #2b2a28);
-}
-
-/* Comparison table: a plan's name never breaks into a word a line; on a phone
-   the table scrolls sideways inside .table-wrap instead of squeezing. */
-.table-wrap th[scope="col"]{white-space:nowrap;min-width:6em}
-.table-wrap th[scope="row"]{min-width:7em}
-html{scroll-padding-top:96px}
-.maker a,.maker button,.maker input,.maker [tabindex],section[id],h2[id]{scroll-margin-top:96px}
-.maker-stage>.card-stage{position:relative}
-.maker-stage>.maker-output,.maker-stage>label,.maker-stage>.maker-open{position:relative;z-index:2}

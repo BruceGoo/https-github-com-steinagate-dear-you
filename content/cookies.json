@@ -1,0 +1,68 @@
+{
+  "title": "Cookie 政策 - 电子贺卡制作",
+  "description": "电子贺卡制作的 Cookie 放策：免费在线制作电子贺卡时不上传照片，网站只在登录、付费和云端生成时使用必要的 Cookie，不投放广告，也不使用广告追踪。",
+  "h1": "电子贺卡制作的 Cookie 政策",
+  "heroText": "电子贺卡制作只在必要的地方使用 Cookie：购买专业版后的登录状态和付费流程。免费在线制作生日贺卡和其他电子贺卡时，照片和祝福语留在你的浏览器里，不会被上传。",
+  "ctas": [
+    {
+      "label": "开始制作电子贺卡",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-cookies-are",
+      "title": "Cookie 是什么",
+      "body": "Cookie 是网站存放在你浏览器里的小段文字，用来记住你是谁、做过什么。本站只用网站运行必需的那一类，你可以随时在浏览器设置里清除它们。"
+    },
+    {
+      "id": "cookies-we-use",
+      "title": "本站使用的 Cookie",
+      "body": "本站没有广告，也没有第三方广告或跨站追踪 Cookie。",
+      "items": [
+        {
+          "title": "付费流程",
+          "body": "在结账期间记住本次订单，只在付费流程中使用。"
+        }
+      ]
+    },
+    {
+      "id": "photos-and-cards",
+      "title": "贺卡和照片",
+      "body": "免费制作的电子贺卡在你的浏览器里渲染，照片文件不会被上传，也不靠 Cookie 保存。使用付费的云端生成时，你输入的内容会发送到本站服务器，具体见[隐私政策](/privacy/)。"
+    },
+    {
+      "id": "your-choices",
+      "title": "如何管理 Cookie",
+      "body": "清除浏览器数据会退出登录，但不影响你已经购买的方案，重新登录后即可继续使用。",
+      "steps": [
+        {
+          "title": "在浏览器设置中清除 Cookie",
+          "body": "各大浏览器都在“隐私与安全”设置里提供这个选项，可以只清除本站的。"
+        },
+        {
+          "title": "屏蔽 Cookie 的影响",
+          "body": "如果完全禁用 Cookie，免费在线制作贺卡不受影响，但登录和付费流程无法完成。"
+        }
+      ]
+    },
+    {
+      "id": "changes-and-contact",
+      "title": "政策更新与联系",
+      "body": "本站新增需要 Cookie 的功能时，会在这页更新说明。对 Cookie 有疑问，可以通过[联系我们](/contact/)页面的留言表单写信，请写明你使用的浏览器和遇到的情况。使用条款见[服务条款](/terms/)。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie 政策 - 电子贺卡制作",
+    "description": "电子贺卡制作的 Cookie 政策：免费在线制作电子贺卡时不上传照片，网站只在登录、付费和云端生成时使用必要的 Cookie。",
+    "inLanguage": "zh-CN",
+    "isAccessibleForFree": true,
+    "publisher": {
+      "@type": "Organization",
+      "name": "电子贺卡制作"
+    }
+  }
+}

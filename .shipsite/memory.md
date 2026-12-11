@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-11 · The design render (render_draft) could not run on 2026-12-11: the owner's Cloudflare browser daily allowance was spent, so the home first screen is unproven by a drawing. — why: The build should build the home from first_screen_brief and the components section, and the next design run should draw it first before changing the system. (from run_041ca328-6e8-design)
 
 ## Lessons
 - 2026-12-09 · Page styles for this site ship from components/native/recipe-styles.ts (exported string), not app/globals.css; put new CSS rules at the end of recipeStyles or the built pages never get them. — why: Rules added to globals.css were absent from dist CSS and the pricing measure/table findings stayed until moved. (from run_5f39d372-fa4)
