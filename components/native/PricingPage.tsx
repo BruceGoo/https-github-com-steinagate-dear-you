@@ -53,8 +53,10 @@ export default function PricingPage({ content }: NativeRouteProps) {
               const isPaid = paid(item);
               return (
                 <article className={`plan${isPaid ? "" : " plan-free"}`} key={item.title}>
-                  <h3>{name}</h3>
-                  <p className="plan-price">{price ?? bodyPrice}</p>
+                  <div className="plan-head">
+                    <h3>{name}</h3>
+                    <p className="plan-price">{price ?? bodyPrice}</p>
+                  </div>
                   <p className="plan-note">{rich(includes)}</p>
                   {isPaid ? (
                     <p className="plan-action">

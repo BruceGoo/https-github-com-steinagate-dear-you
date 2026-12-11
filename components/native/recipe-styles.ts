@@ -170,6 +170,13 @@ a { color: var(--accent); }
 .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-m); }
 .plan { display: grid; gap: 10px; align-content: start; padding: var(--space-m); background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line); }
 .plan[data-featured] { border: 3px solid var(--accent); }
+/* Wide screens: one plan per row, name and price | what it includes (a readable 45-75 characters) | action. */
+@media (min-width: 1024px) {
+  .plan-grid { grid-template-columns: minmax(0, 1fr); }
+  .plan-head { display: grid; gap: 6px; }
+  .plan-grid .plan-price { font-size: 1.5rem; }
+  .plan { grid-template-columns: 250px minmax(0, 1fr) 160px; align-items: center; column-gap: var(--space-m); padding-inline: var(--space-m); }
+}
 .plan h3 { margin: 0; font-size: 1.25rem; }
 .plan-price { font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .plan-price small { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
