@@ -1,303 +1,346 @@
 "use client";
 
-// The home page's one instrument: three tool specs (paper-card-maker,
-// card-share, card-link-player) around one set of shared fields and one stage.
-// The card is drawn in the browser, carried in the link's # fragment, and
-// exported as PNG here; nothing is uploaded.
+// The card-maker tool. Its hooks (tool-specs.json card-maker): [data-tool="card-maker"] with data-state,
+// #ec-theme, #ec-greet, #ec-phrase + its append button, #ec-file, [data-photo] thumbnails, [data-card-canvas]
+// the 1080px card, [data-greeting] the words as text, and the download button.
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from "react";
-import {
-  MAX_PHOTOS, PHRASES, THEMES, cardHash, exportCardPng, hashOf, parseCardLink, shrinkPhoto,
-  type CardData,
-} from "@/lib/card-link";
-import { CardStage, PlayButton, useCardImages, useEnvelope } from "./card-stage";
-import { toolEvent } from "@/lib/analytics";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
+import type { UiStrings } from "../../lib/ui-strings";
+import { fill, themeNames } from "../../lib/ui-strings";
+import { CARD_H, CARD_W, THEMES, drawCard, type ThemeId } from "../../lib/card-engine";
 
-type Photo = { small: string; full: string };
-type Shown = { card: CardData; link: string; fulls: string[] };
-type SpecState = "idle" | "working" | "success" | "error";
+const MAX_PHOTOS = 6;
+const MAX_BYTES = 20 * 1024 * 1024;
+const PHRASES = [
+  "愿你新的一年，平安喜乐，事事顺心。",
+  "生日快乐！愿你眼里有光，心中有暖，所遇皆美好。",
+  "花好月圆，愿你与家人团圆，日子甜甜。",
+  "圣诞快乐，愿你被温柔以待，冬天也暖暖的。",
+  "谢谢过去一年有你，新的一年也要一起走。",
+  "辛苦啦，愿你好好休息，健康最重要。",
+  "恭喜恭喜，愿你财源广进，笑口常开。",
+  "新岁启封，万事胜意。",
+];
 
-/** The acceptance sample the contract asks the shared fields to open with. */
+type Photo = { source: CanvasImageSource & { width: number; height: number }; url: string; name: string };
 
-/**
- * `base` is the absolute address of the page this card maker is mounted on,
- * passed in by the server-rendered page (site origin plus the route path).
- * The link a visitor copies is that address plus the card's # fragment.
- */
-export default function CardMaker({ s, idPrefix, base, pickedTheme }: { s: Record<string, string>; idPrefix: string; base: string; pickedTheme?: string }) {
-  const [themeId, setThemeId] = useState<string>(pickedTheme ?? "birthday");
-  // A template picked on /templates/ opens the same editor with that cover.
-  useEffect(() => { if (pickedTheme) setThemeId(pickedTheme); }, [pickedTheme]);
-  const [phrase, setPhrase] = useState("");
+type Phase = "idle" | "working" | "success" | "error";
+
+async function loadPhoto(file: File): Promise<Photo> {
+  const url = URL.createObjectURL(file);
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("no canvas");
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    return { source: canvas, url, name: file.name };
+  } catch (error) {
+    URL.revokeObjectURL(url);
+    throw error;
+  }
+}
+
+export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initialTheme?: string }) {
+  const startTheme = (initialTheme && initialTheme in THEMES ? initialTheme : "spring") as ThemeId;
+  const [theme, setTheme] = useState<ThemeId>(startTheme);
   const [greeting, setGreeting] = useState("");
+  const [phrase, setPhrase] = useState("");
   const [photos, setPhotos] = useState<Photo[]>([]);
-  const [photoWarning, setPhotoWarning] = useState("");
-  const [dragover, setDragover] = useState(false);
-  const [linkText, setLinkText] = useState("");
-  const [linkError, setLinkError] = useState("");
-  const [makerState, setMakerState] = useState<SpecState>("idle");
-  const [shareState, setShareState] = useState<SpecState>("idle");
-  const [playerState, setPlayerState] = useState<SpecState>("idle");
-  const [progress, setProgress] = useState(0);
-  const [step, setStep] = useState(0);
-  const [copied, setCopied] = useState(false);
-  const [exporting, setExporting] = useState(false);
-  const [made, setMade] = useState<Shown | null>(null);
-  const [opened, setOpened] = useState<Shown | null>(null);
-  const fileInput = useRef<HTMLInputElement>(null);
-  const envelope = useEnvelope();
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [error, setError] = useState<{ where: "greet" | "photo" | "render"; text: string } | null>(null);
+  const [note, setNote] = useState("");
+  const [over, setOver] = useState(false);
+  const [workingLine, setWorkingLine] = useState("");
+  const [resultInfo, setResultInfo] = useState<{ size: number; lines: number; cut: boolean } | null>(null);
+  const [downloadUrl, setDownloadUrl] = useState("");
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const greetRef = useRef<HTMLTextAreaElement | null>(null);
+  const fileRef = useRef<HTMLInputElement | null>(null);
+  const resultRef = useRef<HTMLDivElement | null>(null);
+  const fontsReady = useRef(false);
 
-  const theme = THEMES.find((item) => item.id === themeId) ?? THEMES[0];
-  const draft: CardData = useMemo(() => ({ theme, greeting, photos: photos.map((photo) => photo.small) }), [theme, greeting, photos]);
-  const shown = made ?? opened;
-  const { images } = useCardImages(shown?.card ?? draft);
-  const fulls = made ? made.fulls : shown ? shown.card.photos : [];
-  const ready = greeting.trim().length > 0;
-  const steps = [s.themeLabel, s.stepPhotos, s.stepDraw];
-  const greetId = `${idPrefix}-greeting`;
-  const linkId = `${idPrefix}-link`;
-  const countText = (n: number) => s.photoCount.replace("{count}", String(n));
-
-  const addFiles = useCallback(async (files: FileList | File[]) => {
-    const all = Array.from(files);
-    const room = MAX_PHOTOS - photos.length;
-    const good = all.filter((file) => file.type.startsWith("image/")).slice(0, Math.max(0, room));
-    if (all.length - good.length > 0) setPhotoWarning(room <= 0 ? s.tooManyPhotos : s.badPhoto.replace("{n}", "1"));
-    const slots: Photo[] = good.map((file) => ({ small: "", full: URL.createObjectURL(file) }));
-    setPhotos((current) => [...current, ...slots]);
-    const shrunk = await Promise.all(slots.map(async (slot) => {
-      try {
-        const bytes = await fetch(slot.full).then((r) => r.arrayBuffer());
-        return await shrinkPhoto(new Blob([bytes]));
-      } catch {
-        return "";
-      }
-    }));
-    setPhotos((current) => current.map((photo) => {
-      const index = slots.findIndex((slot) => slot.full === photo.full);
-      return photo.small === "" && index >= 0 && shrunk[index] ? { ...photo, small: shrunk[index] } : photo;
-    }));
-  }, [photos.length, s.tooManyPhotos, s.badPhoto]);
-
-  const onFiles = (event: ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files?.length) void addFiles(event.target.files);
-  };
-  const onDrop = (event: DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    setDragover(false);
-    if (event.dataTransfer.files?.length) void addFiles(event.dataTransfer.files);
-  };
-
-  const share = (next: Shown) => {
-    setShareState("success");
-    setCopied(false);
-    setLinkError("");
-  };
-
-  const make = async () => {
-    if (!ready) {
-      document.getElementById(greetId)?.focus();
-      return;
-    }
-    setMakerState("working");
-    toolEvent("task_start", { tool_id: "paper-card-maker", photos: photos.length, theme: themeId });
-    setProgress(10); setStep(0);
-    await new Promise((resolve) => setTimeout(resolve, 140));
-    setProgress(50); setStep(1);
-    await new Promise((resolve) => setTimeout(resolve, 160));
-    setProgress(84); setStep(2);
-    await new Promise((resolve) => setTimeout(resolve, 180));
-    const card: CardData = { theme, greeting: greeting.trim(), photos: photos.filter((photo) => photo.small).map((photo) => photo.small) };
-    const fullsNow = photos.filter((photo) => photo.small).map((photo) => photo.full);
-    const link = cardHash(card);
-    setProgress(100);
-    setMade({ card, link, fulls: fullsNow });
-    setOpened(null);
-    setLinkText(link);
-    setMakerState("success");
-    toolEvent("task_complete", { tool_id: "paper-card-maker", photos: made?.card.photos.length ?? 0, theme: themeId });
-    share({ card, link, fulls: fullsNow });
-    envelope.seal();
-  };
-
-  const readLink = (value: string, andOpen: boolean) => {
-    const parsed = parseCardLink(value);
-    if (!value.trim() || !parsed.ok) {
-      setLinkError(value.trim() ? s.linkInvalid : s.linkEmpty);
-      setPlayerState("error");
-      setShareState("error");
-      return false;
-    }
-    setLinkError("");
-    const next = { card: parsed.card, link: hashOf(value) || value, fulls: parsed.card.photos };
-    setOpened(next);
-    setPlayerState("success");
-    share(next);
-    if (andOpen) envelope.play(); else envelope.seal();
-    return true;
-  };
-
-  const openCard = () => {
-    // The card arrives sealed: the recipient breaks the wax seal to play the opening.
-    readLink(linkText, false);
-  };
-
-  const copy = async () => {
-    const text = shown?.link ?? "";
-    if (!text) return;
-    const absolute = `${base}${text}`;
-    try {
-      await navigator.clipboard.writeText(absolute);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
-    } catch {
-      setLinkError(s.copyFailed);
-    }
-  };
-
-  const exportPng = async () => {
-    if (!shown || exporting) return;
-    setExporting(true);
-    try {
-      const blob = await exportCardPng(shown.card, fulls, { maker: s.brandName });
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement("a");
-      anchor.href = url;
-      anchor.download = `${s.brandName}-${shown.card.theme.label}贺卡.png`;
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
-      toolEvent("export", { tool_id: "paper-card-maker", format: "png" });
-    } catch (error) {
-      toolEvent("task_error", { tool_id: "paper-card-maker", reason: "export_failed" });
-      setLinkError(s.exportFailed ?? String(error));
-    } finally {
-      setExporting(false);
-    }
-  };
-
-  // A link a recipient opened (#c=…) shows its card at once and runs the opening.
   useEffect(() => {
-    const hash = new URL(document.URL).hash;
-    if (!hash.startsWith("#c=")) return;
-    const whole = `${base}${hash}`;
-    setLinkText(whole);
-    window.setTimeout(() => readLink(whole, true), 300);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    document.fonts?.load('400 54px "ZCOOL QingKe HuangYou"').catch(() => undefined);
+    document.fonts?.ready.then(() => {
+      fontsReady.current = true;
+    });
   }, []);
 
-  useEffect(() => () => { photos.forEach((photo) => URL.revokeObjectURL(photo.full)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => photos.forEach((p) => URL.revokeObjectURL(p.url)), [photos]);
 
-  const photoCount = shown?.card.photos.length ?? photos.length;
+  const render = useCallback(
+    async (list: Photo[], text: string, themeId: ThemeId, progress?: (line: string) => void) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return null;
+      if (canvas.width !== CARD_W) {
+        canvas.width = CARD_W;
+        canvas.height = CARD_H;
+      }
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+      if (progress) {
+        // give the browser a frame to paint the working state and each photo as it is placed
+        for (let i = 0; i < list.length; i += 1) {
+          progress(fill(strings.makingPhotos, { n: i + 1 }));
+          await new Promise((r) => requestAnimationFrame(() => r(null)));
+        }
+      }
+      try {
+        await document.fonts?.load('400 54px "ZCOOL QingKe HuangYou"');
+      } catch {
+        /* the system font stands in */
+      }
+      return drawCard(ctx, { theme: THEMES[themeId], greeting: text, photos: list.map((p) => p.source), fontDisplay: '"ZCOOL QingKe HuangYou"', fontText: "" });
+    },
+    [strings.makingPhotos],
+  );
+
+  const makeDownloadUrl = useCallback(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    canvas.toBlob((blob) => {
+      if (blob) setDownloadUrl(URL.createObjectURL(blob));
+    }, "image/png");
+  }, [downloadUrl]);
+
+  // a live preview once there is a result: a change updates the same card
+  useEffect(() => {
+    if (phase !== "success") return;
+    let alive = true;
+    render(photos, greeting, theme).then((info) => {
+      if (!alive || !info) return;
+      setResultInfo({ size: info.size, lines: info.lines, cut: info.cut });
+      setNote(info.cut ? strings.longGreeting : "");
+      makeDownloadUrl();
+    });
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [theme, greeting, photos]);
+
+  const generate = async () => {
+    if (phase === "working") return;
+    if (!greeting.trim()) {
+      setError({ where: "greet", text: strings.errorNoGreeting });
+      greetRef.current?.focus();
+      return;
+    }
+    setError(null);
+    setNote("");
+    setPhase("working");
+    setWorkingLine(strings.making);
+    const info = await render(photos, greeting, theme, setWorkingLine);
+    if (!info) {
+      setPhase("error");
+      setError({ where: "render", text: strings.errorRender });
+      return;
+    }
+    setWorkingLine("");
+    setResultInfo({ size: info.size, lines: info.lines, cut: info.cut });
+    setNote(info.cut ? strings.longGreeting : "");
+    setPhase("success");
+    makeDownloadUrl();
+    requestAnimationFrame(() => resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+  };
+
+  const addFiles = async (files: FileList | File[] | null, viaInput: boolean) => {
+    if (!files) return;
+    const list = Array.from(files);
+    if (list.some((f) => !f.type.startsWith("image/"))) {
+      setError({ where: "photo", text: strings.errorPhotoOnly });
+      return;
+    }
+    const tooBig = list.find((f) => f.size > MAX_BYTES);
+    if (tooBig) {
+      setError({ where: "photo", text: fill(strings.errorTooLarge, { limit: "20 MB" }) });
+      return;
+    }
+    setError(null);
+    const room = MAX_PHOTOS - photos.length;
+    const accepted = list.slice(0, Math.max(0, room));
+    const loaded: Photo[] = [];
+    let broken = 0;
+    for (const file of accepted) {
+      try {
+        loaded.push(await loadPhoto(file));
+      } catch {
+        broken += 1;
+      }
+    }
+    if (broken) setError({ where: "photo", text: strings.errorPhotoBroken });
+    else if (list.length > room) setError({ where: "photo", text: strings.errorTooManyPhotos });
+    setPhotos((prev) => [...prev, ...loaded]);
+    if (viaInput && fileRef.current) fileRef.current.value = "";
+  };
+
+  const onPick = (e: ChangeEvent<HTMLInputElement>) => void addFiles(e.target.files, true);
+  const onDrop = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setOver(false);
+    void addFiles(e.dataTransfer.files, false);
+  };
+
+  const removePhoto = (index: number) => {
+    URL.revokeObjectURL(photos[index].url);
+    setPhotos((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const appendPhrase = () => {
+    if (!phrase) return;
+    const text = greeting.trim() ? `${greeting.replace(/\s+$/, "")}\n${phrase}` : phrase;
+    setGreeting(text);
+    greetRef.current?.focus();
+  };
+
+  const downloadName = `${themeNames[theme]}贺卡.png`;
+  const state = phase === "idle" ? "idle" : phase === "success" ? "success" : phase;
+
   return (
-    <div className="maker" data-instrument>
-      <div className="maker-grid">
-        <section className="maker-controls" data-capability="paper-card-maker" data-operation="tool-spec" aria-label={s.brandName}>
-          <div className="row2">
-            <label className="field-label" htmlFor={`${idPrefix}-theme`}>
-              <span>{s.themeLabel}</span>
-              <select name="ecTheme" id={`${idPrefix}-theme`} data-tool-input="ectheme" value={themeId} onChange={(event) => setThemeId(event.target.value)}>
-                {THEMES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-              </select>
-            </label>
-            <label className="field-label" htmlFor={`${idPrefix}-phrase`}>
-              <span>{s.phraseLabel}</span>
-              <span className="phrase-row">
-                <select name="ecPhrase" id={`${idPrefix}-phrase`} data-tool-input="ecphrase" value={phrase} onChange={(event) => setPhrase(event.target.value)}>
-                  <option value="">{s.phrasePlaceholder}</option>
-                  {PHRASES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
-                </select>
-                <button type="button" className="btn btn-secondary phrase-add" onClick={() => { const chosen = PHRASES.find((item) => item.value === phrase); if (!chosen) return; setGreeting(chosen.label); document.getElementById(greetId)?.focus(); }}>{"加入祝福语"}</button>
-              </span>
-            </label>
+    <div className="ec-tool" data-tool="card-maker" data-state={state} data-error={phase === "error" ? "empty_input" : undefined}>
+      <div className="ec-inputs">
+        <div className="ec-field">
+          <label htmlFor="ec-theme">{strings.themeLabel}</label>
+          <div className="ec-themes" role="group" aria-label={strings.themeLabel}>
+            {(Object.keys(THEMES) as ThemeId[]).map((id) => (
+              <button
+                key={id}
+                type="button"
+                className="ec-theme"
+                data-on={theme === id ? "" : undefined}
+                aria-pressed={theme === id}
+                onClick={() => setTheme(id)}
+              >
+                <span className="ec-theme-swatch" data-theme={id} aria-hidden="true" />
+                <span>{themeNames[id]}</span>
+              </button>
+            ))}
           </div>
-          <label className="field-label" htmlFor={greetId}>
-            <span>{s.greetingLabel}</span>
-            <textarea name="ecGreeting" id={greetId} data-tool-input="ecgreeting" rows={3} maxLength={160} placeholder={s.greetingPlaceholder} value={greeting} onChange={(event) => setGreeting(event.target.value)} />
-          </label>
+          <select id="ec-theme" className="ec-select-visually" value={theme} onChange={(e) => setTheme(e.target.value as ThemeId)} tabIndex={-1} aria-hidden="true">
+            {(Object.keys(THEMES) as ThemeId[]).map((id) => (
+              <option key={id} value={id}>{themeNames[id]}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="ec-field">
+          <div className="ec-label-row">
+            <label htmlFor="ec-greet">{strings.greetLabel}</label>
+            <output className="ec-count" htmlFor="ec-greet">{fill(strings.greetCount, { count: greeting.length })}</output>
+          </div>
+          <textarea
+            id="ec-greet"
+            ref={greetRef}
+            className="ec-textarea"
+            rows={3}
+            maxLength={6000}
+            placeholder={strings.greetPlaceholder}
+            value={greeting}
+            onChange={(e) => {
+              setGreeting(e.target.value);
+              if (error?.where === "greet") setError(null);
+            }}
+          />
+          {error?.where === "greet" ? (
+            <p className="ec-error" role="alert">{error.text}</p>
+          ) : null}
+          <div className="ec-phrase">
+            <label className="ec-visually-hidden" htmlFor="ec-phrase">{strings.phraseLabel}</label>
+            <select id="ec-phrase" className="ec-select" value={phrase} onChange={(e) => setPhrase(e.target.value)}>
+              <option value="">{strings.phraseLabel}</option>
+              {PHRASES.map((p) => (
+                <option key={p} value={p}>{p}</option>
+              ))}
+            </select>
+            <button type="button" className="ec-secondary" onClick={appendPhrase} disabled={!phrase}>
+              {strings.phraseAppend}
+            </button>
+          </div>
+        </div>
+
+        <div className="ec-field">
+          <span className="ec-label" id="ec-file-label">{strings.photosLabel}</span>
           <div
-            className={`drop photo-drop${dragover ? " dragover" : ""}`}
-            data-drop-zone
-            role="group"
-            aria-label={s.photosLabel}
-            onDragOver={(event) => { event.preventDefault(); setDragover(true); }}
-            onDragLeave={() => setDragover(false)}
+            className="ec-drop"
+            data-over={over ? "" : undefined}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setOver(true);
+            }}
+            onDragLeave={() => setOver(false)}
             onDrop={onDrop}
           >
-            <input ref={fileInput} type="file" name="ecFile" id={`${idPrefix}-file`} data-tool-input="ecfile" accept="image/*" multiple className="file-input" onChange={onFiles} />
-            <button type="button" className="btn btn-secondary" onClick={() => fileInput.current?.click()}>{s.choosePhotos}</button>
-            <span className="drop-text">{photos.length ? countText(photos.length) : s.photosHint}</span>
-            <span hidden data-photo-count>{countText(photoCount)}</span>
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="5" width="22" height="18" rx="3" />
+              <circle cx="10" cy="11" r="2" />
+              <path d="M3 19l6-5 5 4 4-3 7 6M14 9v8M10.5 13.5L14 9l3.5 4.5" />
+            </svg>
+            <span>{photos.length ? strings.photosHint : strings.dropHint}</span>
+            <button type="button" className="ec-secondary" onClick={() => fileRef.current?.click()}>{strings.choosePhotos}</button>
+            <input ref={fileRef} id="ec-file" type="file" accept="image/*" multiple className="ec-file" onChange={onPick} aria-labelledby="ec-file-label" />
           </div>
-          {photoWarning ? <p className="inline-warning" role="status">{photoWarning}</p> : null}
-          {makerState === "working" ? (
-            <div className="maker-progress" role="progressbar" aria-label={s.stepDraw} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
-              <div className="bar"><span style={{ width: `${progress}%` }} /></div>
-              <p>{steps[step]}</p>
-            </div>
+          <p className="ec-hint">{strings.photosHint}</p>
+          {error?.where === "photo" ? (
+            <p className="ec-error" role="alert">{error.text}</p>
           ) : null}
-          <button
-            type="button"
-            className="btn btn-primary maker-primary"
-            data-tool-primary
-            data-jtbd-action
-            aria-disabled={!ready || makerState === "working"}
-            onClick={() => void make()}
-          >
-            {makerState === "working" ? s.stepDraw : ready ? s.start : s.startNotReady}
-          </button>
-          <p className="hint">{s.hintLine}</p>
-          {makerState === "success" && made ? (
-            <div className="maker-answer" data-tool-output data-state={makerState} aria-live="polite" data-result>
-              <p className="result-title">{s.done}</p>
-              <p className="greeting" data-live-greeting>{made.card.greeting}</p>
-              <p className="result-line" data-photo-count>{made.card.photos.length ? countText(made.card.photos.length) : s.photosEmpty}</p>
-            </div>
+          {photos.length ? (
+            <ul className="ec-photos" aria-label={strings.photosLabel}>
+              {photos.map((p, i) => (
+                <li key={p.url} className="ec-photo" data-photo={p.name}>
+                  <img src={p.url} alt={fill(strings.photoAlt, { n: i + 1 })} />
+                  <button type="button" className="ec-photo-remove" aria-label={fill(strings.removePhoto, { n: i + 1 })} onClick={() => removePhoto(i)}>
+                    <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M2 2l8 8M10 2l-8 8" /></svg>
+                  </button>
+                </li>
+              ))}
+            </ul>
           ) : null}
-        </section>
+        </div>
 
-        <section className="maker-stage" data-capability="card-link-player" data-operation="tool-spec" data-state={playerState} aria-label={s.openCard}>
-          <CardStage card={shown?.card ?? draft} images={images} brand={{ maker: s.brandName }} envelope={envelope.state} onSeal={() => envelope.play()} sealLabel={s.sealLabel} treeLabel={s.treeLabel} />
-          {draft.greeting.trim() ? <p className="greeting stage-greeting" data-live-greeting>{draft.greeting.trim()}</p> : null}
-          <div data-tool-output data-tool-result data-state={playerState} className="maker-output player-output">
-            {playerState === "success" && opened ? (
-              <p className="greeting" data-live-greeting>{opened.card.greeting}</p>
-            ) : playerState === "error" ? (
-              <p className="inline-warning" role="alert">{linkError}</p>
-            ) : null}
-            <p className="hint">{s.senderHint}</p>
-          </div>
-          <label className="field-label" htmlFor={linkId}>
-            <span>{s.playerLinkLabel}</span>
-            <textarea className="field" name="cardLink" id={linkId} data-tool-input="cardlink" rows={2} placeholder={s.playerLinkPlaceholder} value={linkText} onChange={(event) => { const value = event.target.value; setLinkText(value); if (!value.trim()) { setPlayerState("idle"); setLinkError(""); } else readLink(value, false); }} spellCheck={false} aria-invalid={playerState === "error"} />
-          </label>
-          <button type="button" className="btn btn-secondary maker-open" data-jtbd-action onClick={openCard} aria-disabled={!linkText.trim()}>
-            {linkText.trim() ? s.openCard : s.openCardNotReady}
+        <div className="ec-actions">
+          <button type="button" className="ss-primary ec-primary" data-primary onClick={generate} aria-disabled={phase === "working" ? true : undefined} aria-busy={phase === "working"}>
+            {phase === "working" ? strings.making : phase === "success" ? strings.regenerate : strings.generate}
           </button>
-        </section>
-
-        <section className="maker-share" data-capability="card-share" data-operation="tool-spec" data-state={shareState} aria-label={s.linkLabel}>
-          {shareState === "error" && !shown ? (
-            <div data-tool-output data-tool-result data-state={shareState} className="maker-output share-output" role="alert">
-              <p className="inline-warning">{linkError}</p>
-            </div>
-          ) : shown ? (
-            <div data-tool-output data-tool-result data-state={shareState} className="maker-output share-output">
-              <p className="result-title">{s.resultTitle}</p>
-              <p className="result-line">{s.resultMeta.replace("{theme}", shown.card.theme.label).replace("{count}", String(shown.card.photos.length))}</p>
-              <p className="link-readout" data-card-link>{shown.link}</p>
-              <div className="result-actions">
-                <button type="button" className="btn btn-secondary" data-jtbd-action data-copy-link onClick={() => void copy()}>{copied ? s.copied : s.copyLink}</button>
-                <button type="button" className="btn btn-secondary" data-export-png onClick={() => void exportPng()} aria-busy={exporting}>{exporting ? s.exportDrawing : s.downloadPng}</button>
-                <PlayButton state={envelope.state} labels={{ play: s.playLabel, pause: s.pauseLabel, replay: s.replayLabel }} onPlay={() => (envelope.state === "playing" ? envelope.pause() : envelope.play())} />
-              </div>
-              <p className="hint">{linkError || (shown.link.length > 12000 ? s.linkLong : s.exportHint)}</p>
-            </div>
-          ) : null}
-        </section>
+        </div>
       </div>
 
+      <div className="ec-result" ref={resultRef} aria-live="polite">
+        {phase === "working" ? (
+          <div className="ec-working" role="status">
+            <div className="ec-progress" role="progressbar" aria-label={strings.making} aria-valuemin={0} aria-valuemax={100} aria-valuenow={50} />
+            <p>{workingLine}</p>
+          </div>
+        ) : null}
+        {phase === "error" && error?.where === "render" ? (
+          <p className="ec-error" role="alert">{error.text}</p>
+        ) : null}
+        {phase === "success" ? (
+          <figure className="ec-card-figure" data-result>
+            <div className="ec-card-frame">
+              <canvas ref={canvasRef} data-card-canvas width={CARD_W} height={CARD_H} role="img" aria-label={fill(strings.previewAlt, { theme: themeNames[theme] })} />
+            </div>
+            <figcaption>
+              <strong>{strings.resultTitle}</strong>
+              <p className="ec-greeting" data-greeting>{resultInfo?.cut ? `${greeting.trim().slice(0, 60)}…` : greeting.trim()}</p>
+              {note ? <p className="ec-hint">{note}</p> : null}
+              {downloadUrl ? (
+                <a className="ss-primary ec-primary ec-download" href={downloadUrl} download={downloadName} data-download="png">
+                  {strings.download}
+                </a>
+              ) : (
+                <span className="ss-primary ec-primary" aria-disabled="true" aria-busy="true">{strings.download}</span>
+              )}
+              <p className="ec-hint">{strings.downloadHint}</p>
+            </figcaption>
+          </figure>
+        ) : null}
+      </div>
     </div>
   );
 }
