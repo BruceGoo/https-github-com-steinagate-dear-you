@@ -12,7 +12,8 @@ const themeByTitle: Record<string, ThemeId> = {};
 for (const id of THEME_ORDER) themeByTitle[themeNames[id]] = id;
 
 // The sections this page writes in a fixed order; the rest follow the FAQ, unchanged.
-const BEFORE_FAQ = ["styles", "button-preset", "only-real", "send-four-steps", "wechat-share", "saved"];
+/* "styles" is already the cover grid above; listing it again repeated every theme line. */
+const BEFORE_FAQ = ["button-preset", "only-real", "send-four-steps", "wechat-share", "saved"];
 
 /** The templates page: each theme's cover drawn from its own colours, what to write with it, and a button into the tool with that theme preselected. */
 export default function TemplatesPage({ content }: NativeRouteProps) {
@@ -21,7 +22,7 @@ export default function TemplatesPage({ content }: NativeRouteProps) {
   const styles = sections.find((x) => x.id === "styles");
   const closing = sections.find((x) => x.id === "closing");
   const beforeFaq = BEFORE_FAQ.map((id) => sections.find((x) => x.id === id)).filter((x) => x !== undefined);
-  const afterFaq = sections.filter((x) => x.id !== "closing" && !BEFORE_FAQ.includes(x.id));
+  const afterFaq = sections.filter((x) => x.id !== "closing" && x.id !== "styles" && !BEFORE_FAQ.includes(x.id));
   const items = (styles?.items ?? []).filter((item) => themeByTitle[item.title] !== undefined);
 
   return (
