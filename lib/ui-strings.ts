@@ -48,7 +48,6 @@ const primary = {
   faqTitle: "常见问题",
   closingAction: "去做一张贺卡",
   useTemplate: "用这套主题做贺卡",
-  makeWithTheme: "用生日主题做",
   contactStatusSending: "正在发送…",
   contactStatusSent: "消息已保存，我们会尽快回复你。",
   contactStatusFailed: "消息没有发出去，请再按一次“发送消息”。",

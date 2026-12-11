@@ -13,7 +13,9 @@ export default function PrivacyPage({ content }: NativeRouteProps) {
       <DocHero content={content} />
       <div className="ss-container ss-doc ss-doc-side">
         <DocContents sections={sections} title={s.onThisPage} />
-        <DocSections sections={sections} />
+        <div>
+          <DocSections sections={sections} />
+        </div>
       </div>
     </PageShell>
   );

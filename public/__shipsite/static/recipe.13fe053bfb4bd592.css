@@ -67,9 +67,9 @@ a { color: var(--accent); }
 .ec-theme-swatch[data-theme="birthday"] { background: linear-gradient(135deg, #f6c7d6 55%, #f08a3c 55%); }
 .ec-theme-swatch[data-theme="newyear"] { background: linear-gradient(135deg, #7a1f2b 55%, #d9a441 55%); }
 .ec-select-visually, .ec-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.ec-textarea, .ec-select { box-sizing: border-box; inline-size: 100%; font: inherit; color: var(--text); background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-control); padding: 10px 12px; }
+.ec-textarea, .ec-select { box-sizing: border-box; inline-size: 100%; font: inherit; color: var(--text); background: var(--surface); border: 2px solid var(--text-muted); border-radius: var(--radius-control); padding: 10px 12px; }
 .ec-textarea { min-block-size: 96px; resize: vertical; line-height: 1.6; }
-.ec-textarea:hover, .ec-select:hover { border-color: var(--text-muted); }
+.ec-textarea:hover, .ec-select:hover { border-color: var(--text); }
 .ec-textarea:focus-visible, .ec-select:focus-visible { border-color: var(--accent); outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent); outline-offset: 0; }
 .ec-select { appearance: none; padding-inline-end: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%231f2329' stroke-width='2'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
 .ec-phrase { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
@@ -88,7 +88,8 @@ a { color: var(--accent); }
 .ec-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
 .ec-photo-remove { position: absolute; top: 4px; inset-inline-end: 4px; inline-size: 28px; block-size: 28px; border: 0; border-radius: 50%; background: rgb(0 0 0 / 0.6); color: #fff; cursor: pointer; display: grid; place-items: center; }
 .ec-photo-remove:hover { background: var(--accent); }
-.ec-actions { grid-column: 1 / -1; }
+/* The start button is one button: centred and button-sized on wide screens, full row on phones. */
+.ec-actions { grid-column: 1 / -1; justify-self: center; min-inline-size: min(280px, 100%); }
 .ec-primary { inline-size: 100%; min-block-size: 56px; font-size: 1.15rem; font-weight: 700; background: var(--accent); color: var(--accent-ink); }
 .ec-primary:hover { background: var(--accent-deep); }
 .ec-primary:active { background: #6f0f18; transform: translateY(1px); }
@@ -110,6 +111,7 @@ a { color: var(--accent); }
 @media (max-width: 760px) {
   .ec-inputs { grid-template-columns: minmax(0, 1fr); }
   .ec-card-figure { grid-template-columns: minmax(0, 1fr); }
+  .ec-actions { justify-self: stretch; min-inline-size: 0; }
 }
 
 /* Pages */
@@ -121,12 +123,8 @@ a { color: var(--accent); }
 .tpl-card { display: grid; gap: 10px; padding: var(--space-m); background: var(--surface); border-radius: var(--radius); }
 .tpl-cover { block-size: 150px; border-radius: var(--radius-control); position: relative; overflow: hidden; }
 .tpl-cover::after { content: ""; position: absolute; inset: auto 0 0 0; block-size: 38%; background: rgb(255 255 255 / 0.18); clip-path: polygon(0 60%, 12% 30%, 25% 55%, 40% 20%, 55% 60%, 70% 35%, 85% 55%, 100% 25%, 100% 100%, 0 100%); }
-.tpl-cover[data-theme="spring"] { background: #c8102e; }
-.tpl-cover[data-theme="midautumn"] { background: #1b2a4a; }
-.tpl-cover[data-theme="christmas"] { background: #1f5a3a; }
-.tpl-cover[data-theme="birthday"] { background: #f2a9bf; }
-.tpl-cover[data-theme="newyear"] { background: #7a1f2b; }
-.tpl-cover[data-theme="teacher"], .tpl-cover[data-theme="parents"], .tpl-cover[data-theme="graduate"] { background: #3b5a8f; }
+/* The cover takes its two tones from the generator's own theme colours (--tpl-top, --tpl-bottom, set per card). */
+.tpl-cover { background: linear-gradient(180deg, var(--tpl-top, #c9302f), var(--tpl-bottom, #a61b22)); }
 .tpl-card h3 { margin: 0; font-size: 1.15rem; }
 .tpl-card p { margin: 0; color: var(--text-muted); }
 .tpl-card a { font-weight: 600; text-decoration: none; }

@@ -21,7 +21,7 @@ export default function ContactPage({ content }: NativeRouteProps) {
         <p>{rich(content.heroText)}</p>
       </header>
 
-      <Section id="write-to-us" title="给我们留言" aside={write ? <SectionList items={write.items ?? []} /> : undefined} className="contact-section">
+      <Section id="write-to-us" title="给我们留言" aside={write ? <div id="what-to-write"><SectionList items={write.items ?? []} /></div> : undefined} className="contact-section">
         <ContactForm strings={s} />
       </Section>
 
