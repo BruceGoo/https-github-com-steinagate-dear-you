@@ -264,11 +264,20 @@ main.page{--measure:52em}
 .cards.plan-cards .card h3{margin:0}
 .cards.plan-cards .card p{margin:0}
 @media (max-width:900px){
+.cards.plan-cards .card{grid-template-columns:minmax(0,1fr)}
 .home-section{grid-template-columns:minmax(0,1fr)}
 .home-figure{position:static}
 .home-figure img{max-height:42vh}
-.cards.cards.plan-cards .card{grid-template-columns:minmax(0,1fr)}
 }
+
+/* /pricing/: one measure for every heading and paragraph; plan cards in a grid */
+/* /pricing/ one reading measure (page-order, reading-rhythm): every heading, lead and paragraph on the page shares it; the plan cards get two columns so the "方案" section is scannable. */
+main.page .section-head,main.page .section-lead,main.page .prose,main.page .prose p,main.page .faq p,main.page .faq h3{max-width:var(--measure);text-wrap:pretty}
+main.page .section-head,main.page h2.section-head{text-wrap:balance}
+main.page .prose{width:100%}
+main.page .section.two-col{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+main.page .faq{max-width:var(--measure);width:100%}
+@media (max-width:900px){main.page .section.two-col{grid-template-columns:1fr}}
 `;
 
 export const recipeStyles: string = base + type + chrome + controls + stage + pages;
