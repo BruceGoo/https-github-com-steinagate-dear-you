@@ -57,14 +57,20 @@ export default function PricingPage({ content }: NativeRouteProps) {
                   <p className="plan-price">{price ?? bodyPrice}</p>
                   <p className="plan-note">{rich(includes)}</p>
                   {isPaid ? (
+                    <p className="plan-note plan-terms">
+                      <Link href="/refund/">可随时取消 · 退款说明</Link>
+                    </p>
+                  ) : null}
+                  {isPaid ? (
                     <p className="plan-action">
                       <span className="plan-soon">{s.comingSoon}</span>
                     </p>
-                  ) : (
+                  ) : null}
+                  {!isPaid ? (
                     <p className="plan-action">
                       <Link href="/#card-maker">{s.useFreePlan}</Link>
                     </p>
-                  )}
+                  ) : null}
                 </article>
               );
             })}

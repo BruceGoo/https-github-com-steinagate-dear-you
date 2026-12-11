@@ -88,8 +88,8 @@ bucket_name = "shipsite-cards-production"
 
 [[env.preview.r2_buckets]]
 binding = "EVENT_STORE"
-bucket_name = "shipsite-events-preview"
+bucket_name = "shipsite-cards-events-preview"
 
 [[env.production.r2_buckets]]
 binding = "EVENT_STORE"
-bucket_name = "shipsite-events-production"
+bucket_name = "shipsite-cards-events-production"
