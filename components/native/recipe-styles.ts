@@ -175,5 +175,9 @@ a { color: var(--accent); }
 .ss-doc-nav ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .ss-doc-top .ss-doc-nav ol { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
 .ss-doc-nav a { display: block; padding: 4px 0; }
+/* A point with a title and a text: the title takes the whole row, the bullet sits beside the text. */
+.ss-points > li > .ss-point-title { grid-column: 2; grid-row: 1; align-self: baseline; }
+.ss-points > li > .ss-point-title + span { grid-column: 2; grid-row: 2; }
+.ss-points > li:has(> .ss-point-title) > ::before { grid-column: 1; grid-row: 1; align-self: baseline; }
 @media (max-width: 760px) { .ss-doc-side { grid-template-columns: minmax(0, 1fr); } .ss-doc-side .ss-doc-nav { position: static; } }
 `;
