@@ -12,15 +12,14 @@ export function apiPath(pathname) {
 
 const SESSION_COOKIE = "shipsite_session";
 const clearCookies = `${SESSION_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
-const PLAN_LIMITS = { free: { ai_cards: 0, greetings: 0 }, pro: { ai_cards: 60, greetings: 60 }, studio: { ai_cards: 200, greetings: 200 } };
+// The pricing contract's one paid lane: 专业版 gives 610 cloud generations a month; a pack adds 150.
+const PLAN_LIMITS = { free: { ai_cards: 0 }, pro: { ai_cards: 610 } };
 const PERIOD_DAYS = { monthly: 30, yearly: 365 };
 // The pricing contract's tiers, as the pages show them: one entry per monthly and annual tier.
 const PLANS = [
-  { id: "pro", tier_id: "pro", name: "AI 贺卡会员", period: "month", price_usd: 2.7, intro_price_usd: 1.4, entitlements: ["每月 60 张 AI 卡面、60 条祝福语", "保存 100 张贺卡", "全部 500 套模板"] },
-  { id: "pro-annual", tier_id: "pro-annual", name: "AI 贺卡会员", period: "year", price_usd: 26.8, entitlements: ["每月 60 张 AI 卡面、60 条祝福语", "保存 100 张贺卡", "全部 500 套模板"] },
-  { id: "studio", tier_id: "studio", name: "创意视频会员", period: "month", price_usd: 5.5, entitlements: ["每月 200 张 AI 卡面、200 条祝福语", "视频导出、优先生成", "保存 100 张贺卡"] },
-  { id: "studio-annual", tier_id: "studio-annual", name: "创意视频会员", period: "year", price_usd: 54.9, entitlements: ["每月 200 张 AI 卡面、200 条祝福语", "视频导出、优先生成", "保存 100 张贺卡"] },
-  { id: "pack-10", tier_id: "pack-10", name: "10 张 AI 贺卡包", period: "once", price_usd: 1.8, entitlements: ["10 张 AI 贺卡，不过期"] }
+  { id: "pro", tier_id: "pro", name: "电子贺卡制作 专业版", period: "month", price_usd: 8, entitlements: ["每月 610 次云端生成"] },
+  { id: "pro-annual", tier_id: "pro-annual", name: "电子贺卡制作 专业版", period: "year", price_usd: 80, entitlements: ["每月 610 次云端生成"] },
+  { id: "pack", tier_id: "pack", name: "点数包", period: "once", price_usd: 3.99, entitlements: ["150 次云端生成，不过期"] },
 ];
 const memory = { contact: new Map(), ai: new Map() };
 
@@ -58,14 +57,14 @@ async function session(request, env) {
   return env.DB.prepare("SELECT * FROM sessions WHERE token_hash = ? AND expires_at > ?").bind(await sha256(token), Date.now()).first().catch(() => null);
 }
 
-/** An annual tier has its monthly tier's limits; a pack adds 10 AI cards on top of free. */
+/** An annual tier has its monthly tier's limits; a pack adds 150 generations on top of free. */
 function basePlan(plan) {
   return String(plan || "").replace(/-annual$/, "");
 }
 function limitsOf(plan) {
   const base = basePlan(plan);
   const limits = { ...(PLAN_LIMITS[base] || PLAN_LIMITS.free) };
-  if (base === "pack-10") limits.ai_cards += 10;
+  if (base === "pack") limits.ai_cards += 150;
   return limits;
 }
 
@@ -77,7 +76,7 @@ async function planOf(env, row) {
 async function usageOf(env, accountId) {
   const period = periodNow().slice(0, 7);
   const row = await env.DB.prepare("SELECT ai_cards_used, greetings_used FROM usage_counters WHERE account_id = ? AND period = ?").bind(accountId, period).first().catch(() => null);
-  return { period, ai_cards: row?.ai_cards_used || 0, greetings: row?.greetings_used || 0 };
+  return { period, ai_cards: row?.ai_cards_used || 0 };
 }
 
 async function bump(env, accountId, period, column) {
@@ -116,11 +115,11 @@ export async function handleApi(request, env) {
   if (path === "/api/pay/plan") {
     const row = await session(request, env);
     const plans = PLANS.map(({ id, tier_id, name, period, price_usd, entitlements }) => ({ id, tier_id, name, period, price_usd, entitlements }));
-    if (!row) return json({ plan: "free", ai_card_allowance: 0, ai_card_used: 0, greeting_allowance: 0, greeting_used: 0, plans });
+    if (!row) return json({ plan: "free", ai_card_allowance: 0, ai_card_used: 0, plans });
     const plan = await planOf(env, row);
     const limits = limitsOf(plan);
     const used = await usageOf(env, row.account_id);
-    return json({ plan, ai_card_allowance: limits.ai_cards, ai_card_used: used.ai_cards, greeting_allowance: limits.greetings, greeting_used: used.greetings, plans });
+    return json({ plan, ai_card_allowance: limits.ai_cards, ai_card_used: used.ai_cards, plans });
   }
   if (path === "/api/pay/checkout") {
     if (method !== "POST") return fail("method_not_allowed", 405);
@@ -129,7 +128,7 @@ export async function handleApi(request, env) {
     if (!stripeKey) return fail("pay_not_connected", 503);
     const body = await readJson(request);
     const plan = text(body?.plan);
-    const isPack = plan === "pack-10";
+    const isPack = plan === "pack";
     const period = isPack ? "once" : text(body?.period) === "yearly" ? "yearly" : "monthly";
     const priceId = env[`STRIPE_PRICE_${plan.replace(/-/g, "_").toUpperCase()}_${period.toUpperCase()}`];
     if (!PLANS.some((p) => p.id === plan) || !priceId) return fail("unknown_plan", 400);
@@ -174,8 +173,9 @@ export async function handleApi(request, env) {
   }
   if (path.startsWith("/api/pay/")) return fail("not_found", 404);
 
-  // AI: the owner's provider keys do the work; without them the route says so.
-  if (path === "/api/ai/card" || path === "/api/ai/greeting") {
+  // Cloud generation: the plan's one paid lane, on the owner's own provider key
+  // (generativelanguage.googleapis.com through its OpenAI-compatible API).
+  if (path === "/api/generate/cloud") {
     if (method !== "POST") return fail("method_not_allowed", 405);
     const row = await session(request, env);
     if (!row) return fail("sign_in_required", 401);
@@ -186,32 +186,16 @@ export async function handleApi(request, env) {
     const body = await readJson(request);
     if (!body) return fail("bad_request", 400);
     const used = await usageOf(env, row.account_id);
-    let result;
-    if (path.endsWith("/card")) {
-      if (used.ai_cards >= limits.ai_cards) return fail("allowance_exceeded", 429, { ai_card_used: used.ai_cards, ai_card_allowance: limits.ai_cards });
-      const theme = text(body.theme).slice(0, 60);
-      const prompt = text(body.prompt).slice(0, 1000) || theme;
-      if (!prompt) return fail("bad_request", 400);
-      if (!env.REPLICATE_API_TOKEN) return fail("replicate_not_connected", 503);
-      try {
-        result = { image_url: await aiCard(env, theme, prompt), ai_card_used: used.ai_cards + 1, ai_card_allowance: limits.ai_cards };
-        await bump(env, row.account_id, used.period, "ai_cards");
-      } catch (error) {
-        console.error(`ai-failed card: ${error?.message ?? error}`);
-        return fail("provider_failed", 502);
-      }
-    } else {
-      if (used.greetings >= limits.greetings) return fail("allowance_exceeded", 429, { greeting_used: used.greetings, greeting_allowance: limits.greetings });
-      if (!env.LLM_API_KEY) return fail("gemini_not_connected", 503);
-      try {
-        result = { greeting: await aiGreeting(env, body), greeting_used: used.greetings + 1 };
-        await bump(env, row.account_id, used.period, "greetings");
-      } catch (error) {
-        console.error(`ai-failed greeting: ${error?.message ?? error}`);
-        return fail("provider_failed", 502);
-      }
+    if (used.ai_cards >= limits.ai_cards) return fail("allowance_exceeded", 429, { used: used.ai_cards, allowance: limits.ai_cards });
+    if (!env.LLM_API_KEY) return fail("api_key_missing", 503, { key: "LLM_API_KEY" });
+    try {
+      const result = await cloudGenerate(env, body);
+      await bump(env, row.account_id, used.period, "ai_cards");
+      return json({ ok: true, ...result, used: used.ai_cards + 1, allowance: limits.ai_cards });
+    } catch (error) {
+      console.error(`cloud generate failed: ${error?.message ?? error}`);
+      return fail("provider_failed", 502);
     }
-    return json({ ok: true, ...result });
   }
 
   // Saved cards are a paid feature and belong to an account.
@@ -327,18 +311,8 @@ async function applyStripeEvent(env, event, stripeKey) {
   if (changed && !ended) await env.DB.prepare("UPDATE usage_counters SET ai_cards_used = 0, greetings_used = 0 WHERE account_id = ? AND period = ?").bind(accountId, periodNow().slice(0, 7)).run().catch(() => null);
 }
 
-async function aiCard(env, theme, prompt) {
-  const headers = { Authorization: `Bearer ${env.REPLICATE_API_TOKEN}`, "Content-Type": "application/json", Prefer: "wait" };
-  const model = env.REPLICATE_MODEL || "black-forest-labs/flux-schnell";
-  const subject = theme ? `${theme} greeting card artwork, ` : "";
-  const run = await fetch(`https://api.replicate.com/v1/models/${model}/predictions`, { method: "POST", headers, body: JSON.stringify({ input: { prompt: `Paper-cut style ${subject}layered colored paper collage, soft shadows between the layers, no text, ${prompt}`, aspect_ratio: "4:5", num_outputs: 1 } }) }).then((res) => res.json());
-  if (!run.output) throw new Error(run.detail ? JSON.stringify(run.detail) : "no_output");
-  const output = Array.isArray(run.output) ? run.output[0] : run.output;
-  if (typeof output !== "string" || !output) throw new Error("no_output");
-  return output;
-}
-
-async function aiGreeting(env, body) {
+/** One cloud generation: the card's text (occasion, recipient, style, greeting) made by the plan's text model. */
+async function cloudGenerate(env, body) {
   const details = [text(body.occasion), text(body.recipient) ? `收卡人：${text(body.recipient)}` : "", text(body.style) ? `语气：${text(body.style)}` : ""].filter(Boolean);
   const reply = await fetch(`${(env.LLM_BASE_URL || "https://generativelanguage.googleapis.com/v1beta/openai").replace(/\/$/, "")}/chat/completions`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.LLM_API_KEY}` }, body: JSON.stringify({ model: env.LLM_MODEL || "gemini-2.5-flash", temperature: 0.9, response_format: { type: "json_object" }, messages: [{ role: "system", content: '为电子贺卡写一条中文祝福语，60 字以内，温暖具体，不用标题不用落款。只输出 JSON：{"greeting": "祝福语"}。' }, { role: "user", content: details.join("；") || "通用节日" }] }) }).then((res) => res.json());
   const greeting = JSON.parse(reply?.choices?.[0]?.message?.content || "{}").greeting;

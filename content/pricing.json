@@ -7,26 +7,17 @@
     {
       "label": "订阅专业版（按月）",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "primary": true
     },
     {
       "label": "订阅专业版（按年）",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
+      "primary": false
     },
     {
       "label": "购买点数包",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "credit-pack",
-      "provider": "stripe"
+      "primary": false
     }
   ],
   "sections": [

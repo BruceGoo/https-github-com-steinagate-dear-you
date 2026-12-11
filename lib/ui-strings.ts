@@ -1,54 +1,83 @@
 // The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Page copy lives in content/*.json; a tool's labels, states, errors and the
+// chrome's own words come from here by key. A client component never imports
+// lib/site-config: the page passes uiStringsFor(language) to it as props.
 
-/** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  skipToContent: "跳到主要内容",
+  menu: "菜单",
+  closeMenu: "收起菜单",
+  footerTitle: "页面",
+  toolLabel: "电子贺卡制作工具",
+  themeLabel: "封面主题",
+  greetLabel: "祝福语",
+  greetPlaceholder: "写上想说的话，例如：小满，生日快乐，新的一岁想去的地方都去成。",
+  greetCount: "已写 {count} 字",
+  phraseLabel: "不知道怎么写？挑一句",
+  phraseAppend: "追加到祝福语",
+  photosLabel: "加照片",
+  photosHint: "最多六张，可以是手机原图。照片只在你自己的设备上处理。",
+  choosePhotos: "选择照片",
+  dropHint: "把照片拖到这里，或",
+  generate: "生成贺卡",
+  regenerate: "重新生成贺卡",
+  making: "正在排版贺卡…",
+  makingPhotos: "正在放入第 {n} 张照片…",
+  toolIdle: "选好主题、写好祝福语后，按“生成贺卡”。",
+  download: "下载贺卡图片",
+  downloadHint: "PNG 图片，1080 × 1440，适合微信直接发送。",
+  greetingOnCard: "贺卡上的字",
+  errorNoGreeting: "先写一句祝福语",
+  errorPhotoOnly: "只能放入照片",
+  errorTooManyPhotos: "最多放六张照片，多出的没有放入。",
+  errorTooLarge: "有一张照片超过 {limit}，换一张小一点的。",
+  errorPhotoBroken: "有一张照片读不出来，已跳过。",
+  errorRender: "贺卡没有画出来，请再按一次“生成贺卡”。",
+  longGreeting: "祝福语较长，贺卡上排得下的部分会缩小字号。尽量在 300 字以内更好看。",
+  removePhoto: "移除第 {n} 张照片",
+  photoAlt: "第 {n} 张照片",
+  photoEmptyHint: "还没放照片。不放照片也能做贺卡。",
+  exampleCardAlt: "{theme}主题的电子贺卡示例",
+  previewAlt: "你做的{theme}贺卡",
+  resultTitle: "你的贺卡",
+  startOver: "换一张重做",
+  comingSoon: "即将上线",
+  pricingEyebrow: "价格与方案",
+  useFreePlan: "免费开始做贺卡",
+  onThisPage: "本页目录",
+  faqTitle: "常见问题",
+  closingAction: "去做一张贺卡",
+  useTemplate: "用这套主题做贺卡",
+  makeWithTheme: "用生日主题做",
+  contactStatusSending: "正在发送…",
+  contactStatusSent: "消息已保存，我们会尽快回复你。",
+  contactStatusFailed: "消息没有发出去，请再按一次“发送消息”。",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+const strings: Record<string, Partial<UiStrings>> = {};
+
+/** Every string for one language, with the primary text where a language left one out. */
+export function uiStringsFor(language?: string): UiStrings {
+  const extra = strings[language || ""] ?? {};
+  const out = { ...primary } as Record<string, string>;
+  for (const key of Object.keys(primary) as UiStringKey[]) {
+    if (extra[key]) out[key] = extra[key] as string;
+  }
+  return out as UiStrings;
+}
+
+/** Fill a {placeholder} in a string. */
+export function fill(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, name: string) => (name in values ? String(values[name]) : match));
+}
+
+export const themeNames: Record<string, string> = {
+  spring: "春节",
+  birthday: "生日",
+  moon: "中秋",
+  christmas: "圣诞",
+  newyear: "新年",
 };
-
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
-}
