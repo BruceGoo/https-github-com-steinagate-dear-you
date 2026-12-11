@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState, type ChangeEvent, type DragEv
 import type { UiStrings } from "../../lib/ui-strings";
 import { fill, themeNames } from "../../lib/ui-strings";
 import { CARD_H, CARD_W, THEMES, drawCard, type ThemeId } from "../../lib/card-engine";
+import { track } from "../../lib/shipsite-events";
 
 const MAX_PHOTOS = 6;
 const MAX_BYTES = 20 * 1024 * 1024;
@@ -146,6 +147,18 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [theme, greeting, photos]);
 
+  // The site's events (prd.md Measurement), reported through the one helper at the moment each happens; this tool is
+  // the site's own element (no ToolFrame), so the kit does not see its steps.
+  const startedAt = useRef(0);
+  const everMade = useRef(false);
+  const photoCount = useRef(0);
+  const markStart = (retry: boolean) =>
+    track("task_start", { template: theme, device: window.innerWidth < 768 ? "mobile" : "desktop", in_wechat: /MicroMessenger/i.test(navigator.userAgent), retry });
+  const markDone = () => {
+    const photos = photoCount.current;
+    track("task_complete", { template: theme, photo_count: photos, duration_ms: Math.max(0, Math.round(performance.now() - startedAt.current)), in_wechat: /MicroMessenger/i.test(navigator.userAgent) });
+  };
+
   const generate = async () => {
     if (phase === "working") return;
     if (!greeting.trim()) {
@@ -155,11 +168,15 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
     }
     setError(null);
     setNote("");
+    const retry = everMade.current;
     setPhase("working");
+    startedAt.current = performance.now();
+    markStart(retry);
     setWorkingLine(strings.making);
     const info = await render(photos, greeting, theme, setWorkingLine);
     if (!info) {
       setPhase("error");
+      track("task_error", { reason: "render_failed", template: theme });
       setError({ where: "render", text: strings.errorRender });
       return;
     }
@@ -167,6 +184,9 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
     setResultInfo({ size: info.size, lines: info.lines, cut: info.cut });
     setNote(info.cut ? strings.longGreeting : "");
     setPhase("success");
+    everMade.current = true;
+    photoCount.current = photos.length;
+    markDone();
     makeDownloadUrl();
     requestAnimationFrame(() => resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
   };
@@ -337,7 +357,7 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
               <p className="ec-greeting" data-greeting>{resultInfo?.cut ? `${greeting.trim().slice(0, 60)}…` : greeting.trim()}</p>
               {note ? <p className="ec-hint">{note}</p> : null}
               {downloadUrl ? (
-                <a className="ss-primary ec-primary ec-download" href={downloadUrl} download={downloadName} data-download="png">
+                <a className="ss-primary ec-primary ec-download" href={downloadUrl} download={downloadName} data-download="png" onClick={() => track("export", { kind: "card_png", template: theme })}>
                   {strings.download}
                 </a>
               ) : (
