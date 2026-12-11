@@ -13,8 +13,8 @@ export function SectionTable({ table }: { table: NonNullable<PageSection["table"
         <tbody>
           {table.rows.map((row, i) => (
             <tr key={i}>
-              {row.cells.map((cell, j) => <td key={j}>{j === 0 ? <strong>{cell}</strong> : rich(cell)}</td>)}
-              {row.sourceUrl ? <td><a href={row.sourceUrl} target="_blank" rel="noopener noreferrer">来源</a></td> : null}
+              {row.cells.slice(0, -1).map((cell, j) => <td key={j}>{j === 0 ? <strong>{cell}</strong> : rich(cell)}</td>)}
+              <td><a href={row.sourceUrl ?? row.cells[row.cells.length - 1]} target="_blank" rel="noopener noreferrer">来源</a></td>
             </tr>
           ))}
         </tbody>
@@ -44,6 +44,12 @@ export function Steps({ steps }: { steps: NonNullable<PageSection["steps"]> }) {
         <li key={i}>
           <strong>{step.title}</strong>
           <p>{rich(step.body)}</p>
+          {step.image ? (
+            <figure>
+              <img src={step.image.src} alt={step.image.alt} loading="lazy" />
+              {step.image.caption ? <figcaption>{step.image.caption}</figcaption> : null}
+            </figure>
+          ) : null}
         </li>
       ))}
     </ol>

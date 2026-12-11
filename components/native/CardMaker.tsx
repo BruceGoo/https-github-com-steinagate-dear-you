@@ -14,6 +14,7 @@ const MAX_BYTES = 20 * 1024 * 1024;
 const PHRASES = [
   "愿你新的一年，平安喜乐，事事顺心。",
   "生日快乐！愿你眼里有光，心中有暖，所遇皆美好。",
+  "花好月圆，人长久。",
   "花好月圆，愿你与家人团圆，日子甜甜。",
   "圣诞快乐，愿你被温柔以待，冬天也暖暖的。",
   "谢谢过去一年有你，新的一年也要一起走。",
@@ -21,6 +22,8 @@ const PHRASES = [
   "恭喜恭喜，愿你财源广进，笑口常开。",
   "新岁启封，万事胜意。",
 ];
+
+const themeByNames: Record<string, ThemeId> = Object.fromEntries((Object.entries(themeNames) as [ThemeId, string][]).map(([id, name]) => [name, id])) as Record<string, ThemeId>;
 
 type Photo = { source: CanvasImageSource & { width: number; height: number }; url: string; name: string };
 
@@ -200,31 +203,16 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
   };
 
   const downloadName = `${themeNames[theme]}贺卡.png`;
-  const state = phase === "idle" ? "idle" : phase === "success" ? "success" : phase;
+  const state = error ? "error" : phase === "idle" ? "idle" : phase === "success" ? "success" : phase;
 
   return (
-    <div className="ec-tool" data-tool="card-maker" data-state={state} data-error={phase === "error" ? "empty_input" : undefined}>
+    <div className="ec-tool" data-capability="card-maker" data-operation="generate" data-tool-implementation="implemented" data-tool="card-maker" data-state={state} data-error={error ? (error.where === "render" ? "render_failed" : "empty_input") : undefined}>
       <div className="ec-inputs">
         <div className="ec-field">
           <label htmlFor="ec-theme">{strings.themeLabel}</label>
-          <div className="ec-themes" role="group" aria-label={strings.themeLabel}>
+          <select id="ec-theme" data-tool-input="ec-theme" className="ec-select" value={themeNames[theme]} onChange={(e) => setTheme(themeByNames[e.target.value])}>
             {(Object.keys(THEMES) as ThemeId[]).map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="ec-theme"
-                data-on={theme === id ? "" : undefined}
-                aria-pressed={theme === id}
-                onClick={() => setTheme(id)}
-              >
-                <span className="ec-theme-swatch" data-theme={id} aria-hidden="true" />
-                <span>{themeNames[id]}</span>
-              </button>
-            ))}
-          </div>
-          <select id="ec-theme" className="ec-select-visually" value={theme} onChange={(e) => setTheme(e.target.value as ThemeId)} tabIndex={-1} aria-hidden="true">
-            {(Object.keys(THEMES) as ThemeId[]).map((id) => (
-              <option key={id} value={id}>{themeNames[id]}</option>
+              <option key={id} value={themeNames[id]}>{themeNames[id]}</option>
             ))}
           </select>
         </div>
@@ -236,6 +224,7 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
           </div>
           <textarea
             id="ec-greet"
+            data-tool-input="ec-greet"
             ref={greetRef}
             className="ec-textarea"
             rows={3}
@@ -252,7 +241,7 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
           ) : null}
           <div className="ec-phrase">
             <label className="ec-visually-hidden" htmlFor="ec-phrase">{strings.phraseLabel}</label>
-            <select id="ec-phrase" className="ec-select" value={phrase} onChange={(e) => setPhrase(e.target.value)}>
+            <select id="ec-phrase" data-tool-input="ec-phrase" className="ec-select" value={phrase} onChange={(e) => setPhrase(e.target.value)}>
               <option value="">{strings.phraseLabel}</option>
               {PHRASES.map((p) => (
                 <option key={p} value={p}>{p}</option>
@@ -283,7 +272,7 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
             </svg>
             <span>{photos.length ? strings.photosHint : strings.dropHint}</span>
             <button type="button" className="ec-secondary" onClick={() => fileRef.current?.click()}>{strings.choosePhotos}</button>
-            <input ref={fileRef} id="ec-file" type="file" accept="image/*" multiple className="ec-file" onChange={onPick} aria-labelledby="ec-file-label" />
+            <input ref={fileRef} id="ec-file" data-tool-input="ec-file" type="file" accept="image/*" multiple className="ec-file" onChange={onPick} aria-labelledby="ec-file-label" />
           </div>
           <p className="ec-hint">{strings.photosHint}</p>
           {error?.where === "photo" ? (
@@ -304,7 +293,7 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
         </div>
 
         <div className="ec-actions">
-          <button type="button" className="ss-primary ec-primary" data-primary onClick={generate} aria-disabled={phase === "working" ? true : undefined} aria-busy={phase === "working"}>
+          <button type="button" className="ss-primary ec-primary" data-tool-action="primary" data-primary onClick={generate} aria-disabled={phase === "working" ? true : undefined} aria-busy={phase === "working"}>
             {phase === "working" ? strings.making : phase === "success" ? strings.regenerate : strings.generate}
           </button>
         </div>

@@ -155,7 +155,18 @@ a { color: var(--accent); }
 .ss-form input:hover, .ss-form textarea:hover { border-color: var(--text-muted); }
 .ss-form input:focus-visible, .ss-form textarea:focus-visible { border-color: var(--accent); outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent); }
 .ss-form button[type="submit"] { justify-self: start; min-inline-size: 180px; min-block-size: 52px; border: 0; border-radius: var(--radius-control); background: var(--accent); color: #fff; font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+.ss-steps li figure { margin: 0; }
+.ss-steps li img { display: block; width: 100%; height: auto; border-radius: var(--radius-control); }
 .ss-form button[type="submit"]:hover { background: var(--accent-deep); }
+
+/* Reading: one measure and one line height for prose across the site */
+.ss-lead, .ss-hero-lead { line-height: 1.6; max-inline-size: var(--ss-lead, 880px); text-wrap: balance; }
+.ss-hero-head > .ss-lead, .ss-hero-head > .ss-hero-lead { max-inline-size: var(--ss-lead, 880px); }
+:where(.ss-section, .ss-tool) :where(p, li, dd, figcaption) { line-height: 1.7; }
+.ss-points > li { line-height: 1.7; row-gap: 2px; }
+.ss-flow > :where(p, ul, ol) { max-inline-size: var(--ss-lead, 880px); }
+.page-intro p { max-inline-size: var(--ss-lead, 880px); line-height: 1.6; }
+.ss-steps { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .ss-form button[type="submit"][aria-busy="true"] { background: var(--text-muted); cursor: progress; }
 /* Pricing */
 .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-m); }
