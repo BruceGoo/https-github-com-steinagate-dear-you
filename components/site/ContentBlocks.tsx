@@ -3,6 +3,17 @@ import { Section, Closing } from "../Layout";
 import type { PageSection } from "../../lib/content";
 import { rich, Link } from "./PageShell";
 
+/** A table cell counts as a source link only when it is a real web address. */
+function isHttpUrl(value: string | undefined | null): value is string {
+  if (!value) return false;
+  try {
+    const u = new URL(value);
+    return u.protocol === "http:" || u.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 /** A section's table, as a real table with its source links. */
 export function SectionTable({ table }: { table: NonNullable<PageSection["table"]> }) {
   return (
@@ -14,7 +25,7 @@ export function SectionTable({ table }: { table: NonNullable<PageSection["table"
           {table.rows.map((row, i) => (
             <tr key={i}>
               {row.cells.slice(0, -1).map((cell, j) => <td key={j}>{j === 0 ? <strong>{cell}</strong> : rich(cell)}</td>)}
-              <td><a href={row.sourceUrl ?? row.cells[row.cells.length - 1]} target="_blank" rel="noopener noreferrer">来源</a></td>
+              <td>{isHttpUrl(row.sourceUrl) ? <a href={row.sourceUrl as string} target="_blank" rel="noopener noreferrer">来源</a> : "—"}</td>
             </tr>
           ))}
         </tbody>

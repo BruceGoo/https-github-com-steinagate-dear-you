@@ -16,7 +16,7 @@ export default function HomePage({ content }: NativeRouteProps) {
         <div className="ss-container">
           <h1 id="home-title">{content.h1}</h1>
           <p className="ss-hero-lead">{rich(content.heroText)}</p>
-          <div className="ss-hero-tool ss-tool" data-tool="card-maker">
+          <div className="ss-hero-tool ss-tool">
             <CardMaker strings={s} />
           </div>
         </div>
