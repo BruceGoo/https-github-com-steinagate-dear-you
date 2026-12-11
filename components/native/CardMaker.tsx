@@ -241,6 +241,13 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
   };
 
   const downloadName = `${themeNames[theme]}贺卡.png`;
+  // A link such as /?theme=birthday#card-maker (from the templates page) preselects that cover theme.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const wanted = new URLSearchParams(window.location.search).get("theme");
+    if (wanted && wanted in THEMES) setTheme(wanted as ThemeId);
+  }, []);
+
   const state = error ? "error" : phase === "idle" ? "idle" : phase === "success" ? "success" : phase;
 
   return (
