@@ -1,11 +1,11 @@
 {
   "name": "电子贺卡制作",
   "short_name": "电子贺卡制作",
-  "description": "在线电子贺卡制作工具：选节日主题、写祝福语、放照片，浏览器里生成纸雕风电子贺卡，免费下载图片并发送贺卡链接，无需注册。",
+  "description": "在线电子贺卡制作，不用注册：选封面主题、写祝福语、加照片，生成贺卡链接和二维码，微信直接发给朋友，收件人点开就能看动画贺卡。",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#8c1d18",
-  "theme_color": "#8c1d18",
+  "background_color": "#eef0f1",
+  "theme_color": "#eef0f1",
   "icons": [
     {
       "src": "/favicon.svg",

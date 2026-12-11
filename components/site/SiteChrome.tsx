@@ -1,108 +1,86 @@
 "use client";
 
-// The shared header and footer. A client file: the header marks the current
-// page's link with usePathname. The config comes in as a prop.
-
-import { Analytics } from "@/components/site/Analytics";
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { Footer, Header } from "../Layout";
+import { siteConfig } from "../../lib/site-config";
+import { uiStringsFor } from "../../lib/ui-strings";
 import { usePathname } from "next/navigation";
-import type { CSSProperties, ReactNode } from "react";
-import type { SiteConfig } from "@/lib/site-config";
-import { uiStringsFor } from "@/lib/ui-strings";
+import type { SiteConfig } from "../../lib/site-config";
 
-type LinkItem = { label: string; href: string };
+export type SiteHeaderProps = { config: SiteConfig; currentPath?: string };
+export type SiteFooterProps = { config: SiteConfig; currentPath?: string };
 
-function isCurrent(pathname: string, href: string): boolean {
-  const path = pathname.replace(/\/+$/, "") || "/";
-  const target = href.replace(/\/+$/, "") || "/";
-  return path === target || (target !== "/" && path.startsWith(`${target}/`));
+const norm = (p?: string) => (p ? `/${p.replace(/^\/+|\/+$/g, "")}` : "/");
+
+function isCurrent(href: string, current?: string) {
+  const h = norm(href);
+  const c = norm(current);
+  if (h === "/") return c === "/" || c === "";
+  return c === h || c.startsWith(`${h}/`);
 }
 
-function Links({ items, className }: { items: LinkItem[]; className?: string }) {
-  const pathname = usePathname() || "/";
+/** A link whose words come from the config's nav entries (label, href), with its aria-current. */
+export function ConfigNavLink({ href, label, current }: { href: string; label: string; current?: string }) {
   return (
-    <ul className={className}>
-      {items.map((item) => (
-        <li key={item.href}>
-          <Link href={item.href} aria-current={isCurrent(pathname, item.href) ? "page" : undefined}>
-            {item.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Brand({ config, className }: { config: SiteConfig; className?: string }) {
-  return (
-    <Link href="/" className={`brand${className ? ` ${className}` : ""}`}>
-      {config.brandLogo ? <img src={config.brandLogo} alt="" width={34} height={34} /> : null}
-      <span>{config.brandName}</span>
+    <Link href={href} aria-current={isCurrent(href, current) ? "page" : undefined}>
+      {label}
     </Link>
   );
 }
 
-/** One row on a desktop: brand at the left, the nav grouped close beside it; one short row of links on a phone. */
-export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
-  const pathname = usePathname() || currentPath || "/";
-  const s = uiStringsFor(config.language || "zh");
-  const nav: { label: string; href: string }[] = (config.nav || []).map((item) => ({ label: item.label, href: item.href }));
-  void pathname;
+/** The header: the brand (config.brandLogo) on the left, config.nav links grouped, the account end; one drawer on a phone. */
+export function SiteHeader({ config, currentPath }: SiteHeaderProps) {
+  const s = uiStringsFor(config.language);
+  const pathname = usePathname();
+  const current = pathname ?? currentPath;
+  const nav = config.nav ?? [];
   return (
-    <header className="site-header" data-chrome="header">
-      <Analytics />
-      <div className="container">
-        <div className="bar">
-          <Brand config={config} />
-          <nav className="nav" aria-label={s.menuLabel}>
-            <Links items={nav} />
-          </nav>
-        </div>
-        <nav id="phone-nav" className="phone-nav" aria-label={s.menuLabel}>
-          <Links items={nav} />
-        </nav>
-      </div>
-    </header>
+    <Header
+      className="site-header"
+      menuLabel={s.menu}
+      brand={
+        <Link href="/" className="site-brand" aria-label={siteConfig.brandName}>
+          {siteConfig.brandLogo ? <img src={siteConfig.brandLogo} alt="" width="36" height="36" /> : null}
+          <span>{siteConfig.brandName}</span>
+        </Link>
+      }
+      links={nav.map((item) => (
+        <ConfigNavLink key={item.href} href={item.href} label={item.label} current={current} />
+      ))}
+    />
   );
 }
 
-/** The footer's groups and its smallprint: every top-level page is reachable from here. */
-export function SiteFooter({ config }: { config: SiteConfig }) {
-  const s = uiStringsFor(config.language || "zh");
-  const groups = (config.footerGroups || []).map((group) => ({
-    title: group.title,
-    items: (group.links || []).map((item) => ({ label: item.label, href: item.href })),
-  }));
-  const freePlan = config.publicSalesAllowed === false && !config.runtimeRequirements?.requiresBilling;
+/** The footer: one column per group in config.footerGroups, then the small print (config.footerNote). */
+export function SiteFooter({ config }: SiteFooterProps) {
+  const groups = config.footerGroups ?? [];
+  const pathname = usePathname();
   return (
-    <footer className="site-footer" data-chrome="footer">
-      <div className="container">
-        <div className="footer-grid" style={{ "--groups": groups.length || 1 } as CSSProperties}>
-          <div className="footer-about">
-            <Brand config={config} />
-            {config.footerNote ? <p>{config.footerNote}</p> : null}
-          </div>
-          {groups.map((group) => (
-            <div key={group.title} className="footer-group">
-              <h2>{group.title}</h2>
-              <Links items={group.items} />
-            </div>
-          ))}
+    <Footer
+      className="site-footer"
+      smallprint={
+        <>
+          <p>{config.footerNote}</p>
+          <p>© {new Date().getFullYear()} {config.brandName}</p>
+        </>
+      }
+    >
+      {groups.map((group) => (
+        <div className="site-footer-col" key={group.title}>
+          <p className="site-footer-title">{group.title}</p>
+          <ul>
+            {group.links.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} aria-current={isCurrent(link.href, pathname) ? "page" : undefined}>{link.label}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="footer-small">
-          <span>© {new Date().getFullYear()} {config.brandName}</span>
-          {freePlan ? (
-            <a href="https://shipsite.ai" target="_blank" rel="noopener">
-              {s.freePlanCredit}
-            </a>
-          ) : null}
-        </div>
-      </div>
-    </footer>
+      ))}
+    </Footer>
   );
 }
 
-/** The first focusable thing on every page. */
-export function SkipLink({ children }: { children?: ReactNode }) {
-  return <a className="skip-link" href="#main">{children ?? "跳到主要内容"}</a>;
-}
+/** The named buttons and links the chrome contract looks for. */
+export type { ReactNode };

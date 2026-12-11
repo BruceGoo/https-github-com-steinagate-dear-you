@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: content?.title || route?.title || content?.h1 || siteConfig.title,
     description: (content?.description || route?.description || content?.heroText || content?.h1 || siteConfig.description || "").slice(0, 300),
     // Next injects this as the first <meta name="robots">. PageRenderer also
-    // emits one. They must agree: a preview build says noindex on every page,
-    // production leads with index,follow on a route with index: true.
+    // emits one. They must agree: a preview that leads with index,follow fails
+    // tech-seo (QA reads the first tag) and can leak a preview into the index.
     robots: isPreviewDeployment()
       ? { index: false, follow: false }
       : { index: route?.index ?? true, follow: true },

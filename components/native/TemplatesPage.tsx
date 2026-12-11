@@ -1,71 +1,54 @@
-import Link from "next/link";
-import { SiteHeader, SiteFooter, SkipLink } from "@/components/site/SiteChrome";
-import { uiStringsFor } from "@/lib/ui-strings";
-import { absoluteSiteUrl } from "@/lib/site-config";
+import { PageShell, Link, rich } from "../site/PageShell";
+import { Section } from "../Layout";
+import { ContentSection, ClosingSection, Faq } from "../site/ContentBlocks";
+import { Steps } from "../site/ContentBlocks";
 import type { NativeRouteProps } from "./registry";
-import TemplateStudio from "./TemplateStudio";
-import { mdInline, type PageCopy } from "./md";
+import { siteConfig } from "../../lib/site-config";
+import { uiStringsFor } from "../../lib/ui-strings";
 
-// /templates/ (tool_variant): the free templates, the same editor as the home
-// page opened on the one picked, then the rest of the copy in pricing's
-// two-column sections.
-export default function TemplatesPage({ content, config }: NativeRouteProps) {
-  const s = uiStringsFor(config.language || "zh");
-  const c = content as unknown as PageCopy;
-  const sections = c.sections ?? [];
-  const byId = (id: string) => sections.find((x) => x.id === id);
-  const styles = byId("styles");
-  const rest = sections.filter((x) => x.id !== "styles" && x.id !== "tool" && x.id !== "faq" && x.id !== "start");
+const SLUG: Record<string, string> = { 生日: "birthday", 新年与春节: "spring", 中秋: "midautumn", 教师节: "teacher", 母亲节与父亲节: "parents", 圣诞节: "christmas", 毕业与告别: "graduate" };
+
+/** The templates page: each theme's cover drawn from its own colours, what to write with it, and a way into the tool. */
+export default function TemplatesPage({ content }: NativeRouteProps) {
+  const s = uiStringsFor(siteConfig.language);
+  const sections = content.sections ?? [];
+  const styles = sections.find((x) => x.id === "styles");
+  const closing = sections.find((x) => x.id === "closing");
   return (
-    <>
-      <SkipLink />
-      <SiteHeader config={config} />
-      <main id="main" className="page">
-        <header className="page-head container">
-          <h1>{c.h1}</h1>
-          <p className="lede">{mdInline(c.heroText ?? "")}</p>
-          {(c.ctas ?? []).map((cta) => <p key={cta.href}><Link className="btn btn-secondary" href={cta.href}>{cta.label}</Link></p>)}
-        </header>
+    <PageShell currentPath="/templates">
+      <header className="page-intro ss-container">
+        <h1>{content.h1}</h1>
+        <p>{rich(content.heroText)}</p>
+        <div className="page-intro-action ss-closing-action">
+          <Link href="/#card-maker">{s.useTemplate}</Link>
+        </div>
+      </header>
 
-        <TemplateStudio strings={s} base={absoluteSiteUrl("/")} styles={styles ?? { title: "", body: "" }} tool={byId("tool") ?? { title: "", body: "" }} />
+      {styles ? (
+        <Section id={styles.id} title={styles.title} lead={rich(styles.body)} className="tpl-section">
+          <div className="tpl-grid">
+            {(styles.items ?? []).map((item) => {
+              const slug = SLUG[item.title] ?? "spring";
+              return (
+                <article className="tpl-card" key={item.title}>
+                  <div className="tpl-cover" data-theme={slug} role="img" aria-label={`${item.title}主题封面`} />
+                  <h3>{item.title}</h3>
+                  <p>{rich(item.body)}</p>
+                  <Link href={`/#card-maker`} data-theme-link={slug}>{s.makeWithTheme}</Link>
+                </article>
+              );
+            })}
+          </div>
+        </Section>
+      ) : null}
 
-        {rest.map((sec) => (
-          <section key={sec.id} id={sec.id} className="section container two-col">
-            <div>
-              <h2 className="section-head">{sec.title}</h2>
-              <div className="prose">{(sec.body ?? "").split(/\n{2,}/).filter(Boolean).map((p, i) => <p key={i}>{mdInline(p)}</p>)}</div>
-            </div>
-            {sec.items && sec.items.length > 0 && (
-              <ul className="cards">
-                {sec.items.map((it) => <li key={it.title} className="card"><h3>{it.title}</h3><p>{mdInline(it.body)}</p></li>)}
-              </ul>
-            )}
-          </section>
-        ))}
+      {sections.filter((x) => x.id !== "styles" && x.id !== "closing").map((section) => (
+        <ContentSection key={section.id} section={section} />
+      ))}
 
-        {(c.faq ?? []).length > 0 && (
-          <section id="faq" className="section container two-col" aria-label={byId("faq")?.title}>
-            <div>
-              <h2 className="section-head">{byId("faq")?.title}</h2>
-              {(byId("faq")?.body ?? "").split(/\n{2,}/).filter(Boolean).map((p, i) => <p key={i} className="section-lead">{mdInline(p)}</p>)}
-            </div>
-            <div className="faq">
-              {c.faq!.map((f) => (
-                <details key={f.question}>
-                  <summary>{f.question}</summary>
-                  <p>{mdInline(f.answer)}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        )}
+      <Faq items={content.faq ?? []} title={s.faqTitle} />
 
-        <section id="start" className="section container closing" aria-labelledby="start-title">
-          <h2 className="section-head" id="start-title">{byId("start")?.title}</h2>
-          <p className="lede">{mdInline(byId("start")?.body ?? "")}</p>
-        </section>
-      </main>
-      <SiteFooter config={config} />
-    </>
+      {closing ? <ClosingSection section={closing} label={s.useTemplate} /> : null}
+    </PageShell>
   );
 }
