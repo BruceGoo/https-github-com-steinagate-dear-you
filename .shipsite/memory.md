@@ -14,12 +14,14 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-11 · Maker chose build: `npm run build` must get past the Turbopack "Module not found: Can't resolve '../lib/shipsite-funnel'" error at components/SiteEvents.tsx:14:1 and deploy, so th — why: Layer: the built tree. The product decision is not in question: nothing was ever compiled, so no plan, copy or design choice has been shown wrong. The evidence from both engineer reports is the same single cause: platform-owned components/S (from run_21f29b32-ec5)
 
 ## Open issues
+- 2026-12-11 · The build stopped on every page because a shared site-events component imports a funnel script (lib/shipsite-funnel.js) that was never shipped with the site's files; only its type description arrived. — why: Build run run_21f29b32-ec5 failed twice on that missing file and the engineer could not write it (read-only component); a build turn was sent to generate it from a site-owned prebuild script. Not a plan, copy or design fault — do not re-plan around it. (from run_21f29b32-ec5)
 - 2026-12-11 · The design render (render_draft) could not run on 2026-12-11: the owner's Cloudflare browser daily allowance was spent, so the home first screen is unproven by a drawing. — why: The build should build the home from first_screen_brief and the components section, and the next design run should draw it first before changing the system. (from run_041ca328-6e8-design)
 
 ## Lessons
+- 2026-12-11 · lib/shipsite-funnel.js is not shipped by the template; scripts/emit-funnel-module.mjs (run by npm run prebuild) writes it before next build. — why: The build failed on "Can't resolve '../lib/shipsite-funnel'" in components/SiteEvents.tsx twice. (from run_6f0466a7-564)
 - 2026-12-09 · Page styles for this site ship from components/native/recipe-styles.ts (exported string), not app/globals.css; put new CSS rules at the end of recipeStyles or the built pages never get them. — why: Rules added to globals.css were absent from dist CSS and the pricing measure/table findings stayed until moved. (from run_5f39d372-fa4)
 - 2026-12-09 · Robots meta must be environment-aware: preview builds render robots "noindex, nofollow", production "index, follow" (app/page.tsx and app/[...path]/page.tsx via isPreviewDeployment()). The X-Robots-Tag header alone does  — why: QA failed the preview with "meta-robots:preview route must carry noindex" on every route while the Worker already sent the header; the owner wants the legal pages indexable on production. (from run_1b41ed6c-577)
 - 2026-12-07 · 首页 h1 必须带主关键词「电子贺卡制作」（站名即关键词）；首屏照片带限 120px 高以免把工具挤出首屏；改 asset_plan 时要在 changes 里整组发（数组是替换，不是合并）。 — why: 渲染门禁曾退回无关键词的 h1；一次部分发送误删了其余图片条目。 (from run_d22e7f73-0ef-design)
