@@ -2,6 +2,12 @@
 // (its declaration is lib/shipsite-funnel.d.ts). The platform used to emit it at build time; the
 // template ships without it, so the site writes it itself before `next build`.
 import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+
+const target = new URL("../lib/shipsite-funnel.js", import.meta.url);
+// The platform ships the kit's own newer file and rewrites it on every build: it is kept as it is, and
+// this site's substitute is written only while the file is missing.
+if (existsSync(target) && /selling-funnel\.ts/.test(readFileSync(target, "utf8"))) process.exit(0);
 
 const source = `// The selling funnel's marks (platform-owned measurement kit: rewritten on every build by
 // scripts/emit-funnel-module.mjs). Reports paywall_shown for each element carrying data-shipsite-paywall
