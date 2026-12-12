@@ -93,3 +93,18 @@ bucket_name = "shipsite-events-preview"
 [[env.production.r2_buckets]]
 binding = "EVENT_STORE"
 bucket_name = "shipsite-events-production"
+
+# Events store for POST /api/_site/events: table shipsite_events
+# (id TEXT, name, path, props JSON text, occurred_at ISO, sid). The owner's account was at its D1
+# limit (2026-12-12), so database_id is the zero id: the deploy agent turns it into the real
+# "shipsite-cards-events" database in the owner's account (finding it first, else creating it),
+# then backend/events.mjs and migrations/0005_events.sql write to DB.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "shipsite-cards-events"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "shipsite-cards-events"
+database_id = "00000000-0000-0000-0000-000000000000"
