@@ -300,3 +300,36 @@ figure img,figure canvas{border-radius:var(--radius-sheet)}
 ol.ss-points>li::before{content:counter(ss-point) "."}
 .ss-points>li>.ss-point,.ss-points>li>span{display:block;inline-size:auto;min-inline-size:0}
 .ss-points>li>span+span,.ss-points>li>strong+span{margin-block-start:var(--space-3xs)}
+
+/* --- pass 8: build check 74 --- */
+.page-intro{inline-size:100%;max-inline-size:none;box-sizing:border-box;display:grid;grid-template-columns:var(--ss-lines);column-gap:var(--ss-group,0px);padding-inline:0;align-content:start}
+.page-intro>*{grid-column:feature;min-inline-size:0}
+.ss-section.ss-closing{background:var(--pine);color:var(--paper)}
+.ss-section.ss-closing h2{color:var(--paper)}
+.ss-section.ss-closing .ss-lead{color:var(--paper)}
+.ss-section.ss-closing .ss-lead a{color:var(--gold);text-decoration:underline}
+.ss-steps>li>strong{grid-column:2;grid-row:1}
+.ss-steps>li>p,.ss-steps>li>figure{grid-column:2}
+.ss-doc-main{min-inline-size:0;display:grid;gap:var(--ss-group)}
+.ss-doc-side{align-items:start}
+.site-footer-title{color:#fff0c2}
+.ss-footer-small a,.site-footer-col a[aria-current="page"]{color:#ffe9a8}
+.site-header{box-shadow:none}
+:where(main) :where(p,li) a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
+.page-intro-action a,.ss-closing-action a,.tpl-card a{text-decoration-thickness:2px}
+.ss-plan[data-featured]{box-shadow:none;outline:2px solid var(--red);outline-offset:2px}
+
+/* pass 8: a comparison table keeps readable columns on a phone and scrolls inside its box instead of squeezing. */
+.ss-scroll .ss-table:has(th:nth-child(4)){min-inline-size:34rem}
+.ss-scroll .ss-table th{white-space:nowrap}
+/* pass 9: the intro keeps the kit's content edge on every page (no extra side margin at phone width). */
+.page-intro{margin-inline:0}
+.contact-form button{background:var(--gold);color:var(--text);border:0;border-radius:var(--radius);font-weight:700}
+.contact-form button:hover{background:var(--accent-hover)}
+.contact-form button:active{background:var(--red);color:var(--paper)}
+/* pass 10: on a phone the intro is one column on the content edge (the grid put its text in the second line and past the screen edge). */
+@media (max-width:640px){
+.page-intro{display:flex;flex-direction:column;gap:var(--space-s)}
+.page-intro>*{width:100%;max-inline-size:100%}
+}
+@media (max-width:640px){.page-intro{padding-inline:var(--ss-gutter)}}

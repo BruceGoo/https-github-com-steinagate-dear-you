@@ -37,5 +37,5 @@ export function DocContents({ sections, title }: { sections: PageSection[]; titl
 
 /** Every section of the page in the copy's order. */
 export function DocSections({ sections }: { sections: PageSection[] }) {
-  return <>{sections.map((section) => <ContentSection key={section.id} section={section} />)}</>;
+  return <div className="ss-doc-main">{sections.map((section) => <ContentSection key={section.id} section={section} />)}</div>;
 }

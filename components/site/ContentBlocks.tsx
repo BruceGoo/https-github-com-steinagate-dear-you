@@ -17,7 +17,7 @@ function isHttpUrl(value: string | undefined | null): value is string {
 /** A section's table, as a real table with its source links. */
 export function SectionTable({ table }: { table: NonNullable<PageSection["table"]> }) {
   return (
-    <div className="ss-table-wrap">
+    <div className="ss-table-wrap ss-scroll">
       <table className="ss-table">
         {table.caption ? <caption>{table.caption}</caption> : null}
         <thead><tr>{table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
