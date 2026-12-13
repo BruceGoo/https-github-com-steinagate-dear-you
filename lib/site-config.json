@@ -1046,6 +1046,7 @@
     }
   ],
   "footerNote": "电子贺卡制作由站长独立运营，与微信、Canva 可画、创客贴、图怪兽和 Fotor 懒设计没有任何关联。免费制作全程在您的设备上完成。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1053,6 +1054,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
+  "analyticsTags": {},
   "googleSiteVerification": "qAyOP2282jjVBbruFy98ZZKZ1Ue2ETL3dr7SElAmYkA"
 }

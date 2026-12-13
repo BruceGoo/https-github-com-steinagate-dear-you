@@ -76,15 +76,18 @@ bucket_name = "shipsite-cards-preview"
 [[env.production.r2_buckets]]
 binding = "CONTACT_STORE"
 bucket_name = "shipsite-cards-production"
-# [[env.preview.d1_databases]]
-# binding = "DB"
-# database_name = "shipsite-cards-preview"
-# database_id = ""
-#
-# [[env.production.d1_databases]]
-# binding = "DB"
-# database_name = "shipsite-cards-production"
-# database_id = ""
+# The events store (owner-accounts.md, Events): shipsite_events rows read by Shipsite's copy. One database for
+# both environments; the deploy agent finds or creates "shipsite-cards-events" in the owner's account while
+# the id is the zero placeholder (the account was at its free D1 limit on 2026-12-13). Migrations 0001..0005.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "shipsite-cards-events"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "shipsite-cards-events"
+database_id = "00000000-0000-0000-0000-000000000000"
 
 [[env.preview.r2_buckets]]
 binding = "EVENT_STORE"
