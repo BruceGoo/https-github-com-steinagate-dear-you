@@ -6,640 +6,341 @@
   "language": "zh",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "电子贺卡制作 - 在线免费做贺卡，选主题写祝福加照片",
-    "description": "电子贺卡制作在线免费工具：选一套节日封面主题，写上祝福语，放入照片，在你的手机或电脑上直接看到一张纸雕电子贺卡。无需注册，照片不会上传。",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "做贺卡",
-    "role": "tool",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "a5e92d125fd2d9614ce1f50f2a137c350820673d77660ab4da91dcaf2c2be709",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:57418389d0b2cdc052a1ef85ebbbe56ee854fde4ead412d5a06540dc81801508",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/templates/",
-    "contentKey": "templates",
-    "title": "电子贺卡模板免费：节日封面主题在线做，不用注册 - 电子贺卡制作",
-    "description": "电子贺卡模板免费在线做：选一套节日封面主题，写上祝福语，最多放六张照片，就是一张纸雕电子贺卡。不用注册，照片留在你的设备上。",
-    "index": true,
-    "canonical": "/templates/",
-    "navLabel": "贺卡模板",
-    "role": "landing_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/templates/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "cd845cba0579b71a487f48367ee399989475d469cdec45be3891e9dae13f2fe7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:66a09cf796b4f0679ee2ffa0f33644dce21a9fb182fba7cf7419b02d28167348",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "电子贺卡制作付费版 - 价格与方案",
-    "description": "电子贺卡制作的付费版价格：专业版按月或按年订阅，或买一次性的点数包，获得每月或长期的云端贺卡生成次数。免费制作仍然不用注册。",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "价格",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "aaaed68b386ed185597b8a3774d16a7ffe6c51bd1e94c85754cb62e03434cb0b",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:61ca965327c17351ee4c7d97faae50e7ef6cd0bbce764e8208d2599f02f65083",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "联系我们 - 电子贺卡制作",
-    "description": "通过电子贺卡制作的联系表单告诉我们哪里不对：附上您输入的内容、期望的结果和贺卡的分享链接，我们会逐条查看并回复。",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "联系我们",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "fddee6082e81940f94bc57ed0db14e926fec8de3fec3642acbaa8eca25a579f1",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:451644a7e03fd5a6c15035ab68bc4b2f6fa9fa1659fd8d9d4c6cff07e5caf7d2",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "legal",
-    "title": "隐私政策 - 电子贺卡制作",
-    "description": "电子贺卡制作的隐私政策：免费制作时照片留在您的设备上，付费云端生成和留言会发送哪些数据，以及 Cookie 和付款信息的处理方式。",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "隐私政策",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ab534f6c1590c1009f7e6a29ca5927b3f0efcbcdb2287d7b170d178aceb7b241",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:accce9ea75764c78ed6232b9de98be1828d22528590267cfd0df797b332183d2",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "使用条款 - 电子贺卡制作",
-    "description": "电子贺卡制作的使用条款：您可以怎样使用免费和付费的贺卡制作服务，照片和祝福语的权利归谁，付费订阅的规则，以及本站不承担的责任。",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "服务条款",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "8ae315522aad074b40709e6f48e9f70d95de3eaf48725b5d21380b23e3afc790",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:7df3026f8c13dda1b5e21a969de80ce8af524de16d4e40d2e6e6bee245cc9f97",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "电子贺卡制作 退款说明",
-    "description": "电子贺卡制作的退款说明：订阅如何取消、重复扣款如何退回、点数包为何不设退款，以及申请退款时需要在联系表单里写明哪些信息。",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "退款说明",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e33b63bc8d24e7d5100d8f0adc34f0961ffda56396e01eb73da1a035febc99c0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:fe637ee20d60a8bd207c0ab852ba9a73b08451e78df15f766b02670b93a27927",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "电子贺卡制作 Cookie 政策",
-    "description": "电子贺卡制作的 Cookie 政策：免费在线制作贺卡时网站如何保存您的照片和祝福语，付费登录与结账为何需要 Cookie，以及如何在浏览器中关闭或删除它们。",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie 政策",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "84d120dfcc239e549077989dff07f2358a0afa79998def8e2fe326d98675660a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:926f6339f6b433f224e622cd62116dd416b7b4a411d6a48891fc8a3449b92e6c",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "电子贺卡制作 - 在线免费做贺卡，选主题写祝福加照片",
+      "description": "电子贺卡制作在线免费工具：选一套节日封面主题，写上祝福语，放入照片，在你的手机或电脑上直接看到一张纸雕电子贺卡。无需注册，照片不会上传。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "做贺卡",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "a5e92d125fd2d9614ce1f50f2a137c350820673d77660ab4da91dcaf2c2be709",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:57418389d0b2cdc052a1ef85ebbbe56ee854fde4ead412d5a06540dc81801508",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/templates/",
+      "contentKey": "templates",
+      "title": "电子贺卡模板免费：节日封面主题在线做，不用注册 - 电子贺卡制作",
+      "description": "电子贺卡模板免费在线做：选一套节日封面主题，写上祝福语，最多放六张照片，就是一张纸雕电子贺卡。不用注册，照片留在你的设备上。",
+      "index": true,
+      "canonical": "/templates/",
+      "navLabel": "贺卡模板",
+      "role": "landing_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/templates/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "cd845cba0579b71a487f48367ee399989475d469cdec45be3891e9dae13f2fe7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:66a09cf796b4f0679ee2ffa0f33644dce21a9fb182fba7cf7419b02d28167348",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "电子贺卡制作付费版 - 价格与方案",
+      "description": "电子贺卡制作的付费版价格：专业版按月或按年订阅，或买一次性的点数包，获得每月或长期的云端贺卡生成次数。免费制作仍然不用注册。",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "价格",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "aaaed68b386ed185597b8a3774d16a7ffe6c51bd1e94c85754cb62e03434cb0b",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:61ca965327c17351ee4c7d97faae50e7ef6cd0bbce764e8208d2599f02f65083",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系我们 - 电子贺卡制作",
+      "description": "通过电子贺卡制作的联系表单告诉我们哪里不对：附上您输入的内容、期望的结果和贺卡的分享链接，我们会逐条查看并回复。",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "联系我们",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "fddee6082e81940f94bc57ed0db14e926fec8de3fec3642acbaa8eca25a579f1",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:451644a7e03fd5a6c15035ab68bc4b2f6fa9fa1659fd8d9d4c6cff07e5caf7d2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "legal",
+      "title": "隐私政策 - 电子贺卡制作",
+      "description": "电子贺卡制作的隐私政策：免费制作时照片留在您的设备上，付费云端生成和留言会发送哪些数据，以及 Cookie 和付款信息的处理方式。",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "隐私政策",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ab534f6c1590c1009f7e6a29ca5927b3f0efcbcdb2287d7b170d178aceb7b241",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:accce9ea75764c78ed6232b9de98be1828d22528590267cfd0df797b332183d2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "使用条款 - 电子贺卡制作",
+      "description": "电子贺卡制作的使用条款：您可以怎样使用免费和付费的贺卡制作服务，照片和祝福语的权利归谁，付费订阅的规则，以及本站不承担的责任。",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "服务条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8ae315522aad074b40709e6f48e9f70d95de3eaf48725b5d21380b23e3afc790",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7df3026f8c13dda1b5e21a969de80ce8af524de16d4e40d2e6e6bee245cc9f97",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "电子贺卡制作 退款说明",
+      "description": "电子贺卡制作的退款说明：订阅如何取消、重复扣款如何退回、点数包为何不设退款，以及申请退款时需要在联系表单里写明哪些信息。",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "退款说明",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e33b63bc8d24e7d5100d8f0adc34f0961ffda56396e01eb73da1a035febc99c0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:fe637ee20d60a8bd207c0ab852ba9a73b08451e78df15f766b02670b93a27927",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "电子贺卡制作 Cookie 政策",
+      "description": "电子贺卡制作的 Cookie 政策：免费在线制作贺卡时网站如何保存您的照片和祝福语，付费登录与结账为何需要 Cookie，以及如何在浏览器中关闭或删除它们。",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie 政策",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "84d120dfcc239e549077989dff07f2358a0afa79998def8e2fe326d98675660a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:926f6339f6b433f224e622cd62116dd416b7b4a411d6a48891fc8a3449b92e6c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    }
+  ],
   "nav": [
-  {
-    "label": "做贺卡",
-    "href": "/"
-  },
-  {
-    "label": "价格",
-    "href": "/pricing/"
-  },
-  {
-    "label": "贺卡模板",
-    "href": "/templates/"
-  }
-],
+    {
+      "label": "做贺卡",
+      "href": "/"
+    },
+    {
+      "label": "价格",
+      "href": "/pricing/"
+    },
+    {
+      "label": "贺卡模板",
+      "href": "/templates/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#a9151f",
-  "surface": "#fff6f0",
-  "text": "#2b1517",
-  "accent": "#e8b540",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "tool sheet under one line, then two-column reading blocks th",
-  "navigationModel": "a quiet header: mark and name left, links grouped right, one",
-  "heroComposition": "a flat red field, one compact title, the paper sheet with th",
-  "radiusFamily": "sheet 18px, controls and chips 8px, inner corners 6px",
-  "buttonGeometry": "filled gold rectangle 48px tall, 8px corners, a 2px ink edge",
-  "surfaceTreatment": "the sheet is its fill, warm paper on the red field; sections",
-  "backgroundTexture": "none: a flat festive red",
-  "dataDisplay": "the occasion table is a real table, restacked as labelled ro",
-  "iconLanguage": "no icon wall; the seal and the paper layers are drawn in cod",
-  "sectionSequence": [
-    "tool",
-    "short-answer",
-    "three-steps",
-    "occasion-table",
-    "recipient-photograph",
-    "no-sign-in",
-    "paid-line",
-    "back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "the greeting fades in on the card, then the wax seal stamps",
-    "the primary button carries one progress bar while layers set",
-    "0.15s ease colour changes on controls"
-  ],
-  "typeScale": 1.45,
-  "headingWeight": 500,
-  "headingCase": "none",
-  "contentMeasure": 48,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#a9151f",
     "surface": "#fff6f0",
     "text": "#2b1517",
     "accent": "#e8b540",
-    "secondary": "#1d5a3c",
-    "gradient": {
-      "angle": 180,
-      "from": "#b12823",
-      "to": "#bc4529"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "tool sheet under one line, then two-column reading blocks th",
+    "navigationModel": "a quiet header: mark and name left, links grouped right, one",
+    "heroComposition": "a flat red field, one compact title, the paper sheet with th",
+    "radiusFamily": "sheet 18px, controls and chips 8px, inner corners 6px",
+    "buttonGeometry": "filled gold rectangle 48px tall, 8px corners, a 2px ink edge",
+    "surfaceTreatment": "the sheet is its fill, warm paper on the red field; sections",
+    "backgroundTexture": "none: a flat festive red",
+    "dataDisplay": "the occasion table is a real table, restacked as labelled ro",
+    "iconLanguage": "no icon wall; the seal and the paper layers are drawn in cod",
+    "sectionSequence": [
+      "tool",
+      "short-answer",
+      "three-steps",
+      "occasion-table",
+      "recipient-photograph",
+      "no-sign-in",
+      "paid-line",
+      "back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the greeting fades in on the card, then the wax seal stamps",
+      "the primary button carries one progress bar while layers set",
+      "0.15s ease colour changes on controls"
+    ],
+    "typeScale": 1.45,
+    "headingWeight": 500,
+    "headingCase": "none",
+    "contentMeasure": 48,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#a9151f",
+      "surface": "#fff6f0",
+      "text": "#2b1517",
+      "accent": "#e8b540",
+      "secondary": "#1d5a3c",
+      "gradient": {
+        "angle": 180,
+        "from": "#b12823",
+        "to": "#bc4529"
+      },
+      "font": "'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif",
+      "headingFont": "'ZCOOL QingKe HuangYou','Noto Sans SC',sans-serif"
     },
-    "font": "'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif",
-    "headingFont": "'ZCOOL QingKe HuangYou','Noto Sans SC',sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "one compact line as the tool's title, nothing beside or abov",
-    "cards": "flat tone-step panels with a heading and one sentence, no ic",
-    "table": "real table with ink header text and a tinted recommended col",
-    "tool": "one warm paper sheet on the red field: left the chips (edge"
-  },
-  "aestheticDirection": "红信封纸雕台: a flat festive-red field, one warm paper sheet, gold",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1,
-      "section": 1
+    "variantDefaults": {
+      "hero": "one compact line as the tool's title, nothing beside or abov",
+      "cards": "flat tone-step panels with a heading and one sentence, no ic",
+      "table": "real table with ink header text and a tinted recommended col",
+      "tool": "one warm paper sheet on the red field: left the chips (edge"
     },
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.6,
-      "distance": 1,
-      "ease": "ease-out"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "写下那句话，贺卡就成形。",
-    "lede": "选一套封面，写上想说的话，放进照片，屏幕上就是一张做好的纸雕电子贺卡。"
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "红信封纸雕台: a flat festive-red field, one warm paper sheet, gold",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 1
       },
-      {
-        "type": "tool",
-        "capability": "paper-cut-card"
-      },
-      {
-        "type": "hero",
-        "emphasis": "lead"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "steps",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "table",
-                "source": "occasions",
-                "mobilePresentation": "cards"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "media",
-                "variant": "framed photograph with a small credit line",
-                "source": "sending"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "prose",
-                "source": "no-signin"
-              },
-              {
-                "type": "prose",
-                "source": "paid",
-                "emphasis": "quiet"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "actions",
-        "source": "start-now"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 1,
+        "ease": "ease-out"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/templates/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "capability": "paper-cut-card"
-        },
-        {
-          "type": "cards",
-          "source": "styles"
-        },
-        {
-          "type": "prose",
-          "source": "choose"
-        },
-        {
-          "type": "table",
-          "source": "licences",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "paid",
-          "emphasis": "quiet"
-        },
-        {
-          "type": "actions",
-          "source": "start"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "写下那句话，贺卡就成形。",
+      "lede": "选一套封面，写上想说的话，放进照片，屏幕上就是一张做好的纸雕电子贺卡。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "three plan columns side by side, free column quieter",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "variant": "opens with the site's contact form and its status line",
-          "source": "what-to-write"
-        },
-        {
-          "type": "prose",
-          "source": "cannot-help"
-        },
-        {
-          "type": "prose",
-          "source": "before-writing"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "free-lane"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-receive"
-        },
-        {
-          "type": "prose",
-          "source": "sharing-and-cookies"
-        },
-        {
-          "type": "prose",
-          "source": "who-runs"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "the-service"
-        },
-        {
-          "type": "prose",
-          "source": "your-content"
-        },
-        {
-          "type": "prose",
-          "source": "paid-service"
-        },
-        {
-          "type": "prose",
-          "source": "independence-and-liability"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "cancel-subscription"
-        },
-        {
-          "type": "prose",
-          "source": "failed-or-duplicate-charges"
-        },
-        {
-          "type": "prose",
-          "source": "credit-packs"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-request"
-        },
-        {
-          "type": "prose",
-          "source": "where-to-check"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "browser-storage"
-        },
-        {
-          "type": "prose",
-          "source": "sign-in-and-payment"
-        },
-        {
-          "type": "prose",
-          "source": "control-cookies"
-        },
-        {
-          "type": "prose",
-          "source": "questions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -720,315 +421,636 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/templates/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "capability": "paper-cut-card"
+          },
+          {
+            "type": "cards",
+            "source": "styles"
+          },
+          {
+            "type": "prose",
+            "source": "choose"
+          },
+          {
+            "type": "table",
+            "source": "licences",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "paid",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "actions",
+            "source": "start"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "three plan columns side by side, free column quieter",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "variant": "opens with the site's contact form and its status line",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "source": "cannot-help"
+          },
+          {
+            "type": "prose",
+            "source": "before-writing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "free-lane"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-receive"
+          },
+          {
+            "type": "prose",
+            "source": "sharing-and-cookies"
+          },
+          {
+            "type": "prose",
+            "source": "who-runs"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "the-service"
+          },
+          {
+            "type": "prose",
+            "source": "your-content"
+          },
+          {
+            "type": "prose",
+            "source": "paid-service"
+          },
+          {
+            "type": "prose",
+            "source": "independence-and-liability"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "cancel-subscription"
+          },
+          {
+            "type": "prose",
+            "source": "failed-or-duplicate-charges"
+          },
+          {
+            "type": "prose",
+            "source": "credit-packs"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-request"
+          },
+          {
+            "type": "prose",
+            "source": "where-to-check"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "browser-storage"
+          },
+          {
+            "type": "prose",
+            "source": "sign-in-and-payment"
+          },
+          {
+            "type": "prose",
+            "source": "control-cookies"
+          },
+          {
+            "type": "prose",
+            "source": "questions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "tool",
+            "capability": "paper-cut-card"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "table",
+                    "source": "occasions",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "framed photograph with a small credit line",
+                    "source": "sending"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "no-signin"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "paid",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "source": "start-now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "paper-cut-card",
-    "title": "纸雕电子贺卡",
-    "jtbd": "访客选一套节日封面主题、写祝福语并放入最多六张照片后，工具在浏览器里渲染出一张可预览的纸雕电子贺卡。",
-    "inputs": [
-      {
-        "id": "theme",
-        "kind": "select",
-        "label": "封面主题",
-        "required": true,
-        "options": [
-          {
-            "value": "生日",
-            "label": "生日"
-          },
-          {
-            "value": "春节",
-            "label": "春节"
-          },
-          {
-            "value": "中秋",
-            "label": "中秋"
-          },
-          {
-            "value": "圣诞",
-            "label": "圣诞"
-          },
-          {
-            "value": "感谢",
-            "label": "感谢"
-          },
-          {
-            "value": "新年",
-            "label": "新年"
-          }
-        ]
+    {
+      "id": "paper-cut-card",
+      "title": "纸雕电子贺卡",
+      "jtbd": "访客选一套节日封面主题、写祝福语并放入最多六张照片后，工具在浏览器里渲染出一张可预览的纸雕电子贺卡。",
+      "inputs": [
+        {
+          "id": "theme",
+          "kind": "select",
+          "label": "封面主题",
+          "required": true,
+          "options": [
+            {
+              "value": "生日",
+              "label": "生日"
+            },
+            {
+              "value": "春节",
+              "label": "春节"
+            },
+            {
+              "value": "中秋",
+              "label": "中秋"
+            },
+            {
+              "value": "圣诞",
+              "label": "圣诞"
+            },
+            {
+              "value": "感谢",
+              "label": "感谢"
+            },
+            {
+              "value": "新年",
+              "label": "新年"
+            }
+          ]
+        },
+        {
+          "id": "greeting",
+          "kind": "text",
+          "label": "祝福语",
+          "placeholder": "写下你的祝福…",
+          "required": true,
+          "multiline": true
+        },
+        {
+          "id": "photos",
+          "kind": "file",
+          "label": "照片（最多六张）",
+          "required": true,
+          "multiple": true
+        }
+      ],
+      "output": {
+        "label": "纸雕电子贺卡预览",
+        "description": "a tall card of stacked paper-cut layers in the theme's colours with the greeting set on it and up to six photos cut into windows; a status line reads 主题 · 「祝福语开头」 · 照片 n/6; the card can be downloaded"
       },
-      {
-        "id": "greeting",
-        "kind": "text",
-        "label": "祝福语",
-        "placeholder": "写下你的祝福…",
-        "required": true,
-        "multiline": true
-      },
-      {
-        "id": "photos",
-        "kind": "file",
-        "label": "照片（最多六张）",
-        "required": true,
-        "multiple": true
-      }
+      "acceptance": [
+        {
+          "id": "basic",
+          "given": {
+            "theme": "春节",
+            "greeting": "新的一年，愿你平安顺遂，阖家团圆。"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "新的一年，愿你平安顺遂"
+            },
+            {
+              "kind": "contains",
+              "value": "春节"
+            },
+            {
+              "kind": "contains",
+              "value": "照片 0/6"
+            }
+          ]
+        },
+        {
+          "id": "birthday",
+          "given": {
+            "theme": "生日",
+            "greeting": "新的一岁，愿你想要的都慢慢实现。"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "新的一岁，愿你想要的都慢慢实现"
+            },
+            {
+              "kind": "contains",
+              "value": "生日"
+            }
+          ]
+        },
+        {
+          "id": "long",
+          "given": {
+            "theme": "中秋",
+            "greeting": "月亮圆了，愿想见的人都能见面。也愿你在外的日子，顿顿吃好，夜夜睡稳。"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "月亮圆了，愿想见的人都能见面"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "照片和祝福语只在这台设备上读取和排版，不会上传；下载的 PNG 由浏览器本地生成。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
     ],
-    "output": {
-      "label": "纸雕电子贺卡预览",
-      "description": "a tall card of stacked paper-cut layers in the theme's colours with the greeting set on it and up to six photos cut into windows; a status line reads 主题 · 「祝福语开头」 · 照片 n/6; the card can be downloaded"
-    },
-    "acceptance": [
-      {
-        "id": "basic",
-        "given": {
-          "theme": "春节",
-          "greeting": "新的一年，愿你平安顺遂，阖家团圆。"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "新的一年，愿你平安顺遂"
-          },
-          {
-            "kind": "contains",
-            "value": "春节"
-          },
-          {
-            "kind": "contains",
-            "value": "照片 0/6"
-          }
-        ]
-      },
-      {
-        "id": "birthday",
-        "given": {
-          "theme": "生日",
-          "greeting": "新的一岁，愿你想要的都慢慢实现。"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "新的一岁，愿你想要的都慢慢实现"
-          },
-          {
-            "kind": "contains",
-            "value": "生日"
-          }
-        ]
-      },
-      {
-        "id": "long",
-        "given": {
-          "theme": "中秋",
-          "greeting": "月亮圆了，愿想见的人都能见面。也愿你在外的日子，顿顿吃好，夜夜睡稳。"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "月亮圆了，愿想见的人都能见面"
-          }
-        ]
-      }
+    "toolPromises": [
+      "访客选一套节日封面主题、写祝福语并放入最多六张照片后，工具在浏览器里渲染出一张可预览的纸雕电子贺卡。"
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "照片和祝福语只在这台设备上读取和排版，不会上传；下载的 PNG 由浏览器本地生成。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"toolPromises":["访客选一套节日封面主题、写祝福语并放入最多六张照片后，工具在浏览器里渲染出一张可预览的纸雕电子贺卡。"],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "449a579f123d045040ac8aa5f6894727411af3c73d17b647f18894e46f481405",
   "assetPlan": [
-  {
-    "path": "/images/home-phone-recipient.png",
-    "subject": "a hand holding a phone in front of pine branches and red ornaments",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/13464156/pexels-photo-13464156.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-person-holding-a-smartphone-13464156/",
-    "license": "pexels-license",
-    "attribution": "Mateusz Feliksik via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "sending",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "set at the column's width with an 18px paper corner and a small credit line beneath, its reds and pine left as photographed against the red field"
-  },
-  {
-    "path": "/images/entities/occasion-birthday.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "occasion-birthday",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/occasion-spring-festival.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "occasion-spring-festival",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/occasion-mid-autumn.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "occasion-mid-autumn",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/occasion-christmas.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "occasion-christmas",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/occasion-teacher-day.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "occasion-teacher-day",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/occasion-thanks.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "occasion-thanks",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/home-phone-recipient.png",
+      "subject": "a hand holding a phone in front of pine branches and red ornaments",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/13464156/pexels-photo-13464156.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-holding-a-smartphone-13464156/",
+      "license": "pexels-license",
+      "attribution": "Mateusz Feliksik via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "sending",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "set at the column's width with an 18px paper corner and a small credit line beneath, its reds and pine left as photographed against the red field"
+    },
+    {
+      "path": "/images/entities/occasion-birthday.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "occasion-birthday",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/occasion-spring-festival.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "occasion-spring-festival",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/occasion-mid-autumn.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "occasion-mid-autumn",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/occasion-christmas.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "occasion-christmas",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/occasion-teacher-day.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "occasion-teacher-day",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/occasion-thanks.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "occasion-thanks",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#a9151f;--surface:#fff6f0;--surface-alt:#fdeeee;--text:#2b1517;--text-on-ground:#fff6f0;--accent:#e8b540;--on-accent:#2b1517;--accent-hover:#f0c458;--accent-pressed:#d2a02e;--secondary:#1d5a3c;--line:#e9d9d2;--field-edge:#a86e72;--placeholder:#7a5558;--radius:8px;--radius-sheet:18px}\nhtml{background:var(--background);color:var(--text-on-ground);line-height:1.75}\nh1,h2,h3{font-weight:500;letter-spacing:0}\n:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}\n.ss-tool{background:var(--surface);color:var(--text);border-radius:var(--radius-sheet)}\n.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius);transition:background-color .15s ease}\n.ss-primary:hover{background:var(--accent-hover)}\n.ss-primary:active{background:var(--accent-pressed)}\n.ss-secondary{background:transparent;color:var(--text);border:2px solid var(--text);border-radius:var(--radius)}\n.ss-secondary:hover{background:var(--surface-alt)}\n@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "paper-cut-card"
+    "executableCapabilityIds": [
+      "paper-cut-card"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&display=swap"],
   "ogImage": "/images/home-phone-recipient.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "产品",
-    "links": [
-      {
-        "label": "做贺卡",
-        "href": "/"
-      },
-      {
-        "label": "贺卡模板",
-        "href": "/templates/"
-      },
-      {
-        "label": "价格",
-        "href": "/pricing/"
-      },
-      {
-        "label": "联系我们",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "条款",
-    "links": [
-      {
-        "label": "隐私政策",
-        "href": "/privacy/"
-      },
-      {
-        "label": "服务条款",
-        "href": "/terms/"
-      },
-      {
-        "label": "退款说明",
-        "href": "/refund/"
-      },
-      {
-        "label": "Cookie 政策",
-        "href": "/cookies/"
-      }
+    {
+      "title": "产品",
+      "links": [
+        {
+          "label": "做贺卡",
+          "href": "/"
+        },
+        {
+          "label": "贺卡模板",
+          "href": "/templates/"
+        },
+        {
+          "label": "价格",
+          "href": "/pricing/"
+        },
+        {
+          "label": "联系我们",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "条款",
+      "links": [
+        {
+          "label": "隐私政策",
+          "href": "/privacy/"
+        },
+        {
+          "label": "服务条款",
+          "href": "/terms/"
+        },
+        {
+          "label": "退款说明",
+          "href": "/refund/"
+        },
+        {
+          "label": "Cookie 政策",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "电子贺卡制作由站长独立运营，与微信、Canva 可画、创客贴、图怪兽和 Fotor 懒设计没有任何关联。免费制作全程在您的设备上完成。",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   }
-],
-  "footerNote": "电子贺卡制作由站长独立运营，与微信、Canva 可画、创客贴、图怪兽和 Fotor 懒设计没有任何关联。免费制作全程在您的设备上完成。"
 }
