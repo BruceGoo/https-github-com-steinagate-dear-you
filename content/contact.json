@@ -1,43 +1,98 @@
 {
   "title": "联系我们 - 电子贺卡制作",
-  "description": "通过表单联系电子贺卡制作：结果不对、缺一个功能、付费和扣款问题，或删除数据的请求，告诉我们该包含什么，我们会逐条回复。",
-  "h1": "联系我们",
-  "heroText": "有问题就用下面的表单写给我们，这是本站唯一的联系方式。我们由站长本人运营，每条消息都会看。",
-  "ctas": [],
+  "description": "通过电子贺卡制作的联系表单告诉我们哪里不对：附上您输入的内容、期望的结果和贺卡的分享链接，我们会逐条查看并回复。",
+  "h1": "联系电子贺卡制作",
+  "heroText": "这里只有一张留言表单，没有邮箱和电话。写下您遇到的情况，本站站长会亲自查看，并通过您留下的邮箱回复。",
+  "ctas": [
+    {
+      "label": "回到贺卡工具",
+      "href": "/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
       "title": "可以写什么",
-      "body": "把和你的事有关的信息写清楚，我们就能直接处理。",
+      "body": "下面四种情况最适合留言。请把需要的细节一次写全，这样不用来回追问。",
       "items": [
         {
-          "title": "结果看起来不对",
-          "body": "请附上你选的主题、写的祝福语、照片数量，以及你本来希望看到的样子。"
+          "title": "结果不对",
+          "body": "贺卡渲染出错、照片错位或文字被截断时，请写明您用的是哪台设备和哪个浏览器、选的节日主题，以及您期望看到的样子。"
+        },
+        {
+          "title": "分享链接打不开",
+          "body": "把那条分享链接原样粘贴进来，并说明您是在微信发送前预览，还是收件人打开时出了问题。"
         },
         {
           "title": "想要的功能",
-          "body": "说出你想在什么场合用它，比如通过微信发送前想先改分享链接的样子。"
+          "body": "告诉我们您想做却做不到的那张贺卡，比如某个节日主题或一种祝福语排版。"
         },
         {
-          "title": "付费与扣款",
-          "body": "附上订阅的邮箱和扣款日期，说明是哪一笔有疑问。退款条件见[退款说明](/refund/)，方案内容见[价格页](/pricing/)。"
+          "title": "付费和账单",
+          "body": "请附上支付时的邮箱和订单号，说明是订阅、取消还是点数包的问题。"
+        }
+      ],
+      "image": {
+        "src": "/images/contact-writing-letter.png",
+        "alt": "一个人在纸上手写文字",
+        "credit": "Anastasia Shuraeva via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-doing-calligraphy-6232452/"
+      }
+    },
+    {
+      "id": "cannot-help",
+      "title": "我们帮不上的",
+      "body": "有几类问题这张表单处理不了，请直接找对应的对方。",
+      "items": [
+        {
+          "title": "微信本身的问题",
+          "body": "本站独立运营，与微信及其公司没有关联。微信登录、红包或支付故障请联系微信客服。"
         },
         {
-          "title": "隐私或删除请求",
-          "body": "写出你的账户邮箱和要删除的内容，我们按[隐私政策](/privacy/)处理。"
+          "title": "其他贺卡平台的账户",
+          "body": "在别的网站做的贺卡或购买的会员，请找那个平台的客服。"
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "我们帮不上的事",
-      "body": "贺卡发出去后对方手机上的显示问题，取决于对方用的聊天软件版本，请让对方更新后再打开分享链接。贺卡内容本身的对错由你自己负责，我们不代写祝福语。"
+      "id": "before-writing",
+      "title": "留言前可以先看看",
+      "body": "很多问题已有现成答案：收费、取消和退款的规则在[价格页](/pricing/)和[退款说明](/refund/)，您的照片如何被处理在[隐私政策](/privacy/)。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "电子贺卡制作",
-    "url": "https://site.example/"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#org",
+        "name": "电子贺卡制作",
+        "url": "https://site.example/",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "url": "https://site.example/contact/",
+          "availableLanguage": "zh-CN"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#site",
+        "url": "https://site.example/",
+        "name": "电子贺卡制作",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/contact/",
+        "name": "联系我们 - 电子贺卡制作",
+        "isPartOf": {
+          "@id": "https://site.example/#site"
+        }
+      }
+    ]
   }
 }

@@ -4,8 +4,8 @@
   "description": "在线电子贺卡制作，不用注册：选封面主题、写祝福语、加照片，生成贺卡链接和二维码，微信直接发给朋友，收件人点开就能看动画贺卡。",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#eef0f1",
-  "theme_color": "#eef0f1",
+  "background_color": "#a9151f",
+  "theme_color": "#a9151f",
   "icons": [
     {
       "src": "/favicon.svg",

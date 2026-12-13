@@ -1,16 +1,16 @@
 {
   "title": "电子贺卡制作 - 在线免费做贺卡，选主题写祝福加照片",
-  "description": "在线电子贺卡制作，不用注册也不用付费：选节日封面主题、写祝福语、加照片，纸雕风格的贺卡直接在你的浏览器里生成。",
-  "h1": "电子贺卡制作，在线免费做",
-  "heroText": "电子贺卡制作在这里在线完成，不用注册，也不用付费。选一套节日封面主题，写上祝福语，放上照片，工具会做出一张纸雕风格的电子贺卡，直接在你的浏览器里显示。想先看有哪些主题，可以浏览[贺卡模板](/templates/)。",
+  "description": "电子贺卡制作在线免费工具：选一套节日封面主题，写上祝福语，放入照片，在你的手机或电脑上直接看到一张纸雕电子贺卡。无需注册，照片不会上传。",
+  "h1": "电子贺卡制作",
+  "heroText": "免费在这里做一张电子贺卡：选一套节日封面主题，写下祝福语，放入最多六张照片，屏幕上就会出现一张可预览的纸雕电子贺卡。全程在你的手机或电脑上完成，不用注册，照片不会上传。还没有想好用哪套封面，可以先看看[节日贺卡模板](/templates/)。",
   "ctas": [
     {
-      "label": "开始做贺卡",
+      "label": "开始制作我的贺卡",
       "href": "/",
       "primary": true
     },
     {
-      "label": "先看封面主题",
+      "label": "先挑一套贺卡模板",
       "href": "/templates/",
       "primary": false
     }
@@ -18,185 +18,164 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "怎么做贺卡",
-      "body": "做一张贺卡只有四步，全程在网页里完成。",
+      "title": "三步做出一张",
+      "body": "做一张电子贺卡不需要会设计，每一步只做一件事，做完就能看到结果。",
       "steps": [
         {
-          "title": "选封面主题",
-          "body": "主题决定贺卡的配色和纸雕图案。每一套都可以在[贺卡模板](/templates/)里先看效果。"
+          "title": "选一套封面主题",
+          "body": "先定场合：生日、春节、中秋、圣诞或一句单纯的感谢。每套主题自带配色和纸雕层次，后面的祝福和照片都放在这套封面上。拿不准的话，[贺卡模板](/templates/)里按节日列出了全部封面。"
         },
         {
-          "title": "写祝福语",
-          "body": "写上收件人的称呼和一两句想说的话，最后落款。文字排在贺卡的卡片层上，短句比长段落更好看。",
-          "image": {
-            "src": "/images/home-writing-greeting.png",
-            "alt": "手边一支笔和一张写了一半的贺卡",
-            "credit": "olia danilevich via Pexels",
-            "sourceUrl": "https://www.pexels.com/photo/greeting-card-in-close-up-shot-6149064/"
-          }
+          "title": "写下祝福语",
+          "body": "把想说的话直接打进去。短一句也可以，写成三四行也可以，文字会排在封面上你看到的位置，改完立刻看到新的样子。"
         },
         {
-          "title": "加照片",
-          "body": "从相册里挑照片放进去，最多六张，手机原图可以直接放，不用先压缩，不放照片也能做。",
-          "image": {
-            "src": "/images/home-printed-photos.png",
-            "alt": "手里拿着几张冲印出来的照片",
-            "credit": "PNW Production via Pexels",
-            "sourceUrl": "https://www.pexels.com/photo/photos-in-hand-9219062/"
-          }
-        },
-        {
-          "title": "预览贺卡",
-          "body": "工具把主题、文字和照片合成一张纸雕风格的电子贺卡，马上可以看。哪里不满意，回到那一步改，再看一次。"
+          "title": "放入照片",
+          "body": "从手机或电脑里挑几张照片加进来。照片只在这台设备上被读取和排进贺卡，填好后屏幕上就是完整的纸雕电子贺卡预览。"
         }
       ]
     },
     {
       "id": "occasions",
-      "title": "什么日子都能做",
-      "body": "同一套工具，换一套主题就是另一个日子。",
-      "items": [
-        {
-          "title": "生日贺卡",
-          "body": "选生日主题，写上寿星的名字，配上合照。例如：“小满，生日快乐，新的一岁想去的地方都去成。”"
-        },
-        {
-          "title": "新年贺卡",
-          "body": "选新年主题，写一句对来年的祝愿，发给同事和朋友都合适。例如：“祝你新年顺利，身体健康，心想事成。”"
-        },
-        {
-          "title": "节日贺卡",
-          "body": "春节等传统节日各有封面主题。写一句应景的祝福，再落款全家，比群发的文字消息更像一份心意。"
-        }
-      ]
-    },
-    {
-      "id": "compare",
-      "title": "和其他在线设计工具比",
-      "body": "2026 年 12 月 11 日读到的几家在线设计工具，开始做之前的要求如下。它们的素材库大得多；这里的区别是打开页面就能开始，做完之前不用登录。",
+      "title": "什么节日都能用",
+      "body": "同一套做法，换封面就换节日。下表是几个常送的场合和一句可以直接用的祝福语开头。",
       "table": {
-        "caption": "开始做之前要什么（2026 年 12 月 11 日读取）",
+        "caption": "常见场合、封面感觉与祝福语示例",
         "columns": [
-          "工具",
-          "开始前要什么",
-          "付费方案",
-          "来源"
+          "场合",
+          "封面感觉",
+          "祝福语开头示例"
         ],
         "rows": [
           {
             "cells": [
-              "Canva 可画",
-              "编辑前要先登录账号",
-              "-",
-              "https://www.canva.cn/settings/billing/"
+              "生日",
+              "暖色、蜡烛与蛋糕的纸雕层",
+              "新的一岁，愿你想要的都慢慢实现。"
             ],
             "status": "working",
-            "recordKey": "canva-login",
-            "evidenceRefs": [
-              "ev_021"
-            ],
-            "observedAt": "2026-12-07",
-            "sourceUrl": "https://www.canva.cn/settings/billing/"
+            "recordKey": "occasion-birthday",
+            "observedAt": "2026-12-07"
           },
           {
             "cells": [
-              "Canva 可画",
-              "-",
-              "Canva Pro 每人每月 30 元",
-              "https://www.canva.cn/en/pricing/"
+              "春节",
+              "红金配色、灯笼与窗花",
+              "新的一年，愿你平安顺遂，阖家团圆。"
             ],
             "status": "working",
-            "recordKey": "canva-pro-price",
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://www.canva.cn/en/pricing/"
+            "recordKey": "occasion-spring-festival",
+            "observedAt": "2026-12-07"
           },
           {
             "cells": [
-              "Fotor 懒设计",
-              "-",
-              "年费 VIP 719 元",
-              "https://www.fotor.com.cn/lansheji"
+              "中秋",
+              "深蓝夜色、圆月与桂树",
+              "月亮圆了，愿想见的人都能见面。"
             ],
             "status": "working",
-            "recordKey": "fotor-annual-vip",
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://www.fotor.com.cn/lansheji"
+            "recordKey": "occasion-mid-autumn",
+            "observedAt": "2026-12-07"
           },
           {
             "cells": [
-              "创客贴",
-              "登录后才显示方案",
-              "未能读到",
-              "https://www.chuangkit.com/designtools/designindex"
+              "圣诞",
+              "松绿与雪白、圣诞树与礼物",
+              "愿你冬天有暖光，身边有喜欢的人。"
             ],
             "status": "working",
-            "recordKey": "chuangkit-plans",
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://www.chuangkit.com/designtools/designindex"
+            "recordKey": "occasion-christmas",
+            "observedAt": "2026-12-07"
           },
           {
             "cells": [
-              "图怪兽",
-              "微信登录后才显示价格",
-              "未能读到",
-              "https://818ps.com"
+              "教师节",
+              "简洁书本与粉笔色",
+              "谢谢您当年的耐心，一直记在心里。"
             ],
             "status": "working",
-            "recordKey": "tuguaishou-prices",
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://818ps.com/"
+            "recordKey": "occasion-teacher-day",
+            "observedAt": "2026-12-07"
+          },
+          {
+            "cells": [
+              "感谢",
+              "浅色纸张、一枝花",
+              "这份心意，想认真地对你说声谢谢。"
+            ],
+            "status": "working",
+            "recordKey": "occasion-thanks",
+            "observedAt": "2026-12-07"
           }
         ],
-        "lastCheckedAt": "2026-12-11"
+        "lastCheckedAt": "2026-12-07"
       }
     },
     {
-      "id": "cloud",
-      "title": "付费版：云端生成",
-      "body": "贺卡生成器的固定主题都是静态纸雕，在浏览器本地画出来。专业版会按你写的祝福语和照片，用云端模型生成新的纸雕封面。方案详情见[价格页](/pricing/)。"
+      "id": "no-signin",
+      "title": "不用注册就能做",
+      "body": "不少在线做图工具把节日模板放进付费会员，例如 Canva 可画按会员方案收费（[Canva 可画价格页](https://www.canva.cn/en/pricing/)，2026-12-11 阅读）。这里的封面主题全部可以免费使用，从第一张起就不要求账号，也不设每日次数。",
+      "items": [
+        {
+          "title": "照片留在你的设备上",
+          "body": "祝福语和照片只在你手里这台设备上处理，网站的服务器收不到任何内容。"
+        },
+        {
+          "title": "没有次数限制",
+          "body": "免费制作在你自己的设备上完成，想试几套封面、改几遍祝福语都可以。"
+        },
+        {
+          "title": "手机和电脑都能用",
+          "body": "在微信里打开或者在电脑浏览器里打开，都是同一套做法，建议用较新的浏览器。"
+        }
+      ]
     },
     {
-      "id": "closing",
-      "title": "现在就做一张",
-      "body": "回到上面的电子贺卡制作工具，选好主题就能开始。"
+      "id": "paid",
+      "title": "需要更多时",
+      "body": "经常做贺卡的人可以选付费的专业版：由更强的云端模型替你生成。专业版每月 $8，含每月 610 次云端生成，价格、按年方案和点数包都在[价格页](/pricing/)。"
+    },
+    {
+      "id": "sending",
+      "title": "做完怎么送出去",
+      "body": "预览出来后，在手机或电脑上打开给对方看，或截一张图发到微信。想要直接导出图片或生成分享链接，欢迎到[联系我们](/contact/)说说你最想要哪一种。"
+    },
+    {
+      "id": "start-now",
+      "title": "现在做一张吧",
+      "body": "封面、祝福语和照片都准备好了，就回到上面开始做。"
     }
   ],
   "faq": [
     {
-      "question": "一定要放照片吗？",
-      "answer": "不一定要。只选主题、写祝福语也能做出一张贺卡。"
+      "question": "照片一定要放满吗？",
+      "answer": "少于六张也可以，一两张同样好看。不放照片、只写祝福语也能做出一张完整的贺卡。"
     },
     {
-      "question": "祝福语写多长合适？",
-      "answer": "一两句最合适。先写称呼，再写一句祝福，最后落款写自己的名字。超过三行时，删到只留最想说的那句，贺卡会更清爽。"
+      "question": "祝福语不知道怎么写怎么办？",
+      "answer": "先照着场合写一句实话：对方为你做过什么、你希望他接下来怎样。上面表格里的每句开头都可以接着往下写，两三行就够。"
     },
     {
-      "question": "做完怎么发到微信？",
-      "answer": "贺卡会在浏览器里显示出来。用手机或电脑自带的录屏或截图把它保存下来，就能在微信里直接发给朋友。"
+      "question": "付费的云端生成和免费制作有什么不同？",
+      "answer": "云端生成由更强的模型完成，每次生成需要把你输入的内容发到本站服务器，所以它只包含在付费方案里。"
     },
     {
-      "question": "做好的贺卡会被保存吗？",
-      "answer": "不会。贺卡只留在你当前打开的页面里，关掉或刷新页面前请先录屏或截图保存。如果结果和你预期的不一样，把主题、祝福语和想看到的样子通过[联系我们](/contact/)告诉我们。"
+      "question": "做好的贺卡会保存在网站上吗？",
+      "answer": "不会。这一版不保存你的贺卡，也不保存照片。页面关掉后内容就没了，想留下的画面请在关闭前截屏。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
-        "@id": "https://site.example/",
-        "name": "电子贺卡制作 - 在线免费做贺卡，选主题写祝福加照片",
-        "description": "在线电子贺卡制作，不用注册也不用付费：选节日封面主题、写祝福语、加照片，纸雕风格的贺卡直接在你的浏览器里生成。",
-        "inLanguage": "zh-CN"
-      },
-      {
         "@type": "SoftwareApplication",
         "@id": "https://site.example/#tool",
         "name": "电子贺卡制作",
         "url": "https://site.example/",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "网页浏览器",
-        "description": "在线免费制作纸雕风格的电子贺卡：选节日封面主题、写祝福语、加照片，在浏览器里生成。",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web browser",
+        "inLanguage": "zh-CN",
+        "description": "在线免费制作纸雕电子贺卡：选节日封面主题，写祝福语，放入最多六张照片，无需注册。",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -204,8 +183,8 @@
         },
         "publisher": {
           "@type": "Organization",
-          "name": "电子贺卡制作",
-          "url": "https://site.example/"
+          "@id": "https://site.example/#org",
+          "name": "电子贺卡制作"
         }
       },
       {
@@ -214,38 +193,39 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "一定要放照片吗？",
+            "name": "照片一定要放满吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "不一定要。只选主题、写祝福语也能做出一张贺卡。"
+              "text": "少于六张也可以，一两张同样好看。不放照片、只写祝福语也能做出一张完整的贺卡。"
             }
           },
           {
             "@type": "Question",
-            "name": "祝福语写多长合适？",
+            "name": "付费的云端生成和免费制作有什么不同？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "一两句最合适。先写称呼，再写一句祝福，最后落款写自己的名字。超过三行时，删到只留最想说的那句，贺卡会更清爽。"
+              "text": "云端生成由更强的模型完成，每次生成需要把你输入的内容发到本站服务器，所以它只包含在付费方案里。"
             }
           },
           {
             "@type": "Question",
-            "name": "做完怎么发到微信？",
+            "name": "做好的贺卡会保存在网站上吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "贺卡会在浏览器里显示出来。用手机或电脑自带的录屏或截图把它保存下来，就能在微信里直接发给朋友。"
+              "text": "不会。这一版不保存你的贺卡，也不保存照片。页面关掉后内容就没了，想留下的画面请在关闭前截屏。"
             }
           },
           {
             "@type": "Question",
-            "name": "做好的贺卡会被保存吗？",
+            "name": "祝福语不知道怎么写怎么办？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "不会。贺卡只留在你当前打开的页面里，关掉或刷新页面前请先录屏或截图保存。如果结果和你预期的不一样，把主题、祝福语和想看到的样子通过联系我们告诉我们。"
+              "text": "先照着场合写一句实话：对方为你做过什么、你希望他接下来怎样。上面表格里的每句开头都可以接着往下写，两三行就够。"
             }
           }
         ]
       }
-    ]
+    ],
+    "assetCredits": []
   }
 }
