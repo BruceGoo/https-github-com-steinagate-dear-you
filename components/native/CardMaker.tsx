@@ -24,6 +24,22 @@ const PHRASES = [
   "新岁启封，万事胜意。",
 ];
 
+// a card needs words: with none written, the theme's own line is used
+const PHRASE_BY_KEY: [RegExp, number][] = [
+  [/生日|birth/i, 1],
+  [/中秋|autumn|moon/i, 2],
+  [/元宵|lantern/i, 3],
+  [/圣诞|christmas|xmas/i, 4],
+  [/教师|teacher/i, 6],
+  [/财|wealth|caishen/i, 7],
+  [/开业|opening/i, 8],
+  [/新年|new.?year|元旦|拜年/i, 0],
+];
+const defaultGreeting = (id: ThemeId): string => {
+  const hit = PHRASE_BY_KEY.find(([re]) => re.test(`${id} ${themeNames[id]}`));
+  return PHRASES[hit ? hit[1] : 0];
+};
+
 const themeByNames: Record<string, ThemeId> = Object.fromEntries((Object.entries(themeNames) as [ThemeId, string][]).map(([id, name]) => [name, id])) as Record<string, ThemeId>;
 
 type Photo = { source: CanvasImageSource & { width: number; height: number }; url: string; name: string };
@@ -161,11 +177,8 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
 
   const generate = async () => {
     if (phase === "working") return;
-    if (!greeting.trim()) {
-      setError({ where: "greet", text: strings.errorNoGreeting });
-      greetRef.current?.focus();
-      return;
-    }
+    const text = greeting.trim() || defaultGreeting(theme);
+    if (!greeting.trim()) setGreeting(text);
     setError(null);
     setNote("");
     const retry = everMade.current;
@@ -173,7 +186,7 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
     startedAt.current = performance.now();
     markStart(retry);
     setWorkingLine(strings.making);
-    const info = await render(photos, greeting, theme, setWorkingLine);
+    const info = await render(photos, text, theme, setWorkingLine);
     if (!info) {
       setPhase("error");
       track("task_error", { reason: "render_failed", template: theme });
@@ -338,8 +351,8 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
         </div>
 
         <div className="ec-actions">
-          <button type="button" className="ss-primary ec-primary" data-tool-action="primary" data-primary onClick={generate} aria-disabled={phase === "working" || !greeting.trim() ? true : undefined} aria-busy={phase === "working"}>
-            {phase === "working" ? strings.making : phase === "success" ? strings.regenerate : greeting.trim() ? strings.generate : strings.generateNeedsGreeting}
+          <button type="button" className="ss-primary ec-primary" data-tool-action="primary" data-primary onClick={generate} aria-disabled={phase === "working" ? true : undefined} aria-busy={phase === "working"}>
+            {phase === "working" ? strings.making : phase === "success" ? strings.regenerate : strings.generate}
           </button>
         </div>
       </div>

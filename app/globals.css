@@ -333,3 +333,7 @@ ol.ss-points>li::before{content:counter(ss-point) "."}
 .page-intro>*{width:100%;max-inline-size:100%}
 }
 @media (max-width:640px){.page-intro{padding-inline:var(--ss-gutter)}}
+
+/* pass 11: the page intro starts on the same content edge as every other section (it sat a column to the right). */
+.page-intro>*{grid-column:content}
+@media (min-width:641px){.page-intro{row-gap:var(--space-s)}}

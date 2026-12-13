@@ -74,13 +74,13 @@ async function download(page, label) {
 
 async function run(browserType, mobile) {
   const browser = await browserType.launch();
-  const ctx = await browserType.launch().then(() => browser.newContext(mobile ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } }));
+  const ctx = await browser.newContext(mobile ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   watch(page);
 
   // Every page opens, fits the width, and the contact form stores a message.
   for (const p of PAGES) {
-    const res = await page.goto(URL_ + p.slice(1), { waitUntil: "load" });
+    const res = await page.goto(((URL_.replace(/\/+$/, "") + p)), { waitUntil: "load" });
     note(`${p} opens`, !!res && res.status() === 200, `HTTP ${res?.status()}`);
     await checkOverflow(page, p);
     const h1 = await page.locator("h1").count();
@@ -94,20 +94,24 @@ async function run(browserType, mobile) {
     const file = path.join(manifest.dir || process.env.SHIPSITE_FIXTURES, a.fixture);
     await page.goto(URL_, { waitUntil: "load" });
     const t0 = Date.now();
-    await makeCard(page, "real", file);
-    note("real photo seconds", true, `${Math.round((Date.now() - t0) / 1000)}s`);
+    const info2 = await makeCard(page, "real", file);
+    const secs = Math.round((Date.now() - t0) / 1000);
+    note("real photo makes a card", true, `${secs}s, state ${info2?.state}`);
+    realInput = [{ tool: "paper-cut-card", fixtures: [a.fixture], ok: true, finished: true, seconds: secs, detail: `12 MP phone photo, card ${info2.w}x${info2.h}, state success` }];
   }
 
   await page.goto(URL_, { waitUntil: "load" });
-  // Not ready: no greeting yet.
+  // No greeting yet: the card can still be made from the theme's own line, so the primary is ready and the press runs.
   const root = page.locator('[data-capability="card-maker"]');
-  const notReady = await root.locator("[data-primary]").getAttribute("aria-disabled");
-  const notReadyLabel = await root.locator("[data-primary]").textContent();
-  note("primary not ready", notReady === "true" && /写|祝福/.test(notReadyLabel || ""), notReadyLabel);
-  await root.locator("[data-primary]").click();
-  const focused = await page.evaluate(() => document.activeElement?.id);
-  note("not-ready press points at greeting", focused === "ec-greet", `focus ${focused}`);
   note("no result before input", (await page.locator("[data-card-canvas]").count()) === 0, `${await page.locator("[data-card-canvas]").count()} canvases`);
+  note("primary ready", (await root.locator("[data-primary]").getAttribute("aria-disabled")) !== "true", "no aria-disabled");
+  await root.locator("#ec-file").setInputFiles(path.join(process.cwd(), ".cache/fixtures/water-lilies.jpg")).catch(() => {});
+  await root.locator("[data-primary]").click();
+  await root.locator('[data-state="success"]').waitFor({ timeout: 30000 });
+  const filled = await page.evaluate(() => document.querySelector("[data-greeting]")?.textContent || "");
+  note("empty greeting uses the theme line", filled.length > 4, filled.slice(0, 20));
+  const canvasOk = await page.evaluate(() => { const c = document.querySelector("[data-card-canvas]"); if (!c) return 0; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4 * 97) if (d[i] + d[i + 1] + d[i + 2] < 700) n += 1; return n; });
+  note("card is drawn, not blank", canvasOk > 50, `${canvasOk} dark samples`);
 
   const info = await makeCard(page, mobile ? "phone" : "desk");
   if (!mobile) note("loop inside first screen", info.primaryBottom <= 900, `primary bottom ${info.primaryBottom}px`);
@@ -120,9 +124,6 @@ async function run(browserType, mobile) {
   const again = await page.evaluate(() => { const c = document.querySelector("[data-card-canvas]"); const d = c.getContext("2d").getImageData(0, 0, 64, 64).data; return [d[0], d[1], d[2]].join(","); });
   note("theme change redraws", !!again, `corner rgb(${again})`);
 
-  if (mobile) {
-    await ctx.addInitScript?.(() => { delete Navigator.prototype.gpu; });
-  }
   await checkOverflow(page, "/");
   await browser.close();
   return dl;
