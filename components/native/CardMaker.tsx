@@ -186,7 +186,10 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
     startedAt.current = performance.now();
     markStart(retry);
     setWorkingLine(strings.making);
-    const info = await render(photos, text, theme, setWorkingLine);
+    // Photos chosen a moment ago may still be decoding (a 12 MP phone photo takes a second or two):
+    // the press waits for them instead of drawing a card without them.
+    await photosPending.current;
+    const info = await render(photosRef.current, text, theme, setWorkingLine);
     if (!info) {
       setPhase("error");
       track("task_error", { reason: "render_failed", template: theme });
@@ -198,14 +201,19 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
     setNote(info.cut ? strings.longGreeting : "");
     setPhase("success");
     everMade.current = true;
-    photoCount.current = photos.length;
+    photoCount.current = photosRef.current.length;
     markDone();
     makeDownloadUrl();
     requestAnimationFrame(() => resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
   };
 
+  const photosPending = useRef<Promise<void>>(Promise.resolve());
   const addFiles = async (files: FileList | File[] | null, viaInput: boolean) => {
     if (!files) return;
+    photosPending.current = addFilesInner(files, viaInput).catch(() => {});
+    await photosPending.current;
+  };
+  const addFilesInner = async (files: FileList | File[], viaInput: boolean) => {
     const list = Array.from(files);
     if (list.some((f) => !f.type.startsWith("image/"))) {
       setError({ where: "photo", text: strings.errorPhotoOnly });
@@ -232,6 +240,7 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
     else if (list.length > room) setError({ where: "photo", text: strings.errorTooManyPhotos });
     setPhotos((prev) => [...prev, ...loaded]);
     if (viaInput && fileRef.current) fileRef.current.value = "";
+    if (broken) throw new Error("photo-broken");
   };
 
   const onPick = (e: ChangeEvent<HTMLInputElement>) => void addFiles(e.target.files, true);
@@ -268,7 +277,7 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
       <div className="ec-inputs">
         <div className="ec-field">
           <label htmlFor="ec-theme">{strings.themeLabel}</label>
-          <select id="ec-theme" data-tool-input="ec-theme" className="ec-select" value={themeNames[theme]} onChange={(e) => setTheme(themeByNames[e.target.value])}>
+          <select id="ec-theme" data-tool-input="theme" className="ec-select" value={themeNames[theme]} onChange={(e) => setTheme(themeByNames[e.target.value])}>
             {(Object.keys(THEMES) as ThemeId[]).map((id) => (
               <option key={id} value={themeNames[id]}>{themeNames[id]}</option>
             ))}
@@ -282,7 +291,7 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
           </div>
           <textarea
             id="ec-greet"
-            data-tool-input="ec-greet"
+            data-tool-input="greeting"
             ref={greetRef}
             className="ec-textarea"
             rows={3}
@@ -330,7 +339,7 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
             </svg>
             <span>{photos.length ? strings.photosHint : strings.dropHint}</span>
             <button type="button" className="ec-secondary" onClick={() => fileRef.current?.click()}>{strings.choosePhotos}</button>
-            <input ref={fileRef} id="ec-file" data-tool-input="ec-file" type="file" accept="image/*" multiple className="ec-file" onChange={onPick} aria-labelledby="ec-file-label" />
+            <input ref={fileRef} id="ec-file" data-tool-input="photos" type="file" accept="image/*" multiple className="ec-file" onChange={onPick} aria-labelledby="ec-file-label" />
           </div>
           <p className="ec-hint">{strings.photosHint}</p>
           {error?.where === "photo" ? (
@@ -351,13 +360,13 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
         </div>
 
         <div className="ec-actions">
-          <button type="button" className="ss-primary ec-primary" data-tool-action="primary" data-primary onClick={generate} aria-disabled={phase === "working" ? true : undefined} aria-busy={phase === "working"}>
+          <button type="button" className="ss-primary ec-primary primary" data-tool-action="primary" data-primary onClick={generate} aria-disabled={phase === "working" ? true : undefined} aria-busy={phase === "working"}>
             {phase === "working" ? strings.making : phase === "success" ? strings.regenerate : strings.generate}
           </button>
         </div>
       </div>
 
-      <div className="ec-result" ref={resultRef} aria-live="polite">
+      <div className="ec-result" data-tool-output="card" ref={resultRef} aria-live="polite">
         {phase === "working" ? (
           <div className="ec-working" role="status">
             <div className="ec-progress" role="progressbar" aria-label={strings.making} aria-valuemin={0} aria-valuemax={100} aria-valuenow={50} />
@@ -381,7 +390,7 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
                   {strings.download}
                 </a>
               ) : (
-                <span className="ss-primary ec-primary" aria-disabled="true" aria-busy="true">{strings.download}</span>
+                <span className="ss-primary ec-primary primary" aria-disabled="true" aria-busy="true">{strings.download}</span>
               )}
               <p className="ec-hint">{strings.downloadHint}</p>
             </figcaption>

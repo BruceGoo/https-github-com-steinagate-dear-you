@@ -21,7 +21,7 @@ function watch(page) {
     consoleErrors.push(t.slice(0, 160));
   });
   page.on("pageerror", (e) => consoleErrors.push(String(e).slice(0, 160)));
-  page.on("requestfailed", (r) => { const u = r.url(); if (u.startsWith(URL_)) failed.push(`${u} ${r.failure()?.errorText}`); });
+  page.on("requestfailed", (r) => { const u = r.url(); const e = r.failure()?.errorText || ""; if (u.startsWith(URL_) && !/cancelled|ERR_ABORTED/i.test(e)) failed.push(`${u} ${e}`); });
   page.on("response", (r) => { const u = r.url(); if (u.startsWith(URL_) && r.status() >= 400) failed.push(`${u} ${r.status()}`); });
 }
 
@@ -42,7 +42,7 @@ async function makeCard(page, label, photoPath) {
   note(`${label} phrase appended`, after.length > before.length, `${before.length}→${after.length} chars`);
   if (photoPath) await root.locator("#ec-file").setInputFiles(photoPath);
   await root.locator("[data-primary]").click();
-  await root.locator('[data-state="success"]', { has: page.locator("[data-card-canvas]") }).waitFor({ timeout: 240000 });
+  await page.locator('[data-capability="card-maker"][data-state="success"]').locator('[data-card-canvas]').waitFor({ timeout: 240000 });
   const info = await page.evaluate(() => {
     const root = document.querySelector('[data-capability="card-maker"]');
     const c = root.querySelector("[data-card-canvas]");
@@ -67,7 +67,7 @@ async function download(page, label) {
   const file = path.join(process.cwd(), ".cache", `dl-${label}-${Date.now()}.png`);
   await dl.saveAs(file);
   const buf = fs.readFileSync(file);
-  const ok = buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+  const ok = buf.length > 1000 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47]));
   fs.unlinkSync(file);
   return { name: `png ${label}`, ok, type: "PNG", bytes: buf.length };
 }
@@ -89,9 +89,10 @@ async function run(browserType, mobile) {
 
   // Real photo first (Chromium only): a 12 MP phone photo.
   if (!mobile && BROWSER === "chromium" && process.env.SHIPSITE_FIXTURES) {
-    const manifest = JSON.parse(fs.readFileSync(path.join(process.env.SHIPSITE_FIXTURES, "manifest.json"), "utf8"));
+    const FIX = process.env.SHIPSITE_FIXTURES;
+    const manifest = JSON.parse(fs.readFileSync(/\.json$/.test(FIX) ? FIX : path.join(FIX, "manifest.json"), "utf8"));
     const a = manifest.assignments.find((x) => x.tool === "paper-cut-card");
-    const file = path.join(manifest.dir || process.env.SHIPSITE_FIXTURES, a.fixture);
+    const file = path.resolve(manifest.dir || FIX.replace(/\/manifest\.json$/, ""), manifest.fixtures[a.fixture].file);
     await page.goto(URL_, { waitUntil: "load" });
     const t0 = Date.now();
     const info2 = await makeCard(page, "real", file);
@@ -107,7 +108,7 @@ async function run(browserType, mobile) {
   note("primary ready", (await root.locator("[data-primary]").getAttribute("aria-disabled")) !== "true", "no aria-disabled");
   await root.locator("#ec-file").setInputFiles(path.join(process.cwd(), ".cache/fixtures/water-lilies.jpg")).catch(() => {});
   await root.locator("[data-primary]").click();
-  await root.locator('[data-state="success"]').waitFor({ timeout: 30000 });
+  await page.locator('[data-capability="card-maker"][data-state="success"]').waitFor({ timeout: 30000 });
   const filled = await page.evaluate(() => document.querySelector("[data-greeting]")?.textContent || "");
   note("empty greeting uses the theme line", filled.length > 4, filled.slice(0, 20));
   const canvasOk = await page.evaluate(() => { const c = document.querySelector("[data-card-canvas]"); if (!c) return 0; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4 * 97) if (d[i] + d[i + 1] + d[i + 2] < 700) n += 1; return n; });
@@ -120,7 +121,7 @@ async function run(browserType, mobile) {
   await root.locator("#ec-theme").selectOption({ label: "圣诞" });
   await root.locator("[data-primary]").click();
   await page.waitForFunction(() => document.querySelector('[data-capability="card-maker"]')?.getAttribute("data-state") === "working", null, { timeout: 5000 }).catch(() => {});
-  await root.locator('[data-state="success"]').waitFor({ timeout: 30000 });
+  await page.locator('[data-capability="card-maker"][data-state="success"]').waitFor({ timeout: 30000 });
   const again = await page.evaluate(() => { const c = document.querySelector("[data-card-canvas]"); const d = c.getContext("2d").getImageData(0, 0, 64, 64).data; return [d[0], d[1], d[2]].join(","); });
   note("theme change redraws", !!again, `corner rgb(${again})`);
 

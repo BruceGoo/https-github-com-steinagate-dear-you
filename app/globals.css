@@ -337,3 +337,12 @@ ol.ss-points>li::before{content:counter(ss-point) "."}
 /* pass 11: the page intro starts on the same content edge as every other section (it sat a column to the right). */
 .page-intro>*{grid-column:1 / -1;max-inline-size:none;box-sizing:border-box;padding-inline:var(--ss-gutter);min-inline-size:0}
 @media (min-width:641px){.page-intro{row-gap:var(--space-s)}}
+
+/* pass 12: once photos are chosen, the upload field folds to one row so the start button stays on the first screen */
+.ec-field:has(.ec-photos) .ec-drop{padding:var(--space-2xs) var(--space-3);min-block-size:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.ec-field:has(.ec-photos) .ec-drop>svg,.ec-field:has(.ec-photos) .ec-drop>span,.ec-field:has(.ec-photos)>.ec-hint{display:none}
+.ec-photos:has(.ec-photo){margin:0}
+.ec-field:has(.ec-photos){display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:var(--space-3)}
+.ec-field:has(.ec-photos)>.ec-photos{grid-row:1 / span 3;grid-column:2;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));max-block-size:124px;overflow:auto}
+.ec-field:has(.ec-photos)>.ec-error{grid-column:1 / -1}
+@media (max-width:640px){.ec-field:has(.ec-photos){grid-template-columns:1fr}.ec-field:has(.ec-photos)>.ec-photos{grid-row:auto;grid-column:1}}
