@@ -10,7 +10,8 @@ import { uiStringsFor } from "../../lib/ui-strings";
 export default function HomePage({ content }: NativeRouteProps) {
   const s = uiStringsFor(siteConfig.language);
   const sections = content.sections ?? [];
-  const closing = sections.find((x) => x.id === "closing");
+  // The closing section is the one named "closing", else the page's last section, so the page ends on it, after the FAQ.
+  const closing = sections.find((x) => x.id === "closing") ?? sections[sections.length - 1];
   return (
     <PageShell currentPath="/">
       <HeroTool id="card-maker" title={content.h1} intro={rich(content.heroText)}>
@@ -19,7 +20,7 @@ export default function HomePage({ content }: NativeRouteProps) {
         </div>
       </HeroTool>
 
-      {sections.filter((x) => x.id !== "closing").map((section) => (
+      {sections.filter((x) => x.id !== "closing" && x.id !== closing?.id).map((section) => (
         <ContentSection key={section.id} section={section} />
       ))}
 

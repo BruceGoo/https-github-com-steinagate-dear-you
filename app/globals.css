@@ -108,7 +108,7 @@ figure img,figure canvas{border-radius:var(--radius-sheet)}
 .ss-primary:hover{background:var(--accent-hover);color:var(--text);cursor:pointer}
 .ss-primary:active{background:var(--accent-pressed);transform:translateY(1px)}
 .ss-primary:where(:disabled,[aria-disabled="true"]){opacity:.5;cursor:not-allowed}
-.ss-secondary,.ec-secondary{background:var(--paper);color:var(--text);border:2px solid var(--text);border-radius:var(--radius);font-weight:600;padding-inline:var(--space-m)}
+.ss-secondary,.ec-secondary{cursor:pointer;background:var(--paper);color:var(--text);border:2px solid var(--text);border-radius:var(--radius);font-weight:600;padding-inline:var(--space-m)}
 .ss-secondary:hover,.ec-secondary:hover{background:var(--paper-deep);border-color:var(--red);color:var(--red)}
 .ss-secondary:active,.ec-secondary:active{background:var(--line)}
 .ss-secondary:disabled,.ec-secondary:disabled{opacity:.45;cursor:not-allowed;border-color:var(--text)}
