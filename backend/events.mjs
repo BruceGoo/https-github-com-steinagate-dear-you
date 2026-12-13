@@ -34,9 +34,20 @@ export async function events(request, env, json) {
   const occurredAt = typeof body?.occurred_at === "string" && !Number.isNaN(Date.parse(body.occurred_at)) ? new Date(body.occurred_at).toISOString() : new Date().toISOString();
   const path = typeof body?.path === "string" ? body.path.slice(0, 2048) : "";
   const sid = typeof body?.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : null;
+  const insert = () =>
+    env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)").bind(id, name, path, propsJson, occurredAt, sid).run();
   try {
     if (env.DB) {
-      await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)").bind(id, name, path, propsJson, occurredAt, sid).run();
+      try {
+        await insert();
+      } catch (err) {
+        // A database created after the migration ran, or an older table of another shape: make the table
+        // the contract's shape (keeping the rows already there) and write the event once more.
+        if (!/no such table|has no column/i.test(String(err?.message ?? err))) throw err;
+        READY.delete(env);
+        await ensureTable(env);
+        await insert();
+      }
       if (Math.random() < 0.02) {
         // The record keeps 90 days; now and then one request sweeps what is older.
         const cutoff = new Date(Date.now() - RETENTION_DAYS * 86_400_000).toISOString();
@@ -60,6 +71,36 @@ export async function events(request, env, json) {
 // isolate, in batches, so no stored row is lost. A failure leaves them for the next request; a pass that
 // hit its limit continues after the key it stopped at, and the next request goes on from there.
 // State survives only in this isolate, so the pass starts again in the next one; INSERT OR IGNORE keeps that harmless.
+// The table in the contract's shape, as migrations/0005_events.sql makes it. Once per isolate and binding;
+// a table that already exists keeps its rows and only gains a column it lacks.
+const READY = new WeakSet();
+const COLUMNS = ["id", "name", "path", "props", "occurred_at", "sid"];
+export async function ensureTable(env) {
+  if (READY.has(env)) return;
+  const db = env.DB;
+  const columns = new Set(
+    ((await db.prepare("PRAGMA table_info(shipsite_events)").all().catch(() => ({ results: [] }))).results ?? []).map(
+      (c) => String(c.name),
+    ),
+  );
+  if (columns.size === 0) {
+    await db
+      .prepare(
+        "CREATE TABLE shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT, sid TEXT)",
+      )
+      .run();
+  } else {
+    for (const column of COLUMNS) {
+      if (!columns.has(column)) {
+        const type = column === "name" ? "TEXT NOT NULL DEFAULT ''" : "TEXT";
+        await db.prepare(`ALTER TABLE shipsite_events ADD COLUMN ${column} ${type}`).run();
+      }
+    }
+  }
+  await db.prepare("CREATE INDEX IF NOT EXISTS shipsite_events_occurred ON shipsite_events (occurred_at)").run();
+  READY.add(env);
+}
+
 let backfillAt = null; // the R2 key after which a pass that hit its row limit continues (null: from the start)
 const BACKFILLED = new WeakSet();
 async function backfill(env) {
