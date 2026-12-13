@@ -271,3 +271,32 @@ figure img,figure canvas{border-radius:var(--radius-sheet)}
   .ec-drop>span{flex:1 1 0;min-inline-size:0;white-space:normal;text-align:start}
   .ec-drop .ec-secondary{flex:0 0 auto;inline-size:auto}
 }
+
+/* pass 6: headings back on their ground; template covers */
+.page-intro h1{color:var(--red)}
+.ss-hero h1{color:var(--paper)}
+.ss-hero .ss-tool,.ss-hero .ec-tool{--text:var(--ink);color:var(--ink)}
+.ss-hero .ec-label,.ss-hero .ec-field>label,.ss-hero .ec-hint,.ss-hero .ec-count{color:var(--ink)}
+.tpl-grid{grid-template-columns:repeat(auto-fill,minmax(min(13rem,100%),1fr))}
+.tpl-card{display:grid;gap:var(--space-2xs);padding:var(--space-s);background:var(--paper-deep);border-radius:var(--radius-sheet);color:var(--ink)}
+.tpl-card h3{margin:0;font-size:var(--step-1);color:var(--red)}
+.tpl-card a{display:inline-block;padding-block:var(--space-3xs);color:var(--red);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.tpl-card a:hover{color:#7a0b13}
+.tpl-card a:focus-visible{outline:3px solid var(--pine);outline-offset:2px;border-radius:4px}
+.tpl-cover{display:block;inline-size:100%;aspect-ratio:3/4;border-radius:var(--radius-sheet);background:var(--red)}
+.tpl-lead{max-inline-size:var(--ss-measure)}
+
+/* pass 7: the tool on the red field is a paper sheet in ink; idle holds one column */
+.ss-hero .ss-tool{--text:#2b1517;--text-on-ground:#2b1517;color:#2b1517}
+@container ss-tool (min-width:46rem){.ec-tool:not([data-state="success"]):not([data-state="working"]){grid-template-columns:minmax(0,1fr)}}
+.ec-select,.ec-select option,.ec-input,.ec-textarea{color:#2b1517}
+.ec-phrase .ec-secondary{white-space:nowrap}
+
+.page-intro h1,.ss-hero h1{text-wrap:balance}
+
+/* pass 6: list points (with or without the kit's .ss-point wrapper): marker hangs, text keeps the whole line */
+.ss-points>li,.ss-points>li:is(ol>li){position:relative;display:block;grid-template-columns:none;padding-inline-start:1.5em;counter-increment:ss-point}
+.ss-points>li::before{position:absolute;inset-inline-start:0;inset-block-start:.05em}
+ol.ss-points>li::before{content:counter(ss-point) "."}
+.ss-points>li>.ss-point,.ss-points>li>span{display:block;inline-size:auto;min-inline-size:0}
+.ss-points>li>span+span,.ss-points>li>strong+span{margin-block-start:var(--space-3xs)}

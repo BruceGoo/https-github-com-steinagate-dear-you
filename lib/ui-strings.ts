@@ -57,6 +57,7 @@ const primary = {
   contactStatusSending: "正在发送…",
   contactStatusSent: "消息已保存，我们会尽快回复你。",
   contactStatusFailed: "消息没有发出去，请再按一次“发送消息”。",
+  makeWith: "用「{theme}」主题做一张",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

@@ -1,7 +1,9 @@
-import { PageShell, rich } from "../site/PageShell";
+import { PageShell, rich, Link } from "../site/PageShell";
+import { fill } from "../../lib/ui-strings";
 import { Section } from "../Layout";
 import { ClosingSection, ContentSection, Faq, SectionList } from "../site/ContentBlocks";
 import { THEMES, type ThemeId } from "../../lib/card-engine";
+import { ThemeCover } from "./ThemeCover";
 import type { NativeRouteProps } from "./registry";
 import { siteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -34,15 +36,9 @@ export default function TemplatesPage({ content }: NativeRouteProps) {
               const theme = THEMES[slug];
               return (
                 <article className="tpl-card" key={slug}>
-                  <div
-                    className="tpl-cover"
-                    data-theme={slug}
-                    role="img"
-                    aria-label={`${theme.name}主题封面`}
-                    style={{ "--tpl-top": theme.layers[1], "--tpl-bottom": theme.bg, "--tpl-ink": theme.accent } as React.CSSProperties}
-                  />
+                  <ThemeCover theme={slug} label={`${theme.name}主题封面`} />
                   <h3>{theme.name}主题</h3>
-                  <Link href={`/?theme=${slug}#card-maker`} data-theme-link={slug}>{s.makeWithTheme.replace("{theme}", theme.name)}</Link>
+                  <Link href={`/?theme=${slug}#card-maker`} data-theme-link={slug}>{fill(s.makeWith, { theme: theme.name })}</Link>
                 </article>
               );
             })}

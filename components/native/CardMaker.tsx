@@ -53,7 +53,7 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
   const startTheme = (initialTheme && initialTheme in THEMES ? initialTheme : "spring") as ThemeId;
   const [theme, setTheme] = useState<ThemeId>(startTheme);
   const [greeting, setGreeting] = useState("");
-  const [phrase, setPhrase] = useState("");
+  const [phrase, setPhrase] = useState(PHRASES[0]);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<{ where: "greet" | "photo" | "render"; text: string } | null>(null);
