@@ -5,27 +5,6 @@
   "heroText": "这些方案给已经写好祝福语、挑好照片，想让更强的云端模型把贺卡做得更精致的访客。只有云端生成需要付费。",
   "ctas": [
     {
-      "label": "订阅专业版",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
-    },
-    {
-      "label": "按年订阅专业版",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-yearly"
-    },
-    {
-      "label": "购买点数包",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "credit-pack"
-    },
-    {
       "label": "先用免费制作",
       "href": "/",
       "primary": false

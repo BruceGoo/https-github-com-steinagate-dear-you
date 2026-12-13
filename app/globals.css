@@ -56,8 +56,8 @@ body{margin:0}
 h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;letter-spacing:.01em}
 a{color:var(--red)}a:hover{color:var(--red-deep)}
 :focus-visible{outline:3px solid var(--pine);outline-offset:2px}
-.ss-skip-link,.skip-link{position:absolute;inset-inline-start:var(--space-s);inset-block-start:-100px;z-index:100;padding:var(--space-xs) var(--space-m);background:var(--gold);color:var(--text);border-radius:var(--radius);font-weight:700}
-.ss-skip-link:focus,.skip-link:focus{inset-block-start:var(--space-s)}
+.site-skip,.ss-skip-link,.skip-link{position:absolute;inset-inline-start:var(--space-s);inset-block-start:-100px;z-index:100;padding:var(--space-xs) var(--space-m);background:var(--gold);color:var(--text);border-radius:var(--radius);font-weight:700}
+.site-skip:focus,.ss-skip-link:focus,.skip-link:focus{inset-block-start:var(--space-s)}
 
 /* Header: one red bar, cream links */
 .site-header{background:var(--red);color:var(--paper);box-shadow:0 1px 0 rgb(255 246 240 / .18)}
@@ -163,7 +163,7 @@ figure img,figure canvas{border-radius:var(--radius-sheet)}
 @media (max-width:640px){.ec-phrase{flex-direction:column}.ec-phrase .ec-secondary{inline-size:100%}}
 
 /* Page intro, plans, docs */
-.page-intro{padding-block:var(--space-xl) var(--space-l);display:flex;flex-direction:column;gap:var(--space-s)}
+.page-intro{box-sizing:border-box;inline-size:min(var(--ss-feature),100% - 2*var(--ss-gutter));max-inline-size:none;padding-block:var(--space-xl) var(--space-l);display:flex;flex-direction:column;gap:var(--space-s)}
 .page-intro h1{font-size:var(--step-4);color:var(--red);margin:0}
 .page-intro p{margin:0;max-inline-size:var(--ss-measure)}
 .ss-eyebrow{display:none}
