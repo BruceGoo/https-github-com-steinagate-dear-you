@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 
 /** The contact page's one form: posts the message to the site's own Worker and says in the status line whether it was stored. */
-export function ContactForm({ strings }: { strings: { contactStatusSending: string; contactStatusSent: string; contactStatusFailed: string } }) {
+export function ContactForm({ strings }: { strings: { contactStatusSending: string; contactStatusSent: string; contactStatusFailed: string; contactName: string; contactEmail: string; contactMessage: string; contactSend: string } }) {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -27,20 +27,20 @@ export function ContactForm({ strings }: { strings: { contactStatusSending: stri
   }
 
   return (
-    <form className="ss-form" data-shipsite-contact onSubmit={submit}>
+    <form className="ss-form contact-form" data-shipsite-contact onSubmit={submit} aria-busy={busy}>
       <label>
-        称呼
+        {strings.contactName}
         <input name="name" autoComplete="name" />
       </label>
       <label>
-        回复邮箱
+        {strings.contactEmail}
         <input type="email" name="email" autoComplete="email" required />
       </label>
       <label>
-        留言
+        {strings.contactMessage}
         <textarea name="message" rows={6} required />
       </label>
-      <button type="submit" disabled={busy}>{busy ? strings.contactStatusSending : "发送消息"}</button>
+      <button type="submit" disabled={busy}>{busy ? strings.contactStatusSending : strings.contactSend}</button>
       <p data-shipsite-status role="status" aria-live="polite">{status}</p>
     </form>
   );

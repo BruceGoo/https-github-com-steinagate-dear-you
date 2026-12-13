@@ -16,10 +16,13 @@ function tagsOf(el) {
   return { moment: get("data-shipsite-moment"), offer: get("data-shipsite-offer"), variant: get("data-shipsite-variant") };
 }
 
-export function installShipsiteFunnel(track) {
+export var eventAliases = Object.freeze({});
+
+export function installShipsiteFunnel(track, mayReport) {
   if (typeof window === "undefined" || typeof document === "undefined" || typeof track !== "function") return function () {};
   var shown = new WeakSet();
   var send = function (name, el) {
+    if (typeof mayReport === "function" && !mayReport()) return;
     var t = tagsOf(el);
     var props = { moment: t.moment, offer: t.offer };
     if (t.variant) props.variant = t.variant;

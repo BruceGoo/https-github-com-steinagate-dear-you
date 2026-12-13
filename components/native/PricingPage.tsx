@@ -40,7 +40,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
         <h1>{content.h1}</h1>
         <p>{rich(content.heroText)}</p>
         <div className="page-intro-action ss-closing-action">
-          <Link href="/#card-maker">{s.closingAction}</Link>
+          <Link href="/#card-maker">{s.useFreePlan}</Link>
         </div>
       </header>
 

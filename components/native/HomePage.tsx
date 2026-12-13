@@ -1,4 +1,5 @@
 import { CardMaker } from "./CardMaker";
+import { HeroTool } from "../Layout";
 import { PageShell, rich } from "../site/PageShell";
 import { ContentSection, ClosingSection, Faq } from "../site/ContentBlocks";
 import type { NativeRouteProps } from "./registry";
@@ -12,15 +13,11 @@ export default function HomePage({ content }: NativeRouteProps) {
   const closing = sections.find((x) => x.id === "closing");
   return (
     <PageShell currentPath="/">
-      <section className="ss-hero" id="card-maker" aria-labelledby="home-title">
-        <div className="ss-container">
-          <h1 id="home-title">{content.h1}</h1>
-          <p className="ss-hero-lead">{rich(content.heroText)}</p>
-          <div className="ss-hero-tool ss-tool">
-            <CardMaker strings={s} />
-          </div>
+      <HeroTool id="card-maker" title={content.h1} intro={rich(content.heroText)}>
+        <div className="ss-tool">
+          <CardMaker strings={s} />
         </div>
-      </section>
+      </HeroTool>
 
       {sections.filter((x) => x.id !== "closing").map((section) => (
         <ContentSection key={section.id} section={section} />

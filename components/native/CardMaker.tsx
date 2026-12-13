@@ -338,8 +338,8 @@ export function CardMaker({ strings, initialTheme }: { strings: UiStrings; initi
         </div>
 
         <div className="ec-actions">
-          <button type="button" className="ss-primary ec-primary" data-tool-action="primary" data-primary onClick={generate} aria-disabled={phase === "working" ? true : undefined} aria-busy={phase === "working"}>
-            {phase === "working" ? strings.making : phase === "success" ? strings.regenerate : strings.generate}
+          <button type="button" className="ss-primary ec-primary" data-tool-action="primary" data-primary onClick={generate} aria-disabled={phase === "working" || !greeting.trim() ? true : undefined} aria-busy={phase === "working"}>
+            {phase === "working" ? strings.making : phase === "success" ? strings.regenerate : greeting.trim() ? strings.generate : strings.generateNeedsGreeting}
           </button>
         </div>
       </div>
